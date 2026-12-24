@@ -80,7 +80,7 @@ const VideoPlayer = () => {
     >
       <video
         ref={videoRef}
-        src="/path/Cynergy-Showreel-Final.mp4"
+        src="/path/DigitalFrog-Showreel.mp4"
         muted
         autoPlay
         loop

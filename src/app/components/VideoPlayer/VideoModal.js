@@ -32,7 +32,7 @@ export default function VideoModal({closeVideo}) {
       onMouseMove={handleMouseMove}
     >
       <video
-        src="/path/Cynergy-Showreel-Final.mp4"
+        src="/path/DigitalFrog-Showreel.mp4"
         autoPlay
         onClick={closeVideo}
         loop
