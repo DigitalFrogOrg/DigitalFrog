@@ -63,7 +63,7 @@ const organizationJsonLd = {
   email: site.email,
   description: site.description,
   areaServed: "Worldwide",
-  knowsAbout: ["Artificial intelligence", "AI agents", "Workflow automation", "Mobile app development", "Web development", "AR/VR", "Blockchain", "DevOps", "MLOps"],
+  knowsAbout: ["Artificial intelligence", "AI agents", "Workflow automation", "Mobile app development", "Web development", "AR/VR", "Blockchain", "DevOps", "MLOps", "UI/UX design", "Digital marketing", "Search engine optimization", "Pay-per-click advertising", "App store optimization"],
   sameAs: site.socials,
 };
 

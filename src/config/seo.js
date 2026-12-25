@@ -127,6 +127,46 @@ export const pages = {
     description:
       "Cross-platform app development with Flutter and React Native: one codebase for iOS and Android, native performance, faster launch and lower maintenance.",
   },
+  "/digital-marketing": {
+    title: "Digital Marketing Agency for SaaS, Apps & Tech Companies",
+    description:
+      "Full-funnel digital marketing for SaaS, apps and tech companies: SEO, AI search, paid ads, social, content and email, backed by tracking and in-house devs.",
+  },
+  "/seo-services": {
+    title: "SEO Services: Technical SEO, Content & AI Search",
+    description:
+      "Engineering-led SEO services: technical SEO, content strategy, link earning and AI search optimization, with fixes shipped by our developers. Free SEO audit.",
+  },
+  "/ppc-management": {
+    title: "PPC Management Services: Google, Meta & LinkedIn Ads",
+    description:
+      "PPC management for Google, Microsoft, Meta, LinkedIn and TikTok Ads, built on accurate conversion tracking, offline conversions and in-house landing pages.",
+  },
+  "/social-media-marketing": {
+    title: "Social Media Marketing Agency for Tech & SaaS Brands",
+    description:
+      "Social media marketing for SaaS, apps and tech brands: strategy, short-form video, community, paid social, creators and LinkedIn for B2B, tied to sign-ups.",
+  },
+  "/content-marketing": {
+    title: "Content Marketing Services for Tech, SaaS & Apps",
+    description:
+      "Content marketing services for tech, SaaS and app companies: strategy, SEO content, case studies, video and content built for AI search. Free content audit.",
+  },
+  "/email-marketing": {
+    title: "Email Marketing & Marketing Automation Services",
+    description:
+      "Email marketing and automation services: lifecycle flows, onboarding, newsletters, HubSpot, Klaviyo and Customer.io setup, and deliverability. Free audit.",
+  },
+  "/app-store-optimization": {
+    title: "App Store Optimization (ASO) Services for iOS & Android",
+    description:
+      "App store optimization services for iOS and Android: keyword research, metadata, screenshots, ratings, store tests and Apple Search Ads. Free ASO audit.",
+  },
+  "/conversion-rate-optimization": {
+    title: "Conversion Rate Optimization (CRO) Services & A/B Testing",
+    description:
+      "Conversion rate optimization services: CRO audits, heatmaps, user research, A/B testing and landing pages, built and shipped by our own developers.",
+  },
   "/no-code-development": {
     title: "No-Code & Low-Code Development",
     description:

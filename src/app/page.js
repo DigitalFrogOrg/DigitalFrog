@@ -66,13 +66,35 @@ const SERVICE_GROUPS = [
   },
   {
     icon: "FiPenTool",
-    heading: "Design & Emerging Tech",
-    text: "Product design, immersive experiences and Web3 done right.",
+    heading: "Product Design",
+    text: "Research-led UI/UX that makes products easy to use and easy to buy.",
     links: [
       ["/ui-ux-design", "UI/UX Design"],
       ["/mobile-app-design", "Mobile App Design"],
+      ["/ios-app-design", "iOS App Design"],
+      ["/android-app-design", "Android App Design"],
+    ],
+  },
+  {
+    icon: "FiTrendingUp",
+    heading: "Growth Marketing",
+    text: "SEO, paid ads and lifecycle marketing that turn products into revenue.",
+    links: [
+      ["/digital-marketing", "Digital Marketing"],
+      ["/seo-services", "SEO & AI Search"],
+      ["/ppc-management", "PPC & Paid Ads"],
+      ["/app-store-optimization", "App Store Optimization"],
+    ],
+  },
+  {
+    icon: "FiBox",
+    heading: "Emerging Tech & Support",
+    text: "Immersive, Web3 and the support that keeps products healthy.",
+    links: [
       ["/ar-vr-development", "AR & VR"],
       ["/blockchain-development", "Blockchain"],
+      ["/mobile-app-consulting", "App Consulting"],
+      ["/mobile-app-support", "Support & Maintenance"],
     ],
   },
 ];
@@ -177,6 +199,7 @@ export default function Home() {
                   <li>AR &amp; VR</li>
                   <li>Blockchain</li>
                   <li>DevOps &amp; MLOps</li>
+                  <li>Growth Marketing</li>
                 </ul>
               </div>
             </div>
@@ -208,12 +231,12 @@ export default function Home() {
               Everything You Need to <span>Build, Launch and Grow</span>
             </h2>
             <p className={s.lead}>
-              From an AI agent that answers your customers to a full SaaS platform, one team takes your product from idea to scale.
+              From an AI agent that answers your customers to a full SaaS platform and the marketing that grows it, one team takes you from idea to scale.
             </p>
           </div>
           <div className="row g-4">
             {SERVICE_GROUPS.map((g) => (
-              <div className="col-md-6 col-xl-3" key={g.heading}>
+              <div className="col-md-6 col-lg-4" key={g.heading}>
                 <article className={hm.group}>
                   <span className={s.icon}>
                     <Ico name={g.icon} />

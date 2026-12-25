@@ -125,6 +125,12 @@ function Footer() {
                     <Link href="/ui-ux-design">UI/UX Design</Link>
                   </li>
                   <li>
+                    <Link href="/digital-marketing">Digital Marketing</Link>
+                  </li>
+                  <li>
+                    <Link href="/seo-services">SEO Services</Link>
+                  </li>
+                  <li>
                     <Link href="/mobile-app-consulting">App Consulting</Link>
                   </li>
                   {/* <li>See More.</li> */}

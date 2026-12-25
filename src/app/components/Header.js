@@ -54,6 +54,21 @@ function Header() {
         { href: "/ios-app-design", text: "iOS App Design" },
       ],
     },
+    marketing: {
+      heading: "Marketing",
+      links: [
+        { href: "/digital-marketing", text: "Digital Marketing", badge: "New" },
+        { href: "/seo-services", text: "SEO Services" },
+        { href: "/ppc-management", text: "PPC & Paid Ads" },
+        { href: "/social-media-marketing", text: "Social Media Marketing" },
+      ],
+      links2: [
+        { href: "/content-marketing", text: "Content Marketing" },
+        { href: "/email-marketing", text: "Email & Marketing Automation" },
+        { href: "/app-store-optimization", text: "App Store Optimization" },
+        { href: "/conversion-rate-optimization", text: "Conversion Rate Optimization" },
+      ],
+    },
     maintenance: {
       heading: "Maintenance & Consulting",
       links: [
@@ -90,11 +105,15 @@ function Header() {
   };
 
 
-  const toggleNavbarMobile = (e) => {
- setActiveTab(e)
-    // setIsOpen(!isOpen)
-    // setDropdownOpen(!dropdownOpen)
-    setIsPopupVisible2(!isPopupVisible2); // Toggle both the mobile menu and full-screen menu
+  // Mobile accordion: tapping a closed category opens it (closing any other);
+  // tapping the open category closes it.
+  const toggleNavbarMobile = (tab) => {
+    if (isPopupVisible2 && activeTab === tab) {
+      setIsPopupVisible2(false);
+    } else {
+      setActiveTab(tab);
+      setIsPopupVisible2(true);
+    }
   };
 
   const toggleDropdown = () => {
@@ -159,6 +178,14 @@ function Header() {
                                 }
                               >
                                 Design
+                              </a>
+                              <a
+                                onMouseEnter={() => setActiveTab("marketing")}
+                                className={
+                                  activeTab === "marketing" ? "active" : ""
+                                }
+                              >
+                                Marketing
                               </a>
                               <a
                                 onMouseEnter={() => setActiveTab("maintenance")}
@@ -298,7 +325,7 @@ function Header() {
                                 >
                                   Development
                                 </a>
-                                {isPopupVisible2 && 
+                                {isPopupVisible2 && activeTab === "development" && 
                                                                 <div className="col-md-12 right-mega-menu ">
                                                                 {/* <h2>{tabsContent[activeTab]?.heading || "Select a Category"}</h2> */}
                                                                 <div className="mobile-menu-updated mobile-popup">
@@ -336,7 +363,42 @@ function Header() {
                                 >
                                   Design
                                 </a>
-                                {isPopupVisible2 && 
+                                {isPopupVisible2 && activeTab === "design" && 
+                                                                <div className="col-md-12 right-mega-menu ">
+                                                                {/* <h2>{tabsContent[activeTab]?.heading || "Select a Category"}</h2> */}
+                                                                <div className="mobile-menu-updated mobile-popup">
+                                                                  <ul>
+                                                                    {tabsContent[activeTab]?.links?.map((link, index) => (
+                                                                      <li key={index}>
+                                                                        <Link href={link.href} className={isActive(link.href)}>
+                                                                          {link.text}
+                                                                        </Link>
+                                                                      </li>
+                                                                    ))}
+                                                                  </ul>
+                                                                  <ul>
+                                                                    {tabsContent[activeTab]?.links2?.map((link, index) => (
+                                                                      <li key={index}>
+                                                                        <Link href={link.href} className={isActive(link.href)}>
+                                                                          {link.text}
+                                                                        </Link>
+                                                                      </li>
+                                                                    ))}
+                                                                  </ul>
+                                                                </div>
+                                                              </div>
+                                }
+
+                                </li>
+                                <li>
+                                <a
+                                  className={activeTab === "marketing" ? "active" : ""}
+                                  onClick={() => toggleNavbarMobile("marketing")}
+
+                                >
+                                  Marketing
+                                </a>
+                                {isPopupVisible2 && activeTab === "marketing" && 
                                                                 <div className="col-md-12 right-mega-menu ">
                                                                 {/* <h2>{tabsContent[activeTab]?.heading || "Select a Category"}</h2> */}
                                                                 <div className="mobile-menu-updated mobile-popup">
@@ -372,7 +434,7 @@ function Header() {
                                 >
                                   Maintenance & Consulting
                                 </a>
-                                {isPopupVisible2 && 
+                                {isPopupVisible2 && activeTab === "maintenance" && 
                                                                 <div className="col-md-12 right-mega-menu ">
                                                                 {/* <h2>{tabsContent[activeTab]?.heading || "Select a Category"}</h2> */}
                                                                 <div className="mobile-menu-updated mobile-popup">

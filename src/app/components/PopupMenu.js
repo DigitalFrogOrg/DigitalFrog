@@ -38,6 +38,21 @@ const PopupMenu = ({ togglePopup }) => {
         { href: "/ios-app-design", text: "iOS App Design" },
       ],
     },
+    marketing: {
+      heading: "Marketing",
+      links: [
+        { href: "/digital-marketing", text: "Digital Marketing" },
+        { href: "/seo-services", text: "SEO Services" },
+        { href: "/ppc-management", text: "PPC & Paid Ads" },
+        { href: "/social-media-marketing", text: "Social Media Marketing" },
+      ],
+      links2: [
+        { href: "/content-marketing", text: "Content Marketing" },
+        { href: "/email-marketing", text: "Email & Marketing Automation" },
+        { href: "/app-store-optimization", text: "App Store Optimization" },
+        { href: "/conversion-rate-optimization", text: "Conversion Rate Optimization" },
+      ],
+    },
     maintenance: {
       heading: "Maintenance & Consulting",
       links: [
@@ -75,6 +90,12 @@ const PopupMenu = ({ togglePopup }) => {
               className={activeTab === "design" ? "active" : ""}
             >
               Design
+            </button>
+            <button
+              onClick={() => setActiveTab("marketing")}
+              className={activeTab === "marketing" ? "active" : ""}
+            >
+              Marketing
             </button>
             <button
               onClick={() => setActiveTab("maintenance")}
