@@ -161,6 +161,8 @@ function Header() {
               alt="Digital Frog"
             />
           </Link>
+          {/* Mobile/tablet: the desktop nav (with its toggle) is collapsed below 992px */}
+          <ThemeToggle className="d-lg-none ms-auto me-2" />
           <button
             className="navbar-toggler"
             type="button"
