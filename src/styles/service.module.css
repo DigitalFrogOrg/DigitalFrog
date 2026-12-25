@@ -744,6 +744,103 @@
   color: #fff !important;
 }
 
+/* ---------- Entry offer ---------- */
+.offer {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.offerTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #3ec6ef;
+  background: rgba(62, 198, 239, 0.12);
+  margin-bottom: 18px;
+}
+
+.offer .h2 {
+  color: #fff;
+}
+
+.offer .lead {
+  color: #a9b7c4;
+  margin-bottom: 26px;
+}
+
+.offerMeta {
+  display: flex;
+  gap: 36px;
+  margin: 0 0 30px;
+}
+
+.offerMeta dt {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8fa3b5;
+  margin-bottom: 4px;
+}
+
+.offerMeta dd {
+  font-size: 18px;
+  font-weight: 600;
+  color: #fff;
+  margin: 0;
+}
+
+.offerCard {
+  padding: 34px 32px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(62, 198, 239, 0.45);
+  box-shadow: 0 0 0 1px rgba(62, 198, 239, 0.15), 0 24px 50px rgba(0, 0, 0, 0.3);
+}
+
+.offerCard h3 {
+  font-family: "NobelUno-Bold", sans-serif;
+  font-size: 20px;
+  color: #fff;
+  margin-bottom: 18px;
+}
+
+.offerCard ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.offerCard li {
+  display: flex;
+  gap: 12px;
+  font-size: 15.5px;
+  color: #dfe7ee;
+}
+
+.addOn {
+  margin: 22px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 14.5px;
+  color: #a9b7c4;
+}
+
+@media (max-width: 991px) {
+  .offer {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
 /* ---------- Dark theme ---------- */
 :global([data-theme="dark"]) .hero {
   background: radial-gradient(900px 500px at 85% 0%, rgba(62, 198, 239, 0.14), transparent 70%), #0b1622;

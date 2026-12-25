@@ -8,7 +8,7 @@ export const data = {
   visualChips: ["Heuristics", "GA4", "Heatmaps", "WCAG 2.2", "Usability Tests", "Benchmarks"],
   visualLabel: "Websites · Web apps · Mobile apps · SaaS",
   hero: {
-    eyebrow: "UX Audit Services",
+    eyebrow: "UX Audit Sprint · Fixed scope",
     title: "UX Audit Services That <span>Show What to Fix First</span>",
     text: "A fixed-scope review of your website or app that finds where users struggle and why, then hands you a prioritized fix list and a walkthrough with your team.",
   },
@@ -190,6 +190,25 @@ export const data = {
     { href: "/website-design", text: "Website Design" },
     { href: "/mobile-app-design", text: "Mobile App Design" },
   ],
+  // Named, fixed-scope entry offer. Add `price` (e.g. "From $X") once the owner sets it.
+  offer: {
+    name: "UX Audit Sprint",
+    tagline: "A fixed-scope, fixed-price review of one website or app.",
+    duration: "Usually 1 to 3 weeks",
+    priceNote: "Fixed price agreed before we start",
+    includes: [
+      "Kickoff call to agree goals, users and key journeys",
+      "Expert heuristic review of up to three core journeys",
+      "Analytics, heatmap and session recording review",
+      "WCAG 2.2 AA accessibility spot check",
+      "Five moderated or unmoderated usability sessions",
+      "Benchmark against two competitors",
+      "Prioritized fix list rated by severity and impact",
+      "Written report and live walkthrough with your team",
+    ],
+    addOn: "Optional implementation sprint: our designers and engineers ship the top fixes.",
+    cta: "Book your UX Audit Sprint",
+  },
   cta: {
     heading: "Ready to start your UX audit?",
     text: "Tell us which website or app you want reviewed and what you want users to do. We will confirm the scope and send a fixed proposal.",

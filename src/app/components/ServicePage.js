@@ -197,6 +197,50 @@ export default function ServicePage({ data, Icon }) {
         </div>
       </section>
 
+      {/* Named entry offer (optional) */}
+      {d.offer && (
+        <section className={`${s.section} ${s.dark}`}>
+          <div className="container">
+            <div className={s.offer}>
+              <div>
+                <span className={s.offerTag}>
+                  <Fi.FiStar /> Entry offer
+                </span>
+                <h2 className={s.h2}>{d.offer.name}</h2>
+                <p className={s.lead}>{d.offer.tagline}</p>
+                <dl className={s.offerMeta}>
+                  <div>
+                    <dt>Timeline</dt>
+                    <dd>{d.offer.duration}</dd>
+                  </div>
+                  <div>
+                    <dt>Price</dt>
+                    <dd>{d.offer.price || d.offer.priceNote}</dd>
+                  </div>
+                </dl>
+                <Link href="/contact-us" className={s.btnPrimary}>
+                  {d.offer.cta || "Book now"} <Fi.FiArrowRight />
+                </Link>
+              </div>
+              <div className={s.offerCard}>
+                <h3>What&apos;s included</h3>
+                <ul>
+                  {d.offer.includes.map((x) => (
+                    <li key={x}>
+                      <span className={s.tick}>
+                        <Fi.FiCheck />
+                      </span>
+                      {x}
+                    </li>
+                  ))}
+                </ul>
+                {d.offer.addOn && <p className={s.addOn}>{d.offer.addOn}</p>}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Services */}
       <section className={`${s.section} ${s.tint}`}>
         <div className="container">

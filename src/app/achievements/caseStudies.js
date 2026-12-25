@@ -83,6 +83,28 @@ const details = {
       "Speed and mobile optimization",
     ],
   },
+  "digital-frog": {
+    name: "Digital Frog",
+    industry: "Technology & Agency",
+    platform: "Website & Design System",
+    challenge:
+      "Digital Frog's site had grown from an earlier template: service pages used inconsistent layouts, copy carried claims we could not verify, images were heavy, and newer capabilities such as AI and marketing were hard to find. The brand needed to look and read like the AI-first studio it had become.",
+    deliverables: [
+      "AI-first brand positioning and service architecture",
+      "Light and dark design system with a visible theme toggle",
+      "One data-driven template for every service page",
+      "Service, FAQ, breadcrumb and article structured data",
+      "Image optimization, Consent Mode v2 and tag management",
+      "Rewritten, verifiable copy with clear conversion paths",
+    ],
+    results: [
+      { value: "37", label: "Service pages on one template" },
+      { value: "87 MB → 5 MB", label: "Image weight after WebP optimization" },
+      { value: "2", label: "Themes: light and dark" },
+      { value: "30", label: "Rewritten FAQ answers" },
+    ],
+    tech: ["Next.js", "React", "CSS Modules", "Bootstrap", "Google Tag Manager", "Consent Mode v2", "Schema.org", "WebP"],
+  },
 };
 
 const tagLabels = {
