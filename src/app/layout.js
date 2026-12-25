@@ -6,7 +6,11 @@ import Script from "next/script";
 import AddBootstrap from "./addbootstrap/AddBootstrap";
 import BackToTop from "./components/BackToTop";
 import CallButton from "./components/CallButton";
+import CookieConsent from "./components/CookieConsent";
 import { site, SITE_URL, GTM_ID } from "@/config/site";
+
+// UK, EEA and Switzerland: analytics/ads cookies need opt-in consent
+const CONSENT_REGIONS = ["GB","AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IS","IE","IT","LV","LI","LT","LU","MT","NL","NO","PL","PT","RO","SK","SI","ES","SE","CH"];
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -73,6 +77,19 @@ export default function RootLayout({ children }) {
             __html: `try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}`,
           }}
         />
+        {/* Google Consent Mode v2: defaults must be set before Tag Manager loads.
+            Denied by default in the UK, EEA and Switzerland (consent law); granted elsewhere.
+            A saved choice from the cookie banner always wins. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+var g={ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'};
+var d={ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500};
+gtag('consent','default',g);
+gtag('consent','default',Object.assign({region:${JSON.stringify(CONSENT_REGIONS)}},d));
+try{var c=localStorage.getItem('cookie_consent');if(c==='granted'){gtag('consent','update',g)}else if(c==='denied'){gtag('consent','update',d)}}catch(e){}`,
+          }}
+        />
         {GTM_ID && (
           <Script id="gtm" strategy="afterInteractive">
             {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());
@@ -99,6 +116,7 @@ export default function RootLayout({ children }) {
         {children}
         <BackToTop />
         <CallButton />
+        <CookieConsent />
       </body>
     </html>
   );
