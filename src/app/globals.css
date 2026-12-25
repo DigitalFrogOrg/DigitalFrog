@@ -483,9 +483,34 @@ footer {
   margin-bottom: 12px;
     /* filter : invert(44%) sepia(95%) saturate(397%) hue-rotate(156deg) brightness(94%) contrast(89%); */
 }
+/* Footer "Get in touch" wordmark: live text, brand-colored ring as the "o" */
 .get-in-touch {
+  display: block;
   width: 100%;
-  /* filter : invert(44%) sepia(95%) saturate(397%) hue-rotate(156deg) brightness(94%) contrast(89%); */
+  margin-bottom: 64px;
+  font-family: "NobelUno-Bold", sans-serif;
+  font-size: clamp(32px, 10.2vw, 168px);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--heading-color) !important;
+  transition: color 0.25s;
+}
+.get-in-touch .git-ring {
+  display: inline-block;
+  width: 0.74em;
+  height: 0.74em;
+  margin: 0 0.02em;
+  border-radius: 50%;
+  border: 0.13em solid transparent;
+  background: linear-gradient(var(--white), var(--white)) padding-box,
+    linear-gradient(135deg, #2b90c3, #3ec6ef) border-box;
+  vertical-align: -0.02em;
+  transition: transform 0.5s;
+}
+.get-in-touch:hover .git-ring {
+  transform: rotate(180deg) scale(1.06);
 }
 ul.footer-info {
   margin-bottom: 0px;
@@ -543,7 +568,7 @@ ul.footer-info li a {
 .footer-link {
   /* border-left: 1px solid #d9d9d98f; */
   padding: 0px 0px 20px 100px;
-  height: 222px;
+  min-height: 222px;
 }
 .second-row h2 {
   text-align: center;
@@ -557,7 +582,10 @@ ul.footer-info li a {
 }
 .copyright-sec {
   padding: 30px 100px;
-  /* border-top: 1px solid #d9d9d94f; */
+}
+.copyright-sec > .row {
+  border-top: 1px solid var(--border-color, rgba(127, 140, 153, 0.22));
+  padding-top: 28px;
 }
 .copyright-sec strong {
   color: var(--orange);
@@ -1105,7 +1133,7 @@ section.future-mobile .row {
   content: "";
   position: absolute;
   width: 42px;
-  background: #e84c3d;
+  background: #2b90c3;
   height: 40px;
   left: -45px;
   top: 14px;
@@ -1114,7 +1142,7 @@ section.future-mobile .row {
   content: "";
   position: absolute;
   width: 89%;
-  background: #e84c3d;
+  background: #2b90c3;
   height: 40px;
   left: 82px;
   right: -82px;
@@ -1238,7 +1266,7 @@ section.evolution-sec::after {
   color: white;
   border: 1px solid white;
   border-radius: 11px;
-  box-shadow: 0px 0px 20px 0px #e84c3d54;
+  box-shadow: 0px 0px 20px 0px #2b90c354;
 }
 
 .phase_a::before {
@@ -1331,7 +1359,7 @@ section.evolution-sec::after {
 .phase_a-first-col .dot-container::before {
   content: "";
   transform: translate(-50%, -50%);
-  background-color: #e84c3d4f;
+  background-color: #2b90c34f;
   border-radius: 70%;
   animation: grow 1s infinite;
   top: 78px;
@@ -1415,7 +1443,7 @@ section.evolution-sec::after {
 .phase_a-second-col .dot-container::before {
   content: "";
   transform: translate(-50%, -50%);
-  background-color: #e84c3d4f;
+  background-color: #2b90c34f;
   border-radius: 70%;
   animation: grow 1s infinite;
   top: 80px;
@@ -1493,7 +1521,7 @@ section.evolution-sec::after {
 .phase_a-third-col .dot-container::before {
   content: "";
   transform: translate(-50%, -50%);
-  background-color: #e84c3d4f;
+  background-color: #2b90c34f;
   border-radius: 70%;
   animation: grow 1s infinite;
   top: 78px;
@@ -1514,7 +1542,7 @@ section.evolution-sec::after {
   color: white;
   border: 1px solid white;
   border-radius: 11px;
-  box-shadow: 0px 0px 20px 0px #e84c3d54;
+  box-shadow: 0px 0px 20px 0px #2b90c354;
 }
 .phase_b-head {
   margin-bottom: 80px;
@@ -1578,7 +1606,7 @@ section.evolution-sec::after {
 .phase_b-first-col .dot-container::before {
   content: "";
   transform: translate(-50%, -50%);
-  background-color: #e84c3d4f;
+  background-color: #2b90c34f;
   border-radius: 70%;
   animation: grow 1s infinite;
   top: 80px;
@@ -1694,7 +1722,7 @@ section.evolution-sec::after {
 .phase_b-second-col .dot-container::before {
   content: "";
   transform: translate(-50%, -50%);
-  background-color: #e84c3d4f;
+  background-color: #2b90c34f;
   border-radius: 70%;
   animation: grow 1s infinite;
   top: 78px;
@@ -1764,7 +1792,7 @@ section.evolution-sec::after {
 .phase_b-third-col .dot-container::before {
   content: "";
   transform: translate(-50%, -50%);
-  background-color: #e84c3d4f;
+  background-color: #2b90c34f;
   border-radius: 70%;
   animation: grow 1s infinite;
   top: 80px;
@@ -1845,7 +1873,7 @@ section.evolution-sec::after {
 .phase_b-forth-col .dot-container::before {
   content: "";
   transform: translate(-50%, -50%);
-  background-color: #e84c3d4f;
+  background-color: #2b90c34f;
   border-radius: 70%;
   animation: grow 1s infinite;
   top: 78px;
@@ -1915,7 +1943,7 @@ section.evolution-sec::after {
 .phase_b-fifth-col .dot-container::before {
   content: "";
   transform: translate(-50%, -50%);
-  background-color: #e84c3d4f;
+  background-color: #2b90c34f;
   border-radius: 70%;
   animation: grow 1s infinite;
   top: 80px;
@@ -2681,7 +2709,7 @@ section.recent_news {
 }
 
 .orange-sec svg {
-  background-color: #e17726 ;
+  background-color: #2b90c3;
   color: #fff;
   font-size: 60px;
   padding: 20px;
@@ -3422,13 +3450,6 @@ section.recent_news {
 }
 .faqs-page .accordion-button::after {
   display: none;
-}
-
-/* background terms css */
-
-.background-terms {
-  background-image: url("/images/background-terms.png");
-  background-size: contain;
 }
 
 .faqs .accordion-button::after {
@@ -4649,7 +4670,7 @@ textarea:focus {
   text-align: center;
   /* padding: 26px 16px; */
   padding: 3rem 1.5rem 2rem 1.5rem;
-  box-shadow: 0px 5.19px 16.62px 0px #f66a0026;
+  box-shadow: 0px 5.19px 16.62px 0px #2b90c326;
   background-color: var(--white);
   border-radius: 20px;
   margin: 16px;
@@ -5389,7 +5410,25 @@ textarea:focus {
 }
 
 .logoFoot {
-  width: 16vw !important;
+  width: clamp(170px, 16vw, 320px) !important;
+}
+@media (max-width: 767px) {
+  .get-in-touch {
+    margin-bottom: 36px;
+  }
+  footer .first-row .footer-link {
+    min-height: 0;
+    margin-top: 36px;
+    padding-bottom: 0;
+  }
+  footer .whatwedo {
+    margin-top: 0 !important;
+  }
+  footer .footer-legal {
+    justify-content: flex-start !important;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
 }
 
 @media only screen and (min-width: 1900px) {
@@ -5653,7 +5692,7 @@ textarea:focus {
   }
   .phase_b-fifth-row::after {
     content: "";
-    border-right: 2px dashed #e84c3d80;
+    border-right: 2px dashed #2b90c380;
     width: 0px;
     left: 0;
     right: 0;
@@ -5672,7 +5711,7 @@ textarea:focus {
     height: 1px;
     width: 60%;
     top: 28px;
-    border-bottom: 2px dashed #e84c3d80;
+    border-bottom: 2px dashed #2b90c380;
     width: 0;
   }
   .bannerHeading {

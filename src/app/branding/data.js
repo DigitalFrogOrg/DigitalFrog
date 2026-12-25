@@ -19,7 +19,7 @@ export const data = {
     more:
       "Because we also design and build websites and apps, your identity is created with digital use in mind: legible at small sizes, accessible color contrast, variable font choices and a component-ready palette that drops straight into Figma, React, SwiftUI or Jetpack Compose.",
     image: {
-      src: "/images/benefits-cynergy.webp",
+      src: "/images/benefits-digitalfrog.webp",
       alt: "Smartphone displaying the Digital Frog logo as an example of brand identity applied to a mobile screen",
     },
     points: [

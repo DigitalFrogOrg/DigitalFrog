@@ -16,20 +16,10 @@ function Footer() {
     <footer>
       <div className="container-fluid">
         <div className="first-row">
-          <img
-            src={
-              theme === "light"
-                ? "/images/get-in-touch-digitalfrog.png"
-                : "/images/get-in-touch-white.png"
-            }
-            alt="get-in-touch"
-            className="get-in-touch"
-          />
-          <br />
-          <br />
-          <br />
-          <br />
-          <div className="row" style={{ alignItems: "center" }}>
+          <Link href="/contact-us" className="get-in-touch" aria-label="Get in touch with Digital Frog">
+            Get in t<span className="git-ring" aria-hidden="true" />uch
+          </Link>
+          <div className="row" style={{ alignItems: "flex-start" }}>
             <div className="col-sm-3">
               {/* <p>
                 After digesting your idea/project, our professional mobile app
