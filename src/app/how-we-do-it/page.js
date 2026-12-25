@@ -146,7 +146,7 @@ export default function HowWeDoIt() {
       {/* Principles */}
       <section className={h.principles}>
         <div className="container">
-          <div className="row g-4">
+          <div className="row g-4 m-swipe">
             {principles.map((p) => (
               <div className="col-md-6 col-lg-3" key={p.heading}>
                 <div className={h.principle}>
@@ -218,7 +218,7 @@ export default function HowWeDoIt() {
             heading="Agile, Waterfall <span>or Hybrid</span>"
             text="We match the delivery model to your scope, budget and risk. Most clients choose Hybrid: a fixed plan and budget with Agile sprints inside it."
           />
-          <div className="row g-4">
+          <div className="row g-4 m-swipe">
             {methods.map((m) => (
               <div className="col-lg-4" key={m.key}>
                 <article className={`${h.method} ${m.key === "hybrid" ? h.recommended : ""}`}>
@@ -277,7 +277,7 @@ export default function HowWeDoIt() {
             heading="What Working With Us <span>Looks Like</span>"
             text="A predictable rhythm of updates, demos and decisions, so you stay in control without managing the details."
           />
-          <div className="row g-4">
+          <div className="row g-4 m-swipe">
             {cadence.map((c) => (
               <div className="col-md-6 col-lg-4" key={c.heading}>
                 <article className={s.industry}>
@@ -359,7 +359,7 @@ export default function HowWeDoIt() {
             heading="Flexible Ways <span>to Work Together</span>"
             text="Pick the model that fits your stage and budget. Every engagement starts with a free consultation and a written estimate."
           />
-          <div className="row g-4">
+          <div className="row g-4 m-swipe">
             {ENGAGEMENT.map((m) => (
               <div className="col-md-4" key={m.heading}>
                 <article className={s.model}>
@@ -385,7 +385,7 @@ export default function HowWeDoIt() {
               View all case studies <Fi.FiArrowRight />
             </Link>
           </div>
-          <div className="row g-4">
+          <div className="row g-4 m-swipe">
             {work.map((c) => (
               <div className="col-md-4" key={c.slug}>
                 <Link href={`/case-studies/${c.slug}`} className={s.work}>

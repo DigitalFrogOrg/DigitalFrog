@@ -2,6 +2,7 @@ import Link from 'next/link'
 import React from 'react'
 import Image from 'next/image'
 import { data } from '@/app/blog/[id]/data'
+import sv from '@/styles/service.module.css'
 
 // Real publish date from the blog data, so cards never drift from the articles
 const dateOf = (id) => data.find((p) => p.id === id)?.section1?.date
@@ -10,10 +11,11 @@ function RecentNews() {
   return (
     <section className='recent_news appMobilePaddingSmall'>
         <div className='container'>
-            <div className='recent_news_head'>
-                <h2 className='mainHeadingMobile'>Recent News & Tech Insights</h2>
+            <div className={`${sv.head} ${sv.center}`}>
+                <span className={sv.eyebrow}>From the blog</span>
+                <h2 className={sv.h2}>Insights on AI, Apps <span>and Growth</span></h2>
             </div>
-            <div className='row'>
+            <div className='row m-swipe'>
                 <div className='col-sm-4'>
                     <div className='blog_col'>
                     <Link href="/blog/1">

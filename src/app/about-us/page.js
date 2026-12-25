@@ -261,7 +261,7 @@ export default function AboutUs() {
             heading="One Partner, <span>Every Capability</span>"
             text="Strategy, design, engineering and AI under one roof, so your product never gets lost between vendors."
           />
-          <div className="row g-4">
+          <div className="row g-4 m-swipe">
             {CAPABILITIES.map(({ Icon, heading, href, text }) => (
               <div className="col-md-6 col-lg-3" key={href}>
                 <Link href={href} className={`${s.card} ${a.cap}`}>
@@ -284,7 +284,7 @@ export default function AboutUs() {
       <section className={`${s.section} ${s.tint}`}>
         <div className="container">
           <Head eyebrow="Our values" heading="The Principles <span>Behind Our Work</span>" text="What guides every product we design, build and support." />
-          <div className="row g-4">
+          <div className="row g-4 m-swipe">
             {VALUES.map(({ Icon, heading, text }) => (
               <div className="col-md-6 col-lg-4" key={heading}>
                 <article className={s.why}>
@@ -379,7 +379,7 @@ export default function AboutUs() {
                 View all case studies <Fi.FiArrowRight />
               </Link>
             </div>
-            <div className="row g-4">
+            <div className="row g-4 m-swipe">
               {work.map((c) => (
                 <div className="col-md-4" key={c.slug}>
                   <Link href={`/case-studies/${c.slug}`} className={s.work}>

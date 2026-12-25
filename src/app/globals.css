@@ -6159,3 +6159,167 @@ filter: invert(44%) sepia(95%) saturate(397%) hue-rotate(156deg) brightness(94%)
     flex: 1;
   }
 }
+
+/* ==========================================================================
+   Mobile layer (phones < 768px): gutters, swipe rows, sticky CTA bar,
+   tap targets. Kept at the end so it wins over legacy rules above.
+   ========================================================================== */
+.m-cta {
+  display: none;
+}
+
+@media (max-width: 767.98px) {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  /* 20px side margins and gutters that never push past the screen edge */
+  .container {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+  .row.g-5,
+  .row.gx-5 {
+    --bs-gutter-x: 1.5rem;
+  }
+  .row.g-5 {
+    --bs-gutter-y: 2rem;
+  }
+
+  /* Swipe rows: long card grids become a horizontal, snap-scrolling row */
+  .row.m-swipe {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 8px;
+    margin-left: -20px;
+    margin-right: -20px;
+    padding: 4px 8px 18px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .row.m-swipe::-webkit-scrollbar {
+    display: none;
+  }
+  .row.m-swipe > [class*="col"] {
+    flex: 0 0 84%;
+    max-width: 84%;
+    scroll-snap-align: start;
+    margin-top: 0;
+  }
+  .row.m-swipe > [class*="col"] > * {
+    height: 100%;
+  }
+  .m-swipe-hint {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: -4px 0 0;
+    font-size: 13px;
+    color: var(--text-color);
+    opacity: 0.8;
+  }
+
+  /* Sticky contact bar */
+  .m-cta {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    z-index: 1100;
+    display: flex;
+    gap: 8px;
+    padding: 8px;
+    border-radius: 20px;
+    background: rgba(11, 22, 34, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+    transform: translateY(140%);
+    transition: transform 0.35s ease;
+  }
+  .m-cta.is-visible {
+    transform: translateY(0);
+  }
+  .m-cta-primary {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #2b90c3, #3ec6ef);
+    color: #fff !important;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .m-cta-icon {
+    flex: 0 0 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff !important;
+    font-size: 20px;
+  }
+  html.has-mcta .callBtn,
+  html.has-mcta .callBtnList {
+    display: none !important;
+  }
+  html.has-mcta .back-to-top {
+    bottom: calc(86px + env(safe-area-inset-bottom)) !important;
+  }
+  html.has-mcta footer {
+    padding-bottom: 110px !important;
+  }
+
+  /* Footer: comfortable tap targets */
+  .footer-link ul li {
+    margin-bottom: 0;
+  }
+  .footer-link ul li a,
+  ul.footer-info li a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+  ul.footer-info li {
+    margin-bottom: 2px;
+  }
+  .footer-legal a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  /* The world-map block repeats the CTA right above the footer; skip it on phones */
+  .hotspotSection {
+    display: none !important;
+  }
+}
+
+/* FAQ accordion (FaqsSection) in dark mode */
+[data-theme="dark"] .faqs .accordion-item {
+  background-color: #151b22 !important;
+  border: 1px solid #24303c !important;
+}
+[data-theme="dark"] .faqs .accordion-item,
+[data-theme="dark"] .faqs .accordion-button,
+[data-theme="dark"] .faqs .accordion-body,
+[data-theme="dark"] .faqs .accordion-body p {
+  background-color: transparent !important;
+  color: #dbe6ee !important;
+}
+[data-theme="dark"] .faqs .accordion-button:not(.collapsed) {
+  color: #3ec6ef !important;
+}
+[data-theme="dark"] .faqs .accordion-item .number {
+  color: #5d6f7f !important;
+}

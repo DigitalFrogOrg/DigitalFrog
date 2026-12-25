@@ -7,6 +7,7 @@ import AddBootstrap from "./addbootstrap/AddBootstrap";
 import BackToTop from "./components/BackToTop";
 import CallButton from "./components/CallButton";
 import CookieConsent from "./components/CookieConsent";
+import MobileCtaBar from "./components/MobileCtaBar";
 import { site, SITE_URL, GTM_ID } from "@/config/site";
 
 // UK, EEA and Switzerland: analytics/ads cookies need opt-in consent
@@ -116,6 +117,7 @@ try{var c=localStorage.getItem('cookie_consent');if(c==='granted'){gtag('consent
         {children}
         <BackToTop />
         <CallButton />
+        <MobileCtaBar />
         <CookieConsent />
       </body>
     </html>

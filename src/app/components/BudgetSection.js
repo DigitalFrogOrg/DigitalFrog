@@ -1,311 +1,303 @@
 "use client";
-import React, { useState,useRef } from "react";
+import { useRef, useState } from "react";
+import Link from "next/link";
+import { FiCheck, FiPaperclip, FiArrowRight, FiPhone, FiMail, FiX } from "react-icons/fi";
+import { FaWhatsapp } from "react-icons/fa";
 import { submitForm } from "@/api/formServices";
-import SubMenuDropdown from "./SubMenuDropdown";
+import q from "@/styles/quote.module.css";
+
+/* Quick-quote lead form shown near the bottom of most pages.
+   Payload field names (fullName, email, projectType, timeline, nda, file)
+   are unchanged so the existing backend endpoint keeps working. */
+
+const SERVICE_GROUPS = [
+  {
+    label: "AI & Automation",
+    options: ["AI Agents & Automation", "AI & ML Development", "AI App Development", "DevOps & MLOps"],
+  },
+  {
+    label: "Apps & Software",
+    options: [
+      "iOS App Development",
+      "Android App Development",
+      "Cross-Platform App",
+      "Web App Development",
+      "Custom Software / SaaS",
+      "MVP Development",
+    ],
+  },
+  {
+    label: "Design",
+    options: ["UI/UX Design", "Website Design", "Branding & Identity", "UX Audit Sprint"],
+  },
+  {
+    label: "Growth Marketing",
+    options: ["AI Marketing", "SEO Services", "PPC & Paid Ads", "Social Media Marketing", "Digital Marketing"],
+  },
+  {
+    label: "Other",
+    options: ["Support & Maintenance", "AR & VR", "Blockchain", "Consulting / Not sure yet"],
+  },
+];
+
+const TIMELINES = ["As soon as possible", "Within 1–3 months", "In 3–6 months", "Just exploring"];
+
+const PROMISES = [
+  "A written estimate with scope, timeline and cost",
+  "An NDA before you share details, if you want one",
+  "Honest advice, even if we are not the right fit",
+  "No obligation and no pushy follow-ups",
+];
+
+const MAX_FILE_MB = 10;
+const EMPTY = { fullName: "", email: "", projectType: "", timeline: "" };
+
+const track = (cta) => {
+  if (typeof window !== "undefined") {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: "cta_click", cta_location: "quick_quote", cta_type: cta });
+  }
+};
 
 function BudgetSection() {
-  const [activeCategory, setActiveCategory] = useState(null);
-  const [activeTimeline, setActiveTimeline] = useState(null);
-  const [showProjectDropdown, setShowProjectDropdown] = useState(false);
-  const [showTimeLineDropdown, setShowTimeLineDropdown] = useState(false);
-  const projectOptions = [
-    {
-      category: "Web Development",
-      subOptions: ["AI & ML development", "Android Development", "IOS Development","No Code/Low Code Development","Mobile Game Development","Native App Development","PWA Development","Web App Development"],
-    },
-    {
-      category: "Design",
-      subOptions: ["Android App Design","iOS App Design Services","Mobile App Design"],
-    },
-    {
-      category: "Maintenance & Consulting",
-      subOptions: ["Mobile App Consulting", "Mobile App Support & Maintenance","Mobile App Testing"],
-    },
-  ];
-
-  const timelineOptions = [
-    {
-      category: "Days",
-      subOptions: ["10 days", "20 days", "More than 20 days"],
-    },
-    {
-      category: "Months",
-      subOptions: ["1 month","2 month","More than 2 months"],
-    },
-    {
-      category: "Years",
-      subOptions: ["1 Year", "2 Year","More than 2 years"],
-    },
-  ];
-
-  const [formData, setFormData] = useState({
-    fullName: "",
-    email: "",
-    projectType: "",
-    // budget: 100000,
-    timeline: "",
-  });
-  const fileInputRef = useRef(null);
+  const [form, setForm] = useState(EMPTY);
   const [nda, setNda] = useState(false);
-    const [loading,setLoading] = useState(false)
-  const [selectedFile, setSelectedFile] = useState(null);
+  const [file, setFile] = useState(null);
+  const [errors, setErrors] = useState({});
+  const [status, setStatus] = useState({ type: "idle", message: "" });
+  const fileRef = useRef(null);
 
-  const handleChange = (e) => {
+  const onChange = (e) => {
     const { name, value } = e.target;
-    setFormData({
-      ...formData,
-      [name]: value,
-    });
+    setForm((f) => ({ ...f, [name]: value }));
+    if (errors[name]) setErrors((er) => ({ ...er, [name]: undefined }));
   };
 
-  const handleNdaChange = (e) => {
-    setNda(e.target.checked);
-  };
-  const handleFileButtonClick = () => {
-    if (fileInputRef.current) {
-        fileInputRef.current.click(); 
+  const onFile = (e) => {
+    const f = e.target.files?.[0];
+    if (!f) return;
+    if (f.size > MAX_FILE_MB * 1024 * 1024) {
+      setErrors((er) => ({ ...er, file: `Please attach a file under ${MAX_FILE_MB} MB.` }));
+      e.target.value = "";
+      return;
     }
-};
-
-const handleFileChange = (e) => {
-  const file = e.target.files[0];
-  setSelectedFile(file); 
-};
-
-  const handleBudgetChange = (e) => {
-    setFormData({ ...formData, budget: e.target.value });
+    setErrors((er) => ({ ...er, file: undefined }));
+    setFile(f);
   };
 
-  const handleSubmit = async (e) => {
+  const clearFile = () => {
+    setFile(null);
+    if (fileRef.current) fileRef.current.value = "";
+  };
+
+  const validate = () => {
+    const er = {};
+    if (!form.fullName.trim()) er.fullName = "Please enter your name.";
+    if (!/^\S+@\S+\.\S+$/.test(form.email.trim())) er.email = "Please enter a valid email.";
+    if (!form.projectType) er.projectType = "Please choose a service.";
+    if (!form.timeline) er.timeline = "Please choose a timeline.";
+    setErrors(er);
+    return Object.keys(er).length === 0;
+  };
+
+  const onSubmit = async (e) => {
     e.preventDefault();
-    for (const [key, value] of Object.entries(formData)) {
-      if (!value.trim()) { 
-        alert(`Please fill in the ${key} field.`);
-        return;
-    }
-  }
-  setLoading(true)
+    if (!validate()) return;
+    setStatus({ type: "loading", message: "" });
     try {
       const payload = new FormData();
-      payload.append("fullName", formData.fullName);
-      payload.append("email", formData.email);
-      payload.append("projectType", formData.projectType);
-      payload.append("timeline", formData.timeline);
-      payload.append("nda", nda ? 'Yes' : 'No');
-      if (selectedFile) {
-        payload.append("file", selectedFile);
+      payload.append("fullName", form.fullName.trim());
+      payload.append("email", form.email.trim());
+      payload.append("projectType", form.projectType);
+      payload.append("timeline", form.timeline);
+      payload.append("nda", nda ? "Yes" : "No");
+      if (file) payload.append("file", file);
+      await submitForm(payload);
+      if (typeof window !== "undefined") {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: "generate_lead", form_name: "quick_quote", service: form.projectType });
       }
-
-      const response = await submitForm(payload)
-      alert(response.data.message)
-    } catch (error) {
-      alert("Failed to submit form.")
-    }
-    setLoading(false)
-    setSelectedFile(null); 
-    setFormData({
-      fullName: "",
-      email: "",
-      projectType: "",
-      timeline: "",
-    });
-    setNda(false)
-    if (fileInputRef.current) {
-      fileInputRef.current.value = ""; 
+      setStatus({
+        type: "success",
+        message: "Thanks! Your request is in. We read every inquiry personally and will reply by email.",
+      });
+      setForm(EMPTY);
+      setNda(false);
+      clearFile();
+    } catch {
+      setStatus({
+        type: "error",
+        message: "Something went wrong sending your request. Please try again or email info@digitalfrog.com.",
+      });
     }
   };
 
-
-  const handleCategoryClick = (category) => {
-    if (activeCategory === category) {
-      setActiveCategory(null); 
-    } else {
-      setActiveCategory(category); 
-    }
-  };
-  const handleTimeLineClick = (category) => {
-    if (activeTimeline === category) {
-      setActiveTimeline(null); 
-    } else {
-      setActiveTimeline(category); 
-    }
-  };
-
-  const handleOpenProjectType = () => {
-    setShowTimeLineDropdown(false)
-    setShowProjectDropdown(!showProjectDropdown)
-  }
-  const handleOpenTimelineType = () => {
-    setShowProjectDropdown(false)
-    setShowTimeLineDropdown(!showTimeLineDropdown)
-  }
-
-  const handleSubOptionClick = (subOption) => {
-    setFormData((prevState) => ({
-      ...prevState,
-      projectType: subOption, 
-    }));
-    setActiveCategory(null); 
-    setShowProjectDropdown(false);
-  };
-  const handleTimelineSubOptionClick = (subOption) => {
-    setFormData((prevState) => ({
-      ...prevState,
-      timeline: subOption, 
-    }));
-    setActiveTimeline(null); 
-    setShowTimeLineDropdown(false);
-  };
+  const loading = status.type === "loading";
 
   return (
-    <>
-      <div id="getInTouch" className="budget-sec">
-        <div className="container">
-          <div className="row">
-            <div className="col-md-7">
-              {/* <img
-                src="/images/SmartObject.webp"
-                alt="SmartObject"
-                className="w-100 h-100"
-              /> */}
-              <h2 style={{ fontFamily: "NobelUno-Bold !important" }} className="budgetHeading">
-                Exploring Our App
-                <br /> Development Services?
-              </h2>
-              <h4 className="subHeading my-4 budgetSubHeading">Tell us about your project vision, goals, and requirements. </h4>
-              <h3 className="mt-3 subHeading">
-                <img
-                  src="/images/clock_icon.png"
-                  alt="SmartObject"
-                  className="Clock-style icon-color"
-                />
-                We read every inquiry personally and reply as soon as we can.
-              </h3>
-              <div className="mt-4 p-3 rounded budg-sec ">
-                <ul>
-                  <li style={{color:"black"}}>
-                  Your idea stays confidential. We are happy to sign an NDA before you share any details.
-                  </li>
-                  <li>
-                  	Receive a free, customized quote along with our professional recommendations for the best approach to achieving your goals.
-                  </li>
-                  <li>
-                  	Whether or not we work together, consider us your go-to technical resource for expert advice, questions, or brainstorming support. We're here to help you succeed.
-                  </li>
-                </ul>
+    <section id="getInTouch" className={q.section} aria-labelledby="quick-quote-title">
+      <div className="container">
+        <div className="row g-4 g-lg-5 align-items-center">
+          <div className="col-lg-6">
+            <span className={q.eyebrow}>Free project estimate</span>
+            <h2 id="quick-quote-title" className={q.h2}>
+              Tell us what you are building. <span>We will tell you how.</span>
+            </h2>
+            <p className={q.lead}>
+              Share a few details and we will come back with a recommended approach and a clear
+              estimate. We read every inquiry personally.
+            </p>
+            <ul className={q.promises}>
+              {PROMISES.map((p) => (
+                <li key={p}>
+                  <span className={q.tick} aria-hidden="true">
+                    <FiCheck />
+                  </span>
+                  {p}
+                </li>
+              ))}
+            </ul>
+            <div className={q.direct}>
+              <a href="tel:+13463608407" onClick={() => track("call")}>
+                <FiPhone aria-hidden="true" /> +1 (346) 360-8407
+              </a>
+              <a href="mailto:info@digitalfrog.com" onClick={() => track("email")}>
+                <FiMail aria-hidden="true" /> info@digitalfrog.com
+              </a>
+              <a
+                href="https://wa.me/13463608407?text=Hi%20Digital%20Frog%2C%20I%27d%20like%20to%20discuss%20a%20project."
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => track("whatsapp")}
+              >
+                <FaWhatsapp aria-hidden="true" /> WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <div className="col-lg-6">
+            <form className={q.card} onSubmit={onSubmit} noValidate>
+              <h3 className={q.cardTitle}>Get your free estimate</h3>
+              <p className={q.cardSub}>Takes under a minute. No obligation.</p>
+
+              <div className={q.grid}>
+                <div className={q.field}>
+                  <label htmlFor="qq-name">Full name</label>
+                  <input
+                    id="qq-name"
+                    name="fullName"
+                    type="text"
+                    autoComplete="name"
+                    placeholder="Jane Smith"
+                    value={form.fullName}
+                    onChange={onChange}
+                    aria-invalid={!!errors.fullName}
+                    aria-describedby={errors.fullName ? "qq-name-err" : undefined}
+                  />
+                  {errors.fullName && <span id="qq-name-err" className={q.err}>{errors.fullName}</span>}
+                </div>
+                <div className={q.field}>
+                  <label htmlFor="qq-email">Work email</label>
+                  <input
+                    id="qq-email"
+                    name="email"
+                    type="email"
+                    inputMode="email"
+                    autoComplete="email"
+                    placeholder="jane@company.com"
+                    value={form.email}
+                    onChange={onChange}
+                    aria-invalid={!!errors.email}
+                    aria-describedby={errors.email ? "qq-email-err" : undefined}
+                  />
+                  {errors.email && <span id="qq-email-err" className={q.err}>{errors.email}</span>}
+                </div>
+                <div className={q.field}>
+                  <label htmlFor="qq-service">What do you need?</label>
+                  <select
+                    id="qq-service"
+                    name="projectType"
+                    value={form.projectType}
+                    onChange={onChange}
+                    aria-invalid={!!errors.projectType}
+                    aria-describedby={errors.projectType ? "qq-service-err" : undefined}
+                  >
+                    <option value="">Select a service</option>
+                    {SERVICE_GROUPS.map((g) => (
+                      <optgroup key={g.label} label={g.label}>
+                        {g.options.map((o) => (
+                          <option key={o} value={o}>
+                            {o}
+                          </option>
+                        ))}
+                      </optgroup>
+                    ))}
+                  </select>
+                  {errors.projectType && <span id="qq-service-err" className={q.err}>{errors.projectType}</span>}
+                </div>
+                <div className={q.field}>
+                  <label htmlFor="qq-timeline">When do you want to start?</label>
+                  <select
+                    id="qq-timeline"
+                    name="timeline"
+                    value={form.timeline}
+                    onChange={onChange}
+                    aria-invalid={!!errors.timeline}
+                    aria-describedby={errors.timeline ? "qq-timeline-err" : undefined}
+                  >
+                    <option value="">Select a timeline</option>
+                    {TIMELINES.map((t) => (
+                      <option key={t} value={t}>
+                        {t}
+                      </option>
+                    ))}
+                  </select>
+                  {errors.timeline && <span id="qq-timeline-err" className={q.err}>{errors.timeline}</span>}
+                </div>
               </div>
-              {/* <div className="divider"></div> */}
-              <br />
 
-              <h6 className="budgetLast">
-                Alternatively, contact us via phone
-                <a href="tel:13463608407"><span style={{fontWeight:"bold"}}> +1 (346) 360-8407 </span></a>
-                or email
-                <a href="mailto:info@digitalfrog.com">
-                <span style={{fontWeight:"bold"}}> info@digitalfrog.com</span>
-                </a>
-              </h6>
-            </div>
-            <div className="col-md-5 divPadding d-flex align-items-center">
-              <form onSubmit={handleSubmit} className="projectForm w-100">
-                <div className="row">
-                  <div className="col-md-6 mt-3">
-                    <input
-                      type="text"
-                      className="form-control"
-                      placeholder="Your Full Name..."
-                      name="fullName"
-                      value={formData.fullName}
-                      onChange={handleChange}
-                    />
-                  </div>
-                  <div className="col-md-6 mt-3">
-                    <input
-                      type="email"
-                      className="form-control"
-                      placeholder="Your Email Address..."
-                      name="email"
-                      value={formData.email}
-                      onChange={handleChange}
-                    />
-                  </div>
+              <div className={q.extras}>
+                <label className={q.check}>
+                  <input type="checkbox" checked={nda} onChange={(e) => setNda(e.target.checked)} />
+                  <span>Sign an NDA first</span>
+                </label>
+                <input ref={fileRef} type="file" onChange={onFile} hidden id="qq-file" />
+                {file ? (
+                  <span className={q.fileChip}>
+                    <FiPaperclip aria-hidden="true" />
+                    <span className={q.fileName}>{file.name}</span>
+                    <button type="button" onClick={clearFile} aria-label="Remove attachment">
+                      <FiX />
+                    </button>
+                  </span>
+                ) : (
+                  <label htmlFor="qq-file" className={q.attach}>
+                    <FiPaperclip aria-hidden="true" /> Attach a brief (optional)
+                  </label>
+                )}
+              </div>
+              {errors.file && <span className={q.err}>{errors.file}</span>}
 
-                </div>
+              <button type="submit" className={q.submit} disabled={loading}>
+                {loading ? "Sending…" : "Get my free estimate"}
+                {!loading && <FiArrowRight aria-hidden="true" />}
+              </button>
 
+              <div aria-live="polite">
+                {status.message && (
+                  <p className={status.type === "success" ? q.ok : q.fail}>{status.message}</p>
+                )}
+              </div>
 
-                <div className="form-group mt-3" style={{position:'relative'}}>
-                  <div onClick={handleOpenProjectType} style={{borderColor:showProjectDropdown?'#2b90c3':'rgb(216, 215, 215)',color:showProjectDropdown?'#2b90c3':''}} className="customSelect">
-                    <div>
-                      {formData.projectType || "Type of Project"}
-                    </div>
-                    <div>
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" width={"15px"} height={"15px"} stroke-width="1.5" stroke="currentColor">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
-                    </svg>
-                    </div>
-                  </div>
-                 {showProjectDropdown && <SubMenuDropdown closeDropdown={() => setShowProjectDropdown(false)} data={projectOptions} handleCategoryClick={handleCategoryClick} activeCategory={activeCategory} handleSubOptionClick={handleSubOptionClick}   />}   
-                </div>
-                <div className="form-group mt-3" style={{position:'relative'}}>
-                <div onClick={handleOpenTimelineType} style={{borderColor:showTimeLineDropdown?'#2b90c3':'rgb(216, 215, 215)',color:showTimeLineDropdown?'#2b90c3':''}} className="customSelect">
-                    <div>
-                      {formData.timeline || "Select Timeline"}
-                    </div>
-                    <div>
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" width={"15px"} height={"15px"} stroke-width="1.5" stroke="currentColor">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
-                    </svg>
-                    </div>
-                </div>
-                {showTimeLineDropdown && <SubMenuDropdown closeDropdown={() => setShowTimeLineDropdown(false)} data={timelineOptions} handleCategoryClick={handleTimeLineClick} activeCategory={activeTimeline} handleSubOptionClick={handleTimelineSubOptionClick}   />}   
-                </div>
-
-                <input
-                                    type="file"
-                                    ref={fileInputRef}
-                                    style={{ display: "none" }}
-                                    onChange={handleFileChange}
-                                />
-
-                <div className="form-group d-flex gap-2 ms-2 align-items-center mt-4 mb-3">
-                <div class="custom-checkbox">
-                  <input type="checkbox" name='nda' checked={nda} onChange={handleNdaChange}  id="checkbox" />
-                  <label for="checkbox"></label>
-                </div>
-                <div style={{fontSize: "16px",color:'#2C3E52',fontWeight:'400',marginLeft:'5px'}}>
-                  Protect Under NDA
-                </div>
-                </div>
-
-                <div className="d-flex align-items-center gap-3 flex-wrap">
-                <button type="submit" disabled={loading} className="second-btn">
-                 {loading ? 'Submitting...':'Submit Now'}
-                </button>
-                <button type="button" onClick={handleFileButtonClick} className="file-btn">
-                <img
-                    src="./images/file-upload.png"
-                    />
-                </button>
-                {selectedFile && (<span>
-                  {selectedFile.name}
-                </span>)}
-                {/* <button type="button" onClick={handleFileButtonClick} className="btn file-btn">
-                  <img
-                    src="./images/file-upload.png"
-                    />
-                {selectedFile && (<span className="m-2">
-                  {selectedFile.name}
-                </span>)}
-                </button> */}
-                </div>  
-              
-                
-              </form>
-            </div>
+              <p className={q.legal}>
+                By sending this form you agree that we may contact you about your inquiry, as described in
+                our <Link href="/privacy-policy">Privacy Policy</Link>.
+              </p>
+            </form>
           </div>
         </div>
       </div>
-    </>
+    </section>
   );
 }
 

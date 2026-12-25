@@ -1,12 +1,12 @@
 'use client';
 
 import React, { useState, useEffect,useRef } from 'react';
-import { FaPhone,FaHeadphones,FaSkype,FaWhatsapp } from 'react-icons/fa';
+import { FaPhone,FaHeadphones,FaWhatsapp } from 'react-icons/fa';
 
 const CallButton = () => {
   const [isOpen, setIsOpen] = useState(false);
   const divRef = useRef(null);
-  const message = 'Hello%digitalfrog%Team';
+  const message = 'Hi%20Digital%20Frog%20team';
 
   const handleOutsideClick = (event) => {
     if (divRef.current && !divRef.current.contains(event.target)) {
@@ -79,22 +79,12 @@ const CallButton = () => {
         </div>
 
         <div className='p-3'>
-        <div className='d-flex align-items-start gap-2'>
-         <div>
-            <FaSkype color='#2b90c3' size={20} />
-          </div>
-          <div className='underlineHover'>
-            <a href="skype:digitalfrog?chat" target='_blank'>
-            Digital Frog
-            </a>
-          </div>
-         </div>
          <div className='d-flex align-items-start py-2 gap-2'>
          <div>
           <FaWhatsapp color='#2b90c3' size={20} />
           </div>
           <div className='underlineHover'>
-            <a href={`https://wa.me/+13463608407?text=${message}`} target='_blank'>
+            <a href={`https://wa.me/13463608407?text=${message}`} target='_blank' rel='noopener noreferrer'>
               +1 (346) 360-8407
             </a>
           </div>

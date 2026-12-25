@@ -1,4 +1,5 @@
 import React from "react";
+import sv from "@/styles/service.module.css";
 
 function FaqItem({ questionId, question, answer, isOpen }) {
   return (
@@ -40,7 +41,12 @@ function FaqsSection({ faqs }) {
       <div className="row">
         <div className="col-md-1"></div>
         <div className="col-md-10 text-center">
-          <h2 className="mb-5 mainHeadingMobile">Frequently Asked Questions</h2>
+          <div className={`${sv.head} ${sv.center}`}>
+            <span className={sv.eyebrow}>FAQs</span>
+            <h2 className={sv.h2}>
+              Frequently Asked <span>Questions</span>
+            </h2>
+          </div>
           <div className="accordion" id="accordion-main">
             {faqs.map((faq, index) => (
               <FaqItem

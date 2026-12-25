@@ -265,7 +265,7 @@ export default function ServicePage({ data, Icon }) {
       <section className={s.section}>
         <div className="container">
           <SectionHead eyebrow="Industries & use cases" heading={d.industries.heading} text={d.industries.text} />
-          <div className="row g-4">
+          <div className="row g-4 m-swipe">
             {d.industries.items.map((it, i) => (
               <div className="col-md-6 col-lg-4" key={it.heading}>
                 <article className={s.industry}>
@@ -324,7 +324,7 @@ export default function ServicePage({ data, Icon }) {
       <section className={`${s.section} ${s.tint}`}>
         <div className="container">
           <SectionHead eyebrow="Why Digital Frog" heading={d.why.heading || "Why Teams <span>Choose Us</span>"} text={d.why.text} />
-          <div className="row g-4">
+          <div className="row g-4 m-swipe">
             {d.why.items.map((it, i) => (
               <div className="col-md-6 col-lg-4" key={it.heading}>
                 <article className={s.why}>
@@ -348,7 +348,7 @@ export default function ServicePage({ data, Icon }) {
             heading="Flexible Ways <span>to Work Together</span>"
             text="Pick the model that fits your stage and budget. Every engagement starts with a free consultation and a written estimate."
           />
-          <div className="row g-4">
+          <div className="row g-4 m-swipe">
             {ENGAGEMENT.map((m) => (
               <div className="col-md-4" key={m.heading}>
                 <article className={s.model}>
@@ -375,7 +375,7 @@ export default function ServicePage({ data, Icon }) {
                 View all case studies <Fi.FiArrowRight />
               </Link>
             </div>
-            <div className="row g-4">
+            <div className="row g-4 m-swipe">
               {work.map((c) => (
                 <div className="col-md-4" key={c.slug}>
                   <Link href={`/case-studies/${c.slug}`} className={s.work}>

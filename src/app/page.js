@@ -271,7 +271,7 @@ export default function Home() {
             </h2>
             <p className={s.lead}>What founders and product leaders get when they build with us.</p>
           </div>
-          <div className="row g-4">
+          <div className="row g-4 m-swipe">
             {WHY.map((w) => (
               <div className="col-md-6 col-lg-4" key={w.heading}>
                 <article className={s.why}>
@@ -330,7 +330,7 @@ export default function Home() {
               View all case studies <Fi.FiArrowRight />
             </Link>
           </div>
-          <div className="row g-4">
+          <div className="row g-4 m-swipe">
             {work.map((c) => (
               <div className="col-md-4" key={c.slug}>
                 <Link href={`/case-studies/${c.slug}`} className={s.work}>
@@ -391,7 +391,7 @@ export default function Home() {
             </h2>
             <p className={s.lead}>Every engagement starts with a free consultation and a written estimate.</p>
           </div>
-          <div className="row g-4">
+          <div className="row g-4 m-swipe">
             {ENGAGEMENT.map((m) => (
               <div className="col-md-4" key={m.heading}>
                 <article className={s.model}>

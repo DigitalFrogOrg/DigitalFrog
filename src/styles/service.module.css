@@ -943,6 +943,94 @@
   }
 }
 
+/* ---------- Phones: compact, thumb-friendly ---------- */
+@media (max-width: 767.98px) {
+  .h2 {
+    font-size: 28px;
+  }
+  .lead {
+    font-size: 16px;
+  }
+  .ctas {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .ctas > a {
+    width: 100%;
+    justify-content: center;
+    min-height: 52px;
+  }
+  .crumbs {
+    gap: 2px 8px;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .crumbs a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+  }
+  .textLink {
+    min-height: 44px;
+  }
+  .card,
+  .why,
+  .model {
+    padding: 24px 20px;
+  }
+  .card h3,
+  .why h3,
+  .model h3,
+  .industry h3,
+  .work h3 {
+    font-size: 19px;
+  }
+  .card p,
+  .why p,
+  .model p,
+  .industry p {
+    font-size: 15px;
+  }
+  .icon {
+    width: 46px;
+    height: 46px;
+    font-size: 22px;
+    border-radius: 14px;
+    margin-bottom: 16px;
+  }
+  .industry {
+    padding: 20px 18px;
+    gap: 14px;
+  }
+  /* Process: compact numbered timeline instead of six tall cards */
+  .steps {
+    gap: 12px;
+  }
+  .step {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    column-gap: 14px;
+    padding: 20px 18px;
+    border-radius: 16px;
+  }
+  .num {
+    grid-row: 1 / span 2;
+    font-size: 30px;
+    margin: 2px 0 0;
+  }
+  .step h3 {
+    font-size: 18px;
+    margin-bottom: 6px;
+  }
+  .step p {
+    font-size: 14.5px;
+    margin: 0;
+  }
+  .workBody {
+    padding: 18px 20px 20px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .orbit,
   .chip,

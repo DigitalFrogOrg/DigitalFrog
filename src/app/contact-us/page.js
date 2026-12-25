@@ -3,7 +3,6 @@ import Link from "next/link";
 import * as Fi from "react-icons/fi";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
-import BudgetSection from "../components/BudgetSection";
 import PageHero from "../components/PageHero";
 import FaqAccordion, { faqJsonLd } from "../components/FaqAccordion";
 import ContactForm from "./ContactForm";
@@ -178,7 +177,6 @@ export default function ContactUs() {
         </div>
       </section>
 
-      <BudgetSection />
       <Footer />
     </>
   );
