@@ -247,6 +247,10 @@
 
 /* ---------- Responsive ---------- */
 @media (max-width: 991px) {
+  /* clear the sticky mobile header (71px) when jumping to a section */
+  .part {
+    scroll-margin-top: 96px;
+  }
   .grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 28px;

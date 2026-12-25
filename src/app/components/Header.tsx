@@ -1,12 +1,13 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { FaBars, FaTimes } from "react-icons/fa";
-import { FaFacebookF, FaInstagram, FaLinkedinIn } from "react-icons/fa";
+import { FaFacebookF, FaInstagram, FaLinkedinIn, FaWhatsapp } from "react-icons/fa";
+import { FiArrowRight, FiPhone } from "react-icons/fi";
 import { RxCross1 } from "react-icons/rx";
 import Link from "next/link";
 import type { Route } from "next";
-import type { KeyboardEvent } from "react";
-import { usePathname } from "next/navigation";
+import type { KeyboardEvent, MouseEvent as ReactMouseEvent } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import Popup from "./Popup";
 import PopupMenu from "./PopupMenu";
 import appStore from "../../store/store";
@@ -14,6 +15,13 @@ import ThemeToggle, { useTheme } from "./ThemeToggle";
 
 type NavLink = { href: Route; text: string; badge?: string };
 type TabKey = "development" | "design" | "marketing" | "maintenance";
+
+const WHATSAPP = "https://wa.me/13463608407?text=Hi%20Digital%20Frog%2C%20I%27d%20like%20to%20discuss%20a%20project.";
+
+const track = (cta: string) => {
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ event: "cta_click", cta_location: "menu", cta_type: cta });
+};
 
 function Header() {
   const [activeTab, setActiveTab] = useState<TabKey>("development");
@@ -94,6 +102,68 @@ function Header() {
   };
   
   const pathname = usePathname();
+  const router = useRouter();
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+  // True while the menu owns the extra history entry pushed when it opened
+  const historyEntryRef = useRef(false);
+
+  // Full-screen menu: Escape and the phone's Back button close it; focus moves into it
+  useEffect(() => {
+    if (!isOpen) return;
+    const previousFocus = document.activeElement as HTMLElement | null;
+    // Wait a frame: the menu becomes visible (and focusable) once its class is applied
+    const focusTimer = window.setTimeout(() => closeBtnRef.current?.focus(), 60);
+    window.history.pushState({ ...window.history.state, digitalFrogMenu: true }, "");
+    historyEntryRef.current = true;
+
+    const onKey = (e: globalThis.KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setIsOpen(false);
+      if (historyEntryRef.current) {
+        historyEntryRef.current = false;
+        window.history.back();
+      }
+    };
+    const onPop = () => {
+      historyEntryRef.current = false;
+      setIsOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("popstate", onPop);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("popstate", onPop);
+      window.clearTimeout(focusTimer);
+      previousFocus?.focus?.();
+    };
+  }, [isOpen]);
+
+  const closeMenu = () => {
+    setIsOpen(false);
+    if (historyEntryRef.current) {
+      historyEntryRef.current = false;
+      window.history.back();
+    }
+  };
+
+  // Internal links in the menu replace the menu's history entry, so Back returns to the
+  // page the visitor came from (not to the same page with the menu closed).
+  const onMenuLinkClick = (e: ReactMouseEvent<HTMLElement>) => {
+    const a = (e.target as HTMLElement).closest("a");
+    const href = a?.getAttribute("href");
+    if (!a || !href || !href.startsWith("/") || a.getAttribute("role") === "button") return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (href === pathname) {
+      closeMenu();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    historyEntryRef.current = false;
+    setIsOpen(false);
+    router.replace(href as Route);
+  };
 
   useEffect(() => {
 
@@ -113,7 +183,8 @@ function Header() {
   }, []);
 
   const toggleNavbar = () => {
-    setIsOpen(!isOpen); // Toggle both the mobile menu and full-screen menu
+    if (isOpen) closeMenu();
+    else setIsOpen(true);
   };
 
 
@@ -335,20 +406,29 @@ function Header() {
       </header>
 
       {/* Button to toggle the full-screen menu */}
-      <div className={`bars-btn-container ${(showButton && !showScroll) ? "show" : ""}`}>
+      <div className={`bars-btn-container ${showButton && !showScroll && !isOpen ? "show" : ""}`}>
         <button className="bars-btn" type="button" onClick={toggleNavbar} aria-label={isOpen ? "Close menu" : "Open menu"} aria-expanded={isOpen ? "true" : "false"}>
           {isOpen ? <FaTimes /> : <FaBars />}
         </button>
       </div>
 
       {/* Full-screen menu */}
-      <div className={`main-full-menu ${isOpen ? "menu-active" : ""}`}>
+      <div
+        className={`main-full-menu ${isOpen ? "menu-active" : ""}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Site menu"
+        onClickCapture={onMenuLinkClick}
+      >
+        <button ref={closeBtnRef} className="bars-btn menu-close" type="button" onClick={closeMenu} aria-label="Close menu">
+          <FaTimes />
+        </button>
         <div className="row h-100">
           <div className="col-md-8 h-100 right-main-menu">
             <Link href="/">
               <img
                 src={theme === "light" ? "/images/black-Logo.png" : "/images/white-Logo.png"}
-                alt="Digital Frog"
+                alt="Digital Frog home"
                 className="container-fluid"
               />
             </Link>
@@ -512,16 +592,32 @@ function Header() {
             
           </li>
               <li><Link href="/ai-automation">AI &amp; Automation</Link></li>
+              <li><Link href="/how-we-do-it">How We Do It</Link></li>
               <li><Link href="/achievements">Achievements</Link></li>
+              <li><Link href="/blog">Blog</Link></li>
               <li><Link href="/faqs">FAQs</Link></li>
               <li><Link href="/contact-us">Contact Us</Link></li>
             </ul>
+            <div className="menu-actions">
+              <Link href="/contact-us" className="menu-cta" onClick={() => track("consultation")}>
+                Free consultation <FiArrowRight aria-hidden="true" />
+              </Link>
+              <div className="menu-quick">
+                <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" onClick={() => track("whatsapp")}>
+                  <FaWhatsapp />
+                </a>
+                <a href="tel:+13463608407" aria-label="Call +1 (346) 360-8407" onClick={() => track("call")}>
+                  <FiPhone />
+                </a>
+                <ThemeToggle />
+              </div>
+            </div>
 
             <ul className="social-media" style={{  filter : "invert(44%) sepia(95%) saturate(397%) hue-rotate(156deg) brightness(94%) contrast(89%)"
 }}>
-              <li><a href="https://www.facebook.com/digitalfrog.io" target="_blank"><FaFacebookF /></a></li>
-              <li><a href="https://www.instagram.com/digitalfrog.io?igsh=MTJjejMwb2RiMWgycQ==" target="_blank"><FaInstagram /></a></li>
-              <li><a href="https://www.linkedin.com/company/digitalfrog.co/posts/?feedView=all" target="_blank"><FaLinkedinIn /></a></li>
+              <li><a href="https://www.facebook.com/digitalfrog.io" target="_blank" rel="noopener noreferrer" aria-label="Digital Frog on Facebook"><FaFacebookF /></a></li>
+              <li><a href="https://www.instagram.com/digitalfrog.io?igsh=MTJjejMwb2RiMWgycQ==" target="_blank" rel="noopener noreferrer" aria-label="Digital Frog on Instagram"><FaInstagram /></a></li>
+              <li><a href="https://www.linkedin.com/company/digitalfrog.co/posts/?feedView=all" target="_blank" rel="noopener noreferrer" aria-label="Digital Frog on LinkedIn"><FaLinkedinIn /></a></li>
             </ul>
           </div>
           <div className="col-md-4 left-menu-img h-100"></div>

@@ -39,7 +39,7 @@ function Footer() {
               </Link>
               <ul className="footer-info">
                 <li>
-                  <FaPhoneAlt /> <a href="tel:13463608407">+1 (346) 360-8407</a>
+                  <FaPhoneAlt /> <a href="tel:+13463608407">+1 (346) 360-8407</a>
                 </li>
                 <li>
                   <FaEnvelope />{" "}

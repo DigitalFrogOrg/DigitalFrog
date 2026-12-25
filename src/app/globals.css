@@ -5596,8 +5596,9 @@ textarea:focus {
     /* border-bottom: 1px solid #000; */
   }
 
-  .mid-mega-option ul li a:first-child::after {
-    content: " ➔"; /* Adds an arrow after the first anchor */
+  /* Arrow on the category buttons only, not on the service links nested under them */
+  .mid-mega-option > ul > li > a:first-child::after {
+    content: " ➔";
     color: #fff; /* Make the arrow blue */
     font-size: 16px; /* Adjust the size of the arrow */
     display: flex;
@@ -6283,4 +6284,70 @@ filter: invert(44%) sepia(95%) saturate(397%) hue-rotate(156deg) brightness(94%)
 }
 [data-theme="dark"] .faqs .accordion-item .number {
   color: #5d6f7f !important;
+}
+
+/* ---------- Full-screen menu: close button, actions ---------- */
+.main-full-menu .menu-close {
+  z-index: 102;
+}
+.right-main-menu {
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+}
+.menu-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin: 8px 0 18px;
+}
+.menu-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 26px;
+  border-radius: 40px;
+  background: #2b90c3;
+  color: #fff !important;
+  font-weight: 700;
+  text-decoration: none;
+}
+.menu-cta:hover {
+  background: #237aa6;
+}
+.menu-quick {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.menu-quick a {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid rgba(125, 129, 139, 0.35);
+  color: var(--heading-color);
+  font-size: 18px;
+}
+.menu-quick a:hover {
+  border-color: #2b90c3;
+  color: #2b90c3;
+}
+
+/* ---------- Mobile/tablet: sticky header ----------
+   Below 992px the header (logo, theme toggle, menu button) stays pinned while scrolling,
+   so the menu is always one tap away. Desktop keeps the floating menu button. */
+@media (max-width: 991.98px) {
+  header.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 99;
+    box-shadow: 0 1px 0 rgba(125, 129, 139, 0.18);
+  }
+  .bars-btn-container {
+    display: none !important;
+  }
 }
