@@ -8,6 +8,9 @@ import Link from "next/link";
 import {faqData,developerAdequacies,whyChooseUs} from './data'
 import DropUsALine from "../components/DropUsALine";
 import AppCard from "../components/appCard";
+import { pageMeta } from "@/config/seo";
+
+export const metadata = pageMeta("/android-development");
 
 const page = () => {
   

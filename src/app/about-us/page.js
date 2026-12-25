@@ -4,6 +4,9 @@ import Footer from "../components/Footer";
 import InnerCta from "../components/InnerCta";
 import RecentNews from "../components/RecentNews";
 import MainBanner from "../components/MainBanner";
+import { pageMeta } from "@/config/seo";
+
+export const metadata = pageMeta("/about-us");
 
 function page() {
   const marqueeItems = [

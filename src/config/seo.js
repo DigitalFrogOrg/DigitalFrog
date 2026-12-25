@@ -1,0 +1,155 @@
+import { site } from "./site";
+
+// Per-page titles (the " | Digital Frog" suffix is added by the root layout's title template)
+// and meta descriptions (aim for ~150 characters).
+export const pages = {
+  "/": {
+    title: `${site.name} | ${site.tagline}`,
+    absolute: true,
+    description: site.description,
+  },
+  "/about-us": {
+    title: "About Us",
+    description:
+      "Meet Digital Frog: a product team of designers, engineers and AI specialists building apps and automation that deliver measurable business results.",
+  },
+  "/how-we-do-it": {
+    title: "How We Work",
+    description:
+      "Our proven process from discovery and design to development, launch and growth, so your app or automation project ships on time and on budget.",
+  },
+  "/achievements": {
+    title: "Achievements & Results",
+    description:
+      "Awards, milestones and results from the apps and digital products Digital Frog has delivered for startups and global brands.",
+  },
+  "/faqs": {
+    title: "FAQs",
+    description:
+      "Answers to common questions about working with Digital Frog: timelines, pricing, technology choices, support and how projects get started.",
+  },
+  "/contact-us": {
+    title: "Contact Us",
+    description:
+      "Tell us about your project. Get in touch with Digital Frog for app development, AI solutions and business automation, and we will reply within one business day.",
+  },
+  "/privacy-policy": {
+    title: "Privacy Policy",
+    description: "How Digital Frog collects, uses and protects your personal information.",
+  },
+  "/terms-condition": {
+    title: "Terms & Conditions",
+    description: "The terms and conditions that apply to using the Digital Frog website and services.",
+  },
+
+  // AI
+  "/ai-app-development": {
+    title: "AI App Development Services",
+    description:
+      "Custom AI app development: chatbots, NLP, computer vision and predictive analytics built into apps that automate work and delight users.",
+  },
+  "/ai-ml-development": {
+    title: "AI & Machine Learning Development",
+    description:
+      "Machine learning and AI development services: custom models, data pipelines and intelligent features that turn your data into decisions.",
+  },
+
+  // Mobile & app development
+  "/ios-development": {
+    title: "iOS App Development Services",
+    description:
+      "Native iPhone and iPad apps built with Swift and SwiftUI: fast, secure and designed to App Store standards by Digital Frog's iOS team.",
+  },
+  "/android-development": {
+    title: "Android App Development Services",
+    description:
+      "High-performance Android apps built with Kotlin and modern Jetpack libraries, tested across devices and ready for Google Play.",
+  },
+  "/native-app-development": {
+    title: "Native App Development",
+    description:
+      "Native iOS and Android app development for maximum speed, reliability and access to every device capability.",
+  },
+  "/pwa-development": {
+    title: "Progressive Web App (PWA) Development",
+    description:
+      "Fast, installable progressive web apps that work offline and feel native on any device, without the app-store overhead.",
+  },
+  "/web-app-development": {
+    title: "Web App Development Services",
+    description:
+      "Scalable web applications and platforms built with modern frameworks: secure, fast and designed to grow with your business.",
+  },
+  "/no-code-development": {
+    title: "No-Code & Low-Code Development",
+    description:
+      "Launch faster with no-code and low-code apps and workflows: MVPs, internal tools and automations delivered in weeks, not months.",
+  },
+  "/mobile-game-development": {
+    title: "Mobile Game Development",
+    description:
+      "Engaging mobile games for iOS and Android, from concept and art to gameplay, monetisation and live operations.",
+  },
+
+  // Design
+  "/mobile-app-design": {
+    title: "Mobile App Design Services",
+    description:
+      "UX/UI design for mobile apps: research, wireframes, prototypes and polished interfaces that users love and that convert.",
+  },
+  "/ios-app-design": {
+    title: "iOS App Design",
+    description:
+      "iOS app design that follows Apple's Human Interface Guidelines: intuitive flows, beautiful interfaces and pixel-perfect handoff.",
+  },
+  "/android-app-design": {
+    title: "Android App Design",
+    description:
+      "Android app design based on Material Design: clean, accessible interfaces optimised for every screen size.",
+  },
+
+  // Consulting & support
+  "/mobile-app-consulting": {
+    title: "Mobile App Consulting",
+    description:
+      "Expert mobile app consulting: product strategy, technology choices, architecture reviews and roadmaps that de-risk your investment.",
+  },
+  "/mobile-app-testing": {
+    title: "Mobile App Testing & QA",
+    description:
+      "Manual and automated mobile app testing across real devices: functional, performance and security QA for a flawless launch.",
+  },
+  "/mobile-app-support": {
+    title: "App Maintenance & Support",
+    description:
+      "Ongoing app maintenance and support: monitoring, updates, bug fixes and new features that keep your app fast, secure and current.",
+  },
+};
+
+/** Build a Next.js metadata object for a route. */
+export function pageMeta(path, overrides = {}) {
+  const p = pages[path] || {};
+  const title = overrides.title ?? p.title;
+  const description = overrides.description ?? p.description ?? site.description;
+  return {
+    title: p.absolute ? { absolute: title } : title,
+    description,
+    alternates: { canonical: path },
+    // openGraph/twitter objects replace (not merge with) the root layout's, so repeat the shared fields
+    openGraph: {
+      title: p.absolute ? title : `${title} | ${site.name}`,
+      description,
+      url: path,
+      siteName: site.name,
+      type: overrides.ogType || "website",
+      locale: "en_US",
+      images: [{ url: overrides.image || site.ogImage, width: 1200, height: 630, alt: site.name }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: p.absolute ? title : `${title} | ${site.name}`,
+      description,
+      images: [overrides.image || site.ogImage],
+    },
+  };
+}

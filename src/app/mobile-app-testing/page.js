@@ -10,6 +10,9 @@ import Link from "next/link";
 import {faqData,topNotch,whyCynergy,testingApp,inevitable} from './data'
 import DropUsALine from "../components/DropUsALine";
 import AppCard from "../components/appCard";
+import { pageMeta } from "@/config/seo";
+
+export const metadata = pageMeta("/mobile-app-testing");
 
 const page = () => {
   

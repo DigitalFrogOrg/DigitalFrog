@@ -7,6 +7,9 @@ import MainBanner from "../components/MainBanner";
 import { faqData,topNotch,benefits } from "./data";
 import DropUsALine from "../components/DropUsALine";
 import AppCard from "../components/appCard";
+import { pageMeta } from "@/config/seo";
+
+export const metadata = pageMeta("/mobile-app-design");
 
 const page = () => {
  

@@ -10,6 +10,9 @@ import {section2Data,section3Data,section5Data,chooseUsData,faqData} from './dat
 import DropUsALine from "../components/DropUsALine";
 import AppCard from "../components/appCard";
 import Image from "next/image";
+import { pageMeta } from "@/config/seo";
+
+export const metadata = pageMeta("/web-app-development");
 
 const page = () => {
 

@@ -8,6 +8,9 @@ import Link from "next/link";
 import DropUsALine from "../components/DropUsALine";
 import { faqData,processes,cynergyStudio,whyChooseUs } from "./data";
 import AppCard from "../components/appCard";
+import { pageMeta } from "@/config/seo";
+
+export const metadata = pageMeta("/ios-development");
 
 const page = () => {
  

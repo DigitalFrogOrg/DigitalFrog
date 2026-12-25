@@ -9,6 +9,9 @@ import { faqData,empowerWithEase,cardData } from "./data";
 import DropUsALine from "../components/DropUsALine";
 import AppCard from "../components/appCard";
 import AchievementCard from "../components/AchievementCard";
+import { pageMeta } from "@/config/seo";
+
+export const metadata = pageMeta("/no-code-development");
 
 const page = () => {
  

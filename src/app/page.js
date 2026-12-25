@@ -19,6 +19,9 @@ import GrowthSec from "./components/GrowthSec";
 import CustomizeHeading from "./components/CustomizeHeading";
 import VideoPlayer from "./components/VideoPlayer/VideoPlayer";
 import Link from "next/link";
+import { pageMeta } from "@/config/seo";
+
+export const metadata = pageMeta("/");
 
 export default function Home() {
   const faqData = [

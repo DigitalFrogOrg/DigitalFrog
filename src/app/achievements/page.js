@@ -4,6 +4,9 @@ import CaseStudySlider from "../components/CaseStudySlider";
 import RecentNews from "../components/RecentNews";
 import {cardData} from './data'
 import AchievementCard from "../components/AchievementCard";
+import { pageMeta } from "@/config/seo";
+
+export const metadata = pageMeta("/achievements");
 
 
 const page = () => {

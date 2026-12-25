@@ -10,6 +10,9 @@ import {faqData,designProcess,workingWith,whyChooseUs} from './data'
 import DropUsALine from "../components/DropUsALine";
 import AppCard from "../components/appCard";
 import AppImageCard from "../components/AppImageCard";
+import { pageMeta } from "@/config/seo";
+
+export const metadata = pageMeta("/ios-app-design");
 
 const page = () => {
 

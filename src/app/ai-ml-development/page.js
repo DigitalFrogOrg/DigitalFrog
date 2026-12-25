@@ -9,6 +9,9 @@ import {faqData,aiSoftware,aiBenefits,sliderData} from './data'
 import DropUsALine from "../components/DropUsALine";
 import AppCard from "../components/appCard";
 import AppImageCard from "../components/AppImageCard";
+import { pageMeta } from "@/config/seo";
+
+export const metadata = pageMeta("/ai-ml-development");
 const Page = () => {
            
 
@@ -93,7 +96,7 @@ const Page = () => {
         </div>
       </div>
 
-      <IOSAppDesignServices data={sliderData} heading="AI & ML  Development <br /> Services" description="Cynergy’s AI & ML development services offer a wide range of benefits that empower businesses to enhance operational efficiency, improve decision-making, and drive innovation. By incorporating AI & ML technologies into business processes, companies can streamline tasks, automate complex workflows, and reduce human error." />
+      <IOSAppDesignServices data={sliderData} heading="AI & ML  Development <br /> Services" description="Digital Frog's AI & ML development services offer a wide range of benefits that empower businesses to enhance operational efficiency, improve decision-making, and drive innovation. By incorporating AI & ML technologies into business processes, companies can streamline tasks, automate complex workflows, and reduce human error." />
 
       <div className="py-5 appMobilePaddingSmall" style={{backgroundColor: "#2b90c31e"}}>
         <div className="row pt-5 col-12 d-flex justify-content-center" >

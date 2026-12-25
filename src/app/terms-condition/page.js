@@ -2,6 +2,9 @@ import React from "react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import InnerCta from "../components/InnerCta";
+import { pageMeta } from "@/config/seo";
+
+export const metadata = pageMeta("/terms-condition");
 
 const page = () => {
   return (

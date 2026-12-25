@@ -8,6 +8,9 @@ import Link from "next/link";
 import {faqData,mobileApp,whyChooseUs} from './data'
 import DropUsALine from "../components/DropUsALine";
 import AppCard from "../components/appCard";
+import { pageMeta } from "@/config/seo";
+
+export const metadata = pageMeta("/mobile-app-consulting");
 
 const page = () => {
  

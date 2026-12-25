@@ -9,6 +9,9 @@ import Link from "next/link";
 import { pwaDevelopmentService,faqData,developmentProcess,whyChooseUs } from "./data";
 import DropUsALine from "../components/DropUsALine";
 import AppCard from "../components/appCard";
+import { pageMeta } from "@/config/seo";
+
+export const metadata = pageMeta("/pwa-development");
 
 const page = () => {
 

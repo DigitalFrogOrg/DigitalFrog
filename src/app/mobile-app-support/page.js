@@ -10,6 +10,9 @@ import Link from "next/link";
 import DropUsALine from "../components/DropUsALine";
 import { faqData,cynergyStudio,whychooseus } from "./data";
 import AppCard from "../components/appCard";
+import { pageMeta } from "@/config/seo";
+
+export const metadata = pageMeta("/mobile-app-support");
 const page = () => {
 
 
