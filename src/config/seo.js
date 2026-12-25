@@ -184,6 +184,36 @@ export const pages = {
   },
 
   // Design
+  "/website-design": {
+    title: "Website Design Company & Web Design Agency",
+    description:
+      "Search-ready website design for B2B, SaaS and e-commerce brands. Webflow, WordPress, Shopify or Next.js, built for conversion, Core Web Vitals and AI search.",
+  },
+  "/branding": {
+    title: "Branding Agency & Brand Identity Design Services",
+    description:
+      "Brand strategy, logo design, visual identity and guidelines for startups and scaleups, designed for screens first and delivered with code-ready design tokens.",
+  },
+  "/ux-audit": {
+    title: "UX Audit Services: Website & App UX Review",
+    description:
+      "Fixed-scope UX audit for websites and apps: heuristic review, analytics, heatmaps, WCAG checks and user tests, delivered as a prioritized fix list in 1-3 weeks.",
+  },
+  "/ai-product-design": {
+    title: "AI Product Design Agency: UX for Copilots & Agents",
+    description:
+      "We design AI products people trust: chat UX, SaaS copilots and AI agents with approvals, citations, confidence cues, editable outputs and feedback loops.",
+  },
+  "/saas-design": {
+    title: "SaaS Design Agency: Product, Dashboard & B2B UX Design",
+    description:
+      "SaaS product design for B2B teams: dashboards, data visualization, admin panels, onboarding, roles and upgrade flows designed for activation and growth.",
+  },
+  "/design-systems": {
+    title: "Design System Services: Tokens, Figma & Coded Components",
+    description:
+      "Design system services from audit to adoption: design tokens, Figma variables, light and dark themes, and React, SwiftUI and Compose component libraries.",
+  },
   "/mobile-app-design": {
     title: "Mobile App Design Services",
     description:

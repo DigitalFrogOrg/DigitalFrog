@@ -125,6 +125,9 @@ function Footer() {
                     <Link href="/ui-ux-design">UI/UX Design</Link>
                   </li>
                   <li>
+                    <Link href="/website-design">Website Design</Link>
+                  </li>
+                  <li>
                     <Link href="/ai-marketing">AI Marketing</Link>
                   </li>
                   <li>

@@ -67,12 +67,12 @@ const SERVICE_GROUPS = [
   {
     icon: "FiPenTool",
     heading: "Product Design",
-    text: "Research-led UI/UX that makes products easy to use and easy to buy.",
+    text: "Brands, websites and product UX that are easy to use and easy to buy.",
     links: [
       ["/ui-ux-design", "UI/UX Design"],
-      ["/mobile-app-design", "Mobile App Design"],
-      ["/ios-app-design", "iOS App Design"],
-      ["/android-app-design", "Android App Design"],
+      ["/website-design", "Website Design"],
+      ["/branding", "Branding & Identity"],
+      ["/ai-product-design", "AI Product Design"],
     ],
   },
   {

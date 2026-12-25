@@ -186,10 +186,13 @@ export const data = {
   },
   work: ["pauseitive", "philcoin", "coopers-hawk"],
   related: [
-    { href: "/web-app-development", text: "Web App Development" },
+    { href: "/website-design", text: "Website Design" },
+    { href: "/branding", text: "Branding & Identity" },
+    { href: "/saas-design", text: "SaaS & Dashboard Design" },
+    { href: "/ai-product-design", text: "AI Product Design" },
+    { href: "/design-systems", text: "Design Systems" },
+    { href: "/ux-audit", text: "UX Audit" },
     { href: "/mobile-app-design", text: "Mobile App Design" },
-    { href: "/mvp-development", text: "MVP Development" },
-    { href: "/ai-app-development", text: "AI App Development" },
   ],
   cta: {
     heading: "Ready to improve your product's UX?",
@@ -204,7 +207,7 @@ export const data = {
     {
       question: "How long does a UI/UX design project take?",
       answer:
-        "A UX audit with prioritized recommendations typically takes 2 to 4 weeks. Designing an MVP web app or SaaS product usually takes 6 to 12 weeks, and a complex platform with a full design system and several user roles can take 12 to 20 weeks. We agree on milestones at kickoff and review progress with you at each one.",
+        "A UX audit with prioritized recommendations usually takes 1 to 3 weeks. Designing an MVP web app or SaaS product usually takes 6 to 12 weeks, and a complex platform with a full design system and several user roles can take 12 to 20 weeks. We agree on milestones at kickoff and review progress with you at each one.",
     },
     {
       question: "What does a UI/UX design agency do?",

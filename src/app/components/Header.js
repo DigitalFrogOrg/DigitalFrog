@@ -47,11 +47,17 @@ function Header() {
       heading: "Design",
       links: [
         { href: "/ui-ux-design", text: "UI/UX Design" },
-        { href: "/mobile-app-design", text: "Mobile App Design" },
+        { href: "/website-design", text: "Website Design" },
+        { href: "/branding", text: "Branding & Identity" },
+        { href: "/ai-product-design", text: "AI Product Design", badge: "New" },
+        { href: "/saas-design", text: "SaaS & Dashboard Design" },
       ],
       links2: [
-        { href: "/android-app-design", text: "Android App Design" },
+        { href: "/mobile-app-design", text: "Mobile App Design" },
         { href: "/ios-app-design", text: "iOS App Design" },
+        { href: "/android-app-design", text: "Android App Design" },
+        { href: "/design-systems", text: "Design Systems" },
+        { href: "/ux-audit", text: "UX Audit" },
       ],
     },
     marketing: {
