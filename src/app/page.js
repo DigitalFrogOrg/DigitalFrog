@@ -122,10 +122,10 @@ export default function Home() {
       <TestimonialSlider />
       <div className="container-fluid mobile-experiences">
         <h2 className="text-center">
-          Reimagine Mobile Experiences Across Every Industry.
+          Reimagine Digital Experiences Across Every Industry.
         </h2>
         <p className="text-center">
-          Digital Frog crafts powerful mobile apps across a wide range of
+          Digital Frog crafts powerful apps and AI solutions across a wide range of
           industries. Whether in healthcare, retail, education, <br /> or
           entertainment, we design solutions that foster success and enhance
           user experiences, regardless of the sector.

@@ -5,7 +5,7 @@ function FutureSection() {
     <section className="future-mobile">
       <div className="container">
         <div className="future-head">
-          <h2>We Build The Future of Mobile Experiences</h2>
+          <h2>We Build The Future of Digital Experiences</h2>
         </div>
 
         <div className="main-process">
@@ -23,7 +23,7 @@ function FutureSection() {
                   <strong>App and Web Design</strong>
                 </h2>
                 <p>
-                  After reviewing your idea or project, our skilled mobile app
+                  After reviewing your idea or project, our skilled product
                   designers will craft a stunning wireframe and clickable
                   prototype, showcasing your concept with color and brand
                   elements
@@ -73,7 +73,7 @@ function FutureSection() {
                 <h2>
                   <strong>Web app Development</strong>
                 </h2>
-                Top Web Development in Chichago
+                Fast, secure web platforms built to scale.
                 <ol>
                   <li>
                     Web App: Develop a web-based version of your app idea so

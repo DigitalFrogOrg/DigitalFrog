@@ -4,7 +4,33 @@ import Footer from "../components/Footer";
 import InnerCta from "../components/InnerCta";
 import RecentNews from "../components/RecentNews";
 import MainBanner from "../components/MainBanner";
+import Link from "next/link";
 import { pageMeta } from "@/config/seo";
+import a from "@/styles/about.module.css";
+import {
+  FiTarget, FiEye, FiCpu, FiShield, FiTrendingUp, FiUsers, FiZap, FiHeart,
+  FiMessageCircle, FiSmartphone, FiGlobe, FiBox, FiLink, FiServer, FiPenTool,
+} from "react-icons/fi";
+
+const values = [
+  { Icon: FiCpu, title: "AI Where It Adds Value", text: "We use AI to solve real problems, never as a gimmick. If a simpler solution works better, we say so." },
+  { Icon: FiTrendingUp, title: "Business Before Technology", text: "Every decision is tied to a goal you care about: revenue, cost, speed or customer experience." },
+  { Icon: FiShield, title: "Secure & Responsible", text: "Privacy, security and human oversight are designed in from day one, not bolted on at the end." },
+  { Icon: FiZap, title: "Ship Fast, Improve Often", text: "Short sprints, working software early and continuous improvement based on real user data." },
+  { Icon: FiUsers, title: "One Team With You", text: "Transparent communication, shared tools and a single team that owns the result with you." },
+  { Icon: FiHeart, title: "Craft & Care", text: "Beautiful, accessible design and clean, maintainable code that your users and developers will love." },
+];
+
+const capabilities = [
+  { Icon: FiMessageCircle, text: "AI & Automation", href: "/ai-automation" },
+  { Icon: FiCpu, text: "AI & ML Development", href: "/ai-ml-development" },
+  { Icon: FiSmartphone, text: "Mobile Apps", href: "/native-app-development" },
+  { Icon: FiGlobe, text: "Web Platforms", href: "/web-app-development" },
+  { Icon: FiBox, text: "AR & VR", href: "/ar-vr-development" },
+  { Icon: FiLink, text: "Blockchain", href: "/blockchain-development" },
+  { Icon: FiServer, text: "DevOps & MLOps", href: "/devops-mlops" },
+  { Icon: FiPenTool, text: "Product Design", href: "/mobile-app-design" },
+];
 
 export const metadata = pageMeta("/about-us");
 
@@ -54,224 +80,126 @@ function page() {
 
       <div className="container py-4 about-middle appMobilePadding">
         <div className="row pb-5">
-          {/* <h2 className="text-center mb-5 fw-bold">
-            Web Design Company
-            <br />
-            You Can Trust
-          </h2> */}
           <div className="col-md-4 text-start d-flex justify-content-center flex-column">
-            <h3 className="w-100 mainHeadingMobile">
-              Mobile App <br /> Development Services
-            </h3>
+            <h2 className="w-100 mainHeadingMobile">
+              An AI-First <br /> Product Studio
+            </h2>
             <p className="w-100">
-              Digital Frog' Mobile App Development Services bring your
-              creative ideas to life with sleek, high-performance mobile apps.
-              Our expert developers use advanced technology and industry
-              knowledge to craft apps that are intuitive, engaging, and
-              versatile across platforms.
+              Digital Frog is a technology partner for businesses that want to move faster than their
+              market. We design and build mobile apps, web platforms and AI-powered automation, combining
+              product thinking, engineering and design in one team.
               <br />
-              Whether it’s native, hybrid, or cross-platform solutions, we
-              ensure seamless functionality across iOS, Android, and more. Our
-              collaborative process keeps you involved from concept to launch,
-              guaranteeing your vision shines through.
               <br />
-              With strengths in UI/UX design, coding, rigorous testing, and
-              ongoing support, we deliver mobile solutions that enhance user
-              engagement and drive business success.
+              We started by building apps. Today we help clients put AI to work: agents that answer
+              customers, workflows that run themselves and data that turns into decisions, built on
+              software that is secure, scalable and a pleasure to use.
             </p>
-            <button className="second-btn text-center w-50">Build Now</button>
+            <div className={a.btnRow}>
+              <Link href="/contact-us" className={`second-btn text-center ${a.btnLink}`}>
+                Start a Project
+              </Link>
+            </div>
           </div>
           <div className="col-md-4 footerSection">
-            <img
-              src="./images/about-middle.png"
-              alt="about-middle"
-              className="w-100"
-            />
+            <img src="./images/about-middle.png" alt="Digital Frog AI-first product studio" className="w-100" />
           </div>
           <div className="col-md-4 footerSection text-end d-flex align-items-end justify-content-center flex-column">
             <h3 className="subHeading">
-              Problem-Solving Pioneers in a <br /> Strove Digital World
+              Problem-Solving Pioneers in a <br /> Fast-Moving Digital World
             </h3>
             <p>
-              In today’s digital age, Digital Frog leads the way in solving
-              complex challenges with smart technological solutions. Our
-              expertise spans app development, web design, and digital
-              transformation, all tailored to meet diverse business needs and
-              elevate efficiency.
+              Every project starts with your business goal, not a technology. We find where software and
+              AI can save time, cut cost or unlock revenue, then build the simplest solution that gets
+              you there.
               <br />
-              Driven by innovation and data insights, we focus on crafting
-              solutions that enhance user experiences and ensure clients stay
-              competitive.
               <br />
-              From optimizing existing systems to building custom applications,
-              we turn challenges into growth opportunities, empowering
-              businesses to thrive in a fast-evolving tech landscape.
+              From a first prototype to a platform used by thousands, we stay with you: launching,
+              measuring, improving and scaling as your business grows.
             </p>
-            <button className="second-btn text-center">
-              Find Solutions
-            </button>
+            <div className={a.btnRow}>
+              <Link href="/ai-automation" className={`second-btn text-center ${a.btnLink}`}>
+                Explore AI &amp; Automation
+              </Link>
+            </div>
           </div>
         </div>
-
-        {/* <div className="row">
-          <div className="col-md-6">
-            <img
-              src="./images/about-picture.webp"
-              alt="about-picture"
-              className="w-100"
-            />
-          </div>
-          <div className="col-md-6 about-text">
-            <h2>
-              <span>Cyne</span>
-              rgy Studio
-            </h2>
-            <p>
-              We may share the information that we collect, both personal and
-              non-personal, with third parties such as advertisers, contest
-              sponsors, promotional and marketing partners, and others who
-              provide our content or whose products or services we think may
-              interest you. We may also share it with our current and future
-              affiliated companies and business partners, and if we are involved
-              in a merger, asset sale or other business reorganization, we may
-              also share or transfer your personal and non-personal information
-              to our successors-in-interest.
-              <br /> <br />
-              We may engage trusted third party service providers to perform
-              functions and provide services to us, such as hosting and
-              maintaining our servers and the website, database storage and
-              management, e-mail management, storage marketing, credit card
-              processing, customer service and fulfilling orders for products
-              and services you may purchase through the website. We will likely
-              share your personal information, and possibly some non-personal
-              information, with these third parties to enable them to perform
-              these services for page 3/8 us and for you.
-              <br /> <br />
-              We may share portions of our log file data, including IP
-              addresses, for analytics purposes with third parties such as web
-              analytics partners, application developers, and ad networks. If
-              your IP address is shared, it may be used to estimate general
-              location and other technographics such as connection speed,
-              whether you have visited the website in a shared location.
-            </p>
-          </div>
-        </div> */}
-        {/* <div className="row pt-5 pb-5">
-          <div className="col-md-12">
-            <p style={{ fontSize: "17px" }}>
-              We may share the information that we collect, both personal and
-              non-personal, with third parties such as advertisers, contest
-              sponsors, promotional and marketing partners, and others who
-              provide our content or whose products or services we think may
-              interest you. We may also share it with our current and future
-              affiliated companies and business partners, and if we are involved
-              in a merger, asset sale or other business reorganization, we may
-              also share or transfer your personal and non-personal information
-              to our successors-in-interest.We may engage trusted third party
-              service providers to perform functions and provide services to us,
-              such as hosting and maintaining our servers and the website,
-              database storage and management, e-mail management, storage
-              marketing, credit card processing, customer service and fulfilling
-              orders for products and services you may purchase through the
-              website. We will likely share your personal information, and
-              possibly some non-personal information, with these third parties
-              to enable them to perform these services for page 3/8 us and for
-              you.
-              <br /> <br />
-              We may share portions of our log file data, including IP
-              addresses, for analytics purposes with third parties such as web
-              analytics partners, application developers, and ad networks. If
-              your IP address is shared, it may be used to estimate general
-              location and other technographics such as connection speed,
-              whether you have visited the website in a shared location.We may
-              share the information that we collect, both personal and
-              non-personal, with third parties such as advertisers, contest
-              sponsors, promotional and marketing partners, and others who
-              provide our content or whose products or services we think may
-              interest you. We may also share it with our current and future
-              affiliated companies and business partners, and if we are involved
-              in a merger, asset sale or other business reorganization, we may
-              also share or transfer your personal and non-personal information
-              to our successors-in-interest.
-              <br /> <br />
-              We may engage trusted third party service providers to perform
-              functions and provide services to us, such as hosting and
-              maintaining our servers and the website, database storage and
-              management, e-mail management, storage marketing, credit card
-              processing, customer service and fulfilling orders for products
-              and services you may purchase through the website. We will likely
-              share your personal information, and possibly some non-personal
-              information, with these third parties to enable them to perform
-              these services for page 3/8 us and for you.
-              <br /> <br />
-              We may share portions of our log file data, including IP
-              addresses, for analytics purposes with third parties such as web
-              analytics partners, application developers, and ad networks. If
-              your IP address is shared, it may be used to estimate general
-              location and other technographics such as connection speed,
-              whether you have visited the website in a shared location.
-            </p>
-          </div>
-        </div> */}
       </div>
-      {/* <div className="container py-4">
-        <div className="row">
-          <div className="col-md-6">
-            <h2>Digital Challenges Bow to  studio Services</h2>
-          </div>
-          <div className="col-md-6">
-            <p>
-              We may share the information that we collect, both personal and
-              non-personal, with third parties such as advertisers, contest
-              sponsors, promotional and marketing partners, and others who
-              provide our content or whose products or services we think may
-              interest..
+
+      <section className={`${a.section} ${a.alt}`}>
+        <div className="container">
+          <div className={a.center}>
+            <span className={a.eyebrow}>Why we exist</span>
+            <h2 className={a.title}>
+              Technology that <span>works for people</span>
+            </h2>
+            <p className={a.lead}>
+              AI is changing how every business operates. We make that change practical, safe and
+              profitable for the companies we work with.
             </p>
           </div>
-        </div>
-        <div className="row py-5">
-          <img
-            src="./images/mobile-ui-elements.webp"
-            alt="mobile-ui-elements"
-            className="w-100"
-          />
-        </div>
-        <div className="row">
-          <div className="col-md-4">
-            <div className="bg-abt-orange">
-              <h4>place your tittle here</h4>
+          <div className={a.mvGrid}>
+            <div className={a.mvCard}>
+              <div className={a.mvIcon}><FiTarget /></div>
+              <h3>Our Mission</h3>
               <p>
-                We provide a 360-degree line to digital marketing, offering a
-                comprehensive range of services covering every digital landscape
-                aspect. From search engine optimization (SEO) to social media
-                angles.
+                To help ambitious businesses grow faster and run smarter by turning AI and modern
+                software into products and systems that deliver measurable results.
               </p>
             </div>
-          </div>
-          <div className="col-md-4">
-            <div className="bg-abt-orange">
-              <h4>place your tittle here</h4>
+            <div className={a.mvCard}>
+              <div className={a.mvIcon}><FiEye /></div>
+              <h3>Our Vision</h3>
               <p>
-                We provide a 360-degree line to digital marketing, offering a
-                comprehensive range of services covering every digital landscape
-                aspect. From search engine optimization (SEO) to social media
-                angles.
-              </p>
-            </div>
-          </div>
-          <div className="col-md-4">
-            <div className="bg-abt-orange">
-              <h4>place your tittle here</h4>
-              <p>
-                We provide a 360-degree line to digital marketing, offering a
-                comprehensive range of services covering every digital landscape
-                aspect. From search engine optimization (SEO) to social media
-                angles.
+                A world where every business, not just the largest, can use AI as easily as it uses
+                email, with Digital Frog as the partner that makes it happen.
               </p>
             </div>
           </div>
         </div>
-      </div> */}
+      </section>
+
+      <section className={a.section}>
+        <div className="container">
+          <div className={a.center}>
+            <span className={a.eyebrow}>How we work</span>
+            <h2 className={a.title}>
+              Our <span>AI-First</span> Values
+            </h2>
+            <p className={a.lead}>The principles behind every product we design, build and support.</p>
+          </div>
+          <div className={a.grid3}>
+            {values.map(({ Icon, title, text }) => (
+              <div className={a.value} key={title}>
+                <div className={a.valueIcon}><Icon /></div>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className={`${a.section} ${a.alt}`}>
+        <div className="container">
+          <div className={a.center}>
+            <span className={a.eyebrow}>What we do</span>
+            <h2 className={a.title}>
+              One Partner, <span>Every Capability</span>
+            </h2>
+            <p className={a.lead}>
+              Strategy, design, engineering and AI under one roof, so your product never gets lost
+              between vendors.
+            </p>
+          </div>
+          <div className={a.capGrid}>
+            {capabilities.map(({ Icon, text, href }) => (
+              <Link href={href} className={a.cap} key={href}>
+                <Icon /> {text}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <div className="name-slide">
         <div className="row">
