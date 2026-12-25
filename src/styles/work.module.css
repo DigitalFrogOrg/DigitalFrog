@@ -1,0 +1,464 @@
+/* /achievements — builds on service.module.css */
+
+/* ---------- Hero collage ---------- */
+.collage {
+  position: relative;
+  min-height: 460px;
+  border-radius: 28px;
+  background: radial-gradient(700px 420px at 70% 20%, #1d5a85 0%, #0b1622 60%, #070d14 100%);
+  box-shadow: 0 30px 60px rgba(11, 22, 34, 0.18);
+  overflow: hidden;
+}
+
+.collage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(62, 198, 239, 0.2) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.8), transparent 75%);
+  -webkit-mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.8), transparent 75%);
+}
+
+.shot {
+  position: absolute;
+  margin: 0;
+  width: 58%;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #151b22;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.4);
+  transition: transform 0.4s;
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.shot figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding: 10px 14px;
+  color: #fff;
+  font-size: 13px;
+}
+
+.shot figcaption strong {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.shot figcaption span {
+  color: #8fa3b5;
+  font-size: 12px;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.shot0 {
+  top: 7%;
+  left: 6%;
+  transform: rotate(-3deg);
+  z-index: 1;
+}
+
+.shot1 {
+  top: 26%;
+  right: 5%;
+  transform: rotate(3deg);
+  z-index: 2;
+}
+
+.shot2 {
+  bottom: 6%;
+  left: 16%;
+  transform: rotate(-1deg);
+  z-index: 3;
+}
+
+.collage:hover .shot0 {
+  transform: rotate(-4deg) translateY(-4px);
+}
+
+.collage:hover .shot1 {
+  transform: rotate(4deg) translateY(-4px);
+}
+
+/* ---------- Featured ---------- */
+.featured {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e3edf4;
+  box-shadow: 0 24px 50px rgba(11, 22, 34, 0.06);
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+}
+
+.featured:hover {
+  transform: translateY(-4px);
+  border-color: rgba(43, 144, 195, 0.45);
+  box-shadow: 0 30px 60px rgba(11, 22, 34, 0.1);
+}
+
+.featuredImg {
+  background: #e8f4fa;
+  min-height: 100%;
+  overflow: hidden;
+}
+
+.featuredImg img {
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s;
+}
+
+.featured:hover .featuredImg img {
+  transform: scale(1.03);
+}
+
+.featuredBody {
+  padding: 44px 44px 40px;
+}
+
+.meta {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #2b90c3;
+  margin-bottom: 10px;
+}
+
+.featuredBody h3 {
+  font-family: "NobelUno-Bold", sans-serif;
+  font-size: clamp(26px, 2.6vw, 34px);
+  color: var(--heading-color);
+  margin-bottom: 14px;
+}
+
+.featuredBody > p {
+  font-size: 16.5px;
+  line-height: 1.7;
+  color: #55616d;
+  margin-bottom: 22px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 24px 0 22px;
+}
+
+.tags span {
+  font-size: 13px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  color: #2b90c3;
+  background: rgba(43, 144, 195, 0.1);
+}
+
+.readMore {
+  font-style: normal;
+  font-weight: 600;
+  color: #2b90c3;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- Filters & grid ---------- */
+.filters {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.filterRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+}
+
+.filterLabel {
+  flex: none;
+  width: 72px;
+  padding-top: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #7a8794;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chipBtn {
+  padding: 8px 18px;
+  border-radius: 40px;
+  border: 1px solid #e3edf4;
+  background: #fff;
+  color: #0a0a0e;
+  font-size: 14.5px;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+
+.chipBtn:hover {
+  border-color: #2b90c3;
+  color: #2b90c3;
+}
+
+.chipOn,
+.chipOn:hover {
+  background: linear-gradient(135deg, #2b90c3, #3ec6ef);
+  border-color: transparent;
+  color: #fff;
+}
+
+.count {
+  font-size: 14px;
+  color: #7a8794;
+  margin: 0 0 24px;
+}
+
+.study {
+  display: flex;
+  flex-direction: column;
+}
+
+.studyBody {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.studyBody em {
+  margin-top: auto;
+}
+
+.deliv {
+  list-style: none;
+  padding: 0;
+  margin: 4px 0 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.deliv li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: #55616d;
+}
+
+.deliv li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #3ec6ef;
+}
+
+.empty {
+  text-align: center;
+  padding: 48px 20px;
+  border-radius: 20px;
+  border: 1px dashed #c9dbe7;
+}
+
+.empty p {
+  color: #55616d;
+  margin-bottom: 16px;
+}
+
+.empty button {
+  background: transparent;
+  cursor: pointer;
+}
+
+/* ---------- Capabilities ---------- */
+.cap {
+  position: relative;
+  color: inherit;
+  padding-right: 44px;
+}
+
+.capArrow {
+  position: absolute;
+  top: 22px;
+  right: 20px;
+  color: #2b90c3;
+  font-size: 18px;
+  transition: transform 0.2s;
+}
+
+.cap:hover .capArrow {
+  transform: translate(2px, -2px);
+}
+
+/* ---------- Industries (dark band) ---------- */
+.ind {
+  height: 100%;
+  display: flex;
+  gap: 18px;
+  padding: 26px 24px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: border-color 0.25s, background 0.25s;
+}
+
+.ind:hover {
+  border-color: rgba(62, 198, 239, 0.5);
+  background: rgba(62, 198, 239, 0.06);
+}
+
+.ind h3 {
+  font-family: "NobelUno-Bold", sans-serif;
+  font-size: 19px;
+  color: #fff;
+  margin: 0 0 6px;
+}
+
+.ind p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #a9b7c4;
+}
+
+.ind a {
+  color: #3ec6ef !important;
+}
+
+.ind a:hover {
+  text-decoration: underline;
+}
+
+.ind :global(svg) {
+  color: #3ec6ef;
+}
+
+/* ---------- Dark theme ---------- */
+:global([data-theme="dark"]) .featured {
+  background: #151b22;
+  border-color: #24303c;
+}
+
+:global([data-theme="dark"]) .featuredImg {
+  background: #12202c;
+}
+
+:global([data-theme="dark"]) .featuredBody > p,
+:global([data-theme="dark"]) .deliv li,
+:global([data-theme="dark"]) .empty p {
+  color: #b3bfca;
+}
+
+:global([data-theme="dark"]) .chipBtn {
+  background: #151b22;
+  border-color: #24303c;
+  color: #fff;
+}
+
+:global([data-theme="dark"]) .chipBtn:hover {
+  border-color: #3ec6ef;
+  color: #3ec6ef;
+}
+
+:global([data-theme="dark"]) .chipOn,
+:global([data-theme="dark"]) .chipOn:hover {
+  background: linear-gradient(135deg, #2b90c3, #3ec6ef);
+  border-color: transparent;
+  color: #fff;
+}
+
+:global([data-theme="dark"]) .empty {
+  border-color: #24303c;
+}
+
+:global([data-theme="dark"]) .tags span {
+  background: rgba(62, 198, 239, 0.12);
+  color: #3ec6ef;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 991px) {
+  .featured {
+    grid-template-columns: 1fr;
+  }
+  .featuredImg img {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (max-width: 768px) {
+  .collage {
+    min-height: 340px;
+  }
+  .shot {
+    width: 64%;
+  }
+  .shot figcaption span {
+    display: none;
+  }
+  .featuredBody {
+    padding: 28px 22px 26px;
+  }
+  .filterRow {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .filterLabel {
+    padding-top: 0;
+  }
+  .chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    min-width: 0;
+    max-width: 100%;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .chips::-webkit-scrollbar {
+    display: none;
+  }
+  .chipBtn {
+    white-space: nowrap;
+    flex: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shot,
+  .featured,
+  .featuredImg img {
+    transition: none;
+  }
+}

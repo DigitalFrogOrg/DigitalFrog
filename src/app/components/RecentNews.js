@@ -1,6 +1,10 @@
 import Link from 'next/link'
 import React from 'react'
 import Image from 'next/image'
+import { data } from '@/app/blog/[id]/data'
+
+// Real publish date from the blog data, so cards never drift from the articles
+const dateOf = (id) => data.find((p) => p.id === id)?.section1?.date
 
 function RecentNews() {
   return (
@@ -18,7 +22,7 @@ function RecentNews() {
                         
                         <img src='/images/recent2.webp' alt='Blog 01' className='img-fluid'/>
                         </Link>
-                        <span className='date'>28 / Aug / 2024</span>
+                        <span className='date'>{dateOf(1)}</span>
                         <Link href="/blog/1">
                             <h4 className='subHeading blogcardHeading'>How To Develop an App For Apple Vision Pro</h4>
                         </Link>
@@ -33,7 +37,7 @@ function RecentNews() {
                     {/* <Image src="/images/recentOne.webp" alt="Blog 02" layout="responsive"  width={100} height={100} /> */}
                             <img src='/images/recentOne.webp' alt='Blog 02' className='img-fluid'/>
                         </Link>
-                            <span className='date'>28 / Aug / 2024</span>
+                            <span className='date'>{dateOf(2)}</span>
                                 <Link href="/blog/2">
                            
                             <h4 className='subHeading blogcardHeading'>AI Technology In Education Industry: Detailed Article</h4>
@@ -51,7 +55,7 @@ function RecentNews() {
                             {/* <Image src="/images/recent3.webp" alt="Blog 03" layout="responsive"  width={100} height={100} /> */}
 
                     </Link>
-                                <span className='date'>28 / Aug / 2024</span>
+                                <span className='date'>{dateOf(3)}</span>
                         <Link href="/blog/3">
                             
                             <h4 className='subHeading blogcardHeading'>How to Integrate ChatGPT into Your Existing Software</h4>
@@ -61,6 +65,11 @@ function RecentNews() {
                         </div>
                     </div>
                 </div>
+            </div>
+            <div className='text-center mt-4'>
+                <Link href="/blog" className='blog-view-all' style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '12px 26px', borderRadius: 40, border: '1.5px solid #2b90c3', color: '#2b90c3', fontWeight: 600 }}>
+                    View all posts &rarr;
+                </Link>
             </div>
         </div>
     </section>

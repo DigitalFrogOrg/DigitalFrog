@@ -9,9 +9,9 @@ export const pages = {
     description: site.description,
   },
   "/about-us": {
-    title: "About Us",
+    title: "About Us: An AI-First Product Studio",
     description:
-      "Meet Digital Frog: a product team of designers, engineers and AI specialists building apps and automation that deliver measurable business results.",
+      "Digital Frog is an AI-first product studio. We design and build mobile apps, web platforms and AI automation for founders and product teams worldwide.",
   },
   "/how-we-do-it": {
     title: "How We Work: Our Software Development Process",
@@ -24,22 +24,29 @@ export const pages = {
       "Case studies of the websites, apps and digital products Digital Frog has designed and built for startups and growing brands across industries.",
   },
   "/faqs": {
-    title: "FAQs",
+    title: "FAQs: App, Web & AI Development Questions Answered",
     description:
-      "Answers to common questions about working with Digital Frog: timelines, pricing, technology choices, support and how projects get started.",
+      "Straight answers on our process, timelines, pricing models, technology choices, AI and automation, IP ownership and support after launch. Ask us anything.",
+  },
+  "/blog": {
+    title: "Blog: App, AI & Software Development Insights",
+    description:
+      "Practical guides on app development, AI integration and software delivery from the Digital Frog team, written for founders, CTOs and product leaders.",
   },
   "/contact-us": {
-    title: "Contact Us",
+    title: "Contact Us: Free Project Consultation & Estimate",
     description:
-      "Tell us about your project. Get in touch with Digital Frog for app development, AI solutions and business automation, and we will reply within one business day.",
+      "Tell us about your app, web or AI project. Get a free consultation and written estimate, an NDA on request, and a personal reply from the Digital Frog team.",
   },
   "/privacy-policy": {
     title: "Privacy Policy",
-    description: "How Digital Frog collects, uses and protects your personal information.",
+    description:
+      "How Digital Frog collects, uses, shares and protects personal information from our website and services, and how to contact us about your data.",
   },
   "/terms-condition": {
     title: "Terms & Conditions",
-    description: "The terms and conditions that apply to using the Digital Frog website and services.",
+    description:
+      "The terms that govern your use of the Digital Frog website and services, including licensing, liability, intellectual property and dispute resolution.",
   },
 
   // AI

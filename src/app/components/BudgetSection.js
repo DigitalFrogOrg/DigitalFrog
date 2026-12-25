@@ -179,12 +179,12 @@ const handleFileChange = (e) => {
                   alt="SmartObject"
                   className="Clock-style icon-color"
                 />
-                We value your time—expect a prompt response, often within just 30 minutes!
+                We read every inquiry personally and reply as soon as we can.
               </h3>
               <div className="mt-4 p-3 rounded budg-sec ">
                 <ul>
                   <li style={{color:"black"}}>
-                  Rest assured, your concepts are fully protected under our NDA, ensuring complete confidentiality.
+                  Your idea stays confidential. We are happy to sign an NDA before you share any details.
                   </li>
                   <li>
                   	Receive a free, customized quote along with our professional recommendations for the best approach to achieving your goals.

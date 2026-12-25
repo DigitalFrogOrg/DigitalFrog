@@ -3,14 +3,10 @@ import Footer from "./components/Footer";
 import HotspotSection from "./components/HotspotSection";
 import FaqsSection from "./components/FaqsSection";
 import BudgetSection from "./components/BudgetSection";
-import FutureSection from "./components/FutureSection";
-import Evolution from "./components/Evolution";
 // import MidMobileScroll from "./components/MidMobileScroll";
 import TestimonialSlider from "./components/TestimonialSlider";
 // import Trustees from "./components/Trustees";
 import TestimonialTabs from "./components/TestimonialTabs";
-import MobileExperiences from "./components/MobileExperiences";
-import CynergyStudio from "./components/CynergyStudio";
 import RecentNews from "./components/RecentNews";
 // Icons
 import { FaFacebook, FaInstagram, FaLinkedin } from "react-icons/fa";
@@ -23,44 +19,132 @@ import AutomationTeaser from "./components/AutomationTeaser";
 import { pageMeta } from "@/config/seo";
 import { FiArrowRight } from "react-icons/fi";
 import hero from "@/styles/hero.module.css";
+import s from "@/styles/service.module.css";
+import hm from "@/styles/home.module.css";
+import * as Fi from "react-icons/fi";
+import { caseStudies } from "@/app/achievements/caseStudies";
+import { phases } from "@/app/how-we-do-it/data";
+
+// Client logos, stats, testimonials and the Parceled case study slider came from the
+// previous template and are not verified for Digital Frog. Turn this on only after
+// every logo, number and quote has been confirmed.
+const SHOW_UNVERIFIED_PROOF = false;
+
+const SERVICE_GROUPS = [
+  {
+    icon: "FiCpu",
+    heading: "AI & Automation",
+    text: "AI agents, LLM apps and workflow automation that remove manual work.",
+    links: [
+      ["/ai-automation", "AI Agents & Automation"],
+      ["/ai-ml-development", "AI & ML Development"],
+      ["/ai-app-development", "AI App Development"],
+      ["/devops-mlops", "DevOps & MLOps"],
+    ],
+  },
+  {
+    icon: "FiSmartphone",
+    heading: "Mobile Apps",
+    text: "Native and cross-platform apps your users keep coming back to.",
+    links: [
+      ["/ios-development", "iOS Development"],
+      ["/android-development", "Android Development"],
+      ["/cross-platform-app-development", "Flutter & React Native"],
+      ["/mobile-game-development", "Mobile Games"],
+    ],
+  },
+  {
+    icon: "FiCode",
+    heading: "Web & Software",
+    text: "SaaS platforms, web apps and custom systems built to scale.",
+    links: [
+      ["/custom-software-development", "Custom Software & SaaS"],
+      ["/web-app-development", "Web App Development"],
+      ["/mvp-development", "MVP Development"],
+      ["/no-code-development", "No-Code / Low-Code"],
+    ],
+  },
+  {
+    icon: "FiPenTool",
+    heading: "Design & Emerging Tech",
+    text: "Product design, immersive experiences and Web3 done right.",
+    links: [
+      ["/ui-ux-design", "UI/UX Design"],
+      ["/mobile-app-design", "Mobile App Design"],
+      ["/ar-vr-development", "AR & VR"],
+      ["/blockchain-development", "Blockchain"],
+    ],
+  },
+];
+
+const WHY = [
+  { icon: "FiZap", heading: "AI-first by default", description: "We look for where AI can cut cost or add value in every product, and we use it in our own delivery to move faster." },
+  { icon: "FiLayers", heading: "One team, idea to scale", description: "Strategy, design, engineering, QA and DevOps under one roof, so nothing gets lost between vendors." },
+  { icon: "FiFileText", heading: "Clear scope and pricing", description: "Written, milestone-based estimates and change requests agreed before work starts. No surprise invoices." },
+  { icon: "FiPlayCircle", heading: "A demo every two weeks", description: "Short sprints with a working build you can test, so you see progress instead of status reports." },
+  { icon: "FiKey", heading: "You own everything", description: "Source code, designs, accounts and IP are yours, with an NDA on request from the first conversation." },
+  { icon: "FiGlobe", heading: "Built for global teams", description: "We work with clients worldwide, with overlapping hours, shared channels and transparent project boards." },
+];
+
+const INDUSTRIES = [
+  ["FiHeart", "Healthcare"], ["FiDollarSign", "Fintech & Payments"], ["FiShoppingCart", "Retail & E-commerce"],
+  ["FiBookOpen", "Education"], ["FiCoffee", "Hospitality"], ["FiHome", "Real Estate"],
+  ["FiTruck", "Logistics"], ["FiFilm", "Media & Entertainment"], ["FiLink", "Web3 & Blockchain"],
+  ["FiBriefcase", "Professional Services"], ["FiActivity", "Fitness & Wellness"], ["FiCloud", "SaaS & Startups"],
+];
+
+const ENGAGEMENT = [
+  { icon: "FiFileText", heading: "Fixed Price", best: "Best for defined scope", description: "A clear scope, timeline and price agreed up front, delivered in milestones you sign off one by one." },
+  { icon: "FiUsers", heading: "Dedicated Team", best: "Best for long-term products", description: "Engineers, designers and a project lead working as an extension of your team, scaled as you grow." },
+  { icon: "FiClock", heading: "Time & Materials", best: "Best for evolving requirements", description: "Flexible sprints billed for the time spent, ideal when priorities change and you want to iterate fast." },
+];
+
+const Ico = ({ name }) => {
+  const C = Fi[name] || Fi.FiZap;
+  return <C aria-hidden="true" />;
+};
 
 export const metadata = pageMeta("/");
 
 export default function Home() {
   const faqData = [
     {
-      questionId: "01",
-      question: "Who will be working on my project?",
+      question: "What does Digital Frog do?",
       answer:
-        "Your project will be handled by a dedicated team of experts, including developers, designers, and project managers, all selected based on the specific needs of your project.",
+        "Digital Frog is an AI-first product studio. We design and build mobile apps, web platforms and custom software, and we add AI agents and workflow automation that cut manual work. One team covers strategy, design, engineering, QA, launch and ongoing support.",
     },
     {
-      questionId: "02",
-      question:
-        "Who owns the legal rights to the technology developed by Digital Frog?",
+      question: "How much does it cost to build an app or AI solution?",
       answer:
-        "Once the project is completed and payment is finalized, you will retain full legal rights and ownership of the technology developed by our team.",
+        "Cost depends on scope, platforms, integrations and design complexity. After a free consultation we give you a written, milestone-based estimate, and you can choose a fixed price, a dedicated team or time and materials. Changes are always agreed in writing first.",
     },
     {
-      questionId: "03",
-      question:
-        "How do you ensure the data security of mobile apps and websites?",
+      question: "How long does a typical project take?",
       answer:
-        "We prioritize data security through stringent protocols, including encryption, secure coding practices, regular audits, and adherence to industry standards, ensuring your data remains safe.",
+        "A focused MVP typically takes 8 to 16 weeks from discovery to launch. Larger platforms are usually released in stages. You get a timeline with milestones after discovery, and a working demo every two weeks during development.",
     },
     {
-      questionId: "04",
-      question: "How frequently do you share updates on the process?",
+      question: "Who owns the code and intellectual property?",
       answer:
-        "We provide regular updates throughout the development cycle. The frequency of communication can be customized to meet your preferences, ensuring you’re always informed.",
+        "You do. Source code, designs, documentation and accounts are transferred to you, and we sign an NDA on request before you share any details. Repositories and cloud accounts can live in your organization from day one.",
     },
     {
-      questionId: "05",
-      question: "How will I be making the payments?",
+      question: "How do you keep my data and product secure?",
       answer:
-        "Payments can be made through a flexible structure, which may include milestone-based or scheduled payments, using secure and convenient payment options.",
+        "We follow secure coding practices, peer code reviews, encrypted data storage and transport, least-privilege access and dependency scanning. Privacy requirements such as GDPR, HIPAA or PCI are planned in from the start when they apply.",
     },
-  ];
+    {
+      question: "Do you work with clients outside the US and UK?",
+      answer:
+        "Yes. We work with clients worldwide and set overlapping working hours for meetings and quick decisions. Shared channels, sprint demos and a transparent project board keep everyone aligned wherever you are.",
+    },
+  ].map((f, i) => ({ questionId: String(i + 1).padStart(2, "0"), ...f }));
+  const work = ["orderpay", "classcalc", "philcoin"].map((slug) => caseStudies.find((c) => c.slug === slug)).filter(Boolean);
+  const faqLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqData.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })),
+  };
   return (
     <>
       <Header />
@@ -112,35 +196,214 @@ export default function Home() {
           </div>
         </div>
       </div>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <VideoPlayer />
-      <AutomationTeaser />
-      <GrowthSec />
-      <FutureSection />
-      <Evolution />
-      <CynergyStudio />
-      <RecentNews />
-      <TestimonialSlider />
-      <div className="container-fluid mobile-experiences">
-        <h2 className="text-center">
-          Reimagine Digital Experiences Across Every Industry.
-        </h2>
-        <p className="text-center">
-          Digital Frog crafts powerful apps and AI solutions across a wide range of
-          industries. Whether in healthcare, retail, education, <br /> or
-          entertainment, we design solutions that foster success and enhance
-          user experiences, regardless of the sector.
-        </p>
-        <MobileExperiences />
-        <div className="row">
-          <div className="d-flex justify-content-center">
-          <Link href="/achievements">
-            <button>Show More</button>
-          </Link>
+
+      {/* Services */}
+      <section className={s.section}>
+        <div className="container">
+          <div className={`${s.head} ${s.center}`}>
+            <span className={s.eyebrow}>What we do</span>
+            <h2 className={s.h2}>
+              Everything You Need to <span>Build, Launch and Grow</span>
+            </h2>
+            <p className={s.lead}>
+              From an AI agent that answers your customers to a full SaaS platform, one team takes your product from idea to scale.
+            </p>
+          </div>
+          <div className="row g-4">
+            {SERVICE_GROUPS.map((g) => (
+              <div className="col-md-6 col-xl-3" key={g.heading}>
+                <article className={hm.group}>
+                  <span className={s.icon}>
+                    <Ico name={g.icon} />
+                  </span>
+                  <h3>{g.heading}</h3>
+                  <p>{g.text}</p>
+                  <ul>
+                    {g.links.map(([href, label]) => (
+                      <li key={href}>
+                        <Link href={href}>
+                          {label} <Fi.FiArrowUpRight />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              </div>
+            ))}
           </div>
         </div>
-      </div>
-      <TestimonialTabs />
-      <MarqueeSlider />
+      </section>
+
+      <AutomationTeaser />
+
+      {/* Why us */}
+      <section className={`${s.section} ${s.tint}`}>
+        <div className="container">
+          <div className={`${s.head} ${s.center}`}>
+            <span className={s.eyebrow}>Why Digital Frog</span>
+            <h2 className={s.h2}>
+              A Partner, <span>Not Just a Vendor</span>
+            </h2>
+            <p className={s.lead}>What founders and product leaders get when they build with us.</p>
+          </div>
+          <div className="row g-4">
+            {WHY.map((w) => (
+              <div className="col-md-6 col-lg-4" key={w.heading}>
+                <article className={s.why}>
+                  <span className={s.whyNum}>
+                    <Ico name={w.icon} />
+                  </span>
+                  <h3>{w.heading}</h3>
+                  <p>{w.description}</p>
+                </article>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {SHOW_UNVERIFIED_PROOF && <GrowthSec />}
+
+      {/* Process */}
+      <section className={`${s.section} ${s.dark}`}>
+        <div className="container">
+          <div className={`${s.head} ${s.center}`}>
+            <span className={s.eyebrow}>How we work</span>
+            <h2 className={s.h2}>
+              From Idea to Launch <span>in Six Clear Phases</span>
+            </h2>
+            <p className={s.lead}>Fixed milestones, two-week sprints and a working demo every step of the way.</p>
+          </div>
+          <ol className={s.steps}>
+            {phases.map((p, i) => (
+              <li key={p.heading} className={s.step}>
+                <span className={s.num}>{String(i + 1).padStart(2, "0")}</span>
+                <h3>{p.heading}</h3>
+                <p>{p.duration}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="text-center mt-5">
+            <Link href="/how-we-do-it" className={s.btnPrimary}>
+              See our full process <Fi.FiArrowRight />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Recent work */}
+      <section className={s.section}>
+        <div className="container">
+          <div className={s.workHead}>
+            <div className={s.head}>
+              <span className={s.eyebrow}>Recent work</span>
+              <h2 className={s.h2}>
+                Products We <span>Have Shipped</span>
+              </h2>
+            </div>
+            <Link href="/achievements" className={s.textLink}>
+              View all case studies <Fi.FiArrowRight />
+            </Link>
+          </div>
+          <div className="row g-4">
+            {work.map((c) => (
+              <div className="col-md-4" key={c.slug}>
+                <Link href={`/case-studies/${c.slug}`} className={s.work}>
+                  <div className={s.workImg}>
+                    <img src={c.cover} alt={`${c.name} project`} loading="lazy" />
+                  </div>
+                  <div className={s.workBody}>
+                    <span>
+                      {c.industry} · {c.platform}
+                    </span>
+                    <h3>{c.name}</h3>
+                    <em>
+                      Read case study <Fi.FiArrowRight />
+                    </em>
+                  </div>
+                </Link>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {SHOW_UNVERIFIED_PROOF && <TestimonialSlider />}
+
+      {/* Industries */}
+      <section className={`${s.section} ${s.tint}`}>
+        <div className="container">
+          <div className={`${s.head} ${s.center}`}>
+            <span className={s.eyebrow}>Industries</span>
+            <h2 className={s.h2}>
+              Built for <span>Every Industry</span>
+            </h2>
+            <p className={s.lead}>Apps, platforms and AI solutions shaped around the rules, users and economics of your sector.</p>
+          </div>
+          <div className={hm.industries}>
+            {INDUSTRIES.map(([icon, label]) => (
+              <div className={hm.industry} key={label}>
+                <span className={s.iconSm}>
+                  <Ico name={icon} />
+                </span>
+                {label}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {SHOW_UNVERIFIED_PROOF && <TestimonialTabs />}
+      {SHOW_UNVERIFIED_PROOF && <MarqueeSlider />}
+
+      {/* Engagement */}
+      <section className={s.section}>
+        <div className="container">
+          <div className={`${s.head} ${s.center}`}>
+            <span className={s.eyebrow}>Engagement models</span>
+            <h2 className={s.h2}>
+              Flexible Ways <span>to Work Together</span>
+            </h2>
+            <p className={s.lead}>Every engagement starts with a free consultation and a written estimate.</p>
+          </div>
+          <div className="row g-4">
+            {ENGAGEMENT.map((m) => (
+              <div className="col-md-4" key={m.heading}>
+                <article className={s.model}>
+                  <span className={s.icon}>
+                    <Ico name={m.icon} />
+                  </span>
+                  <h3>{m.heading}</h3>
+                  <span className={s.best}>{m.best}</span>
+                  <p>{m.description}</p>
+                </article>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <RecentNews />
+
+      {/* CTA */}
+      <section className={s.section}>
+        <div className="container">
+          <div className={s.cta}>
+            <div>
+              <h2>Have an idea? Let&apos;s make it real.</h2>
+              <p>Book a free consultation. You will get honest advice, a recommended approach and a clear estimate, with no obligation.</p>
+            </div>
+            <div className={s.ctaBtns}>
+              <Link href="/contact-us" className={s.btnWhite}>
+                Book a free consultation <Fi.FiArrowRight />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <FaqsSection faqs={faqData} />
       <BudgetSection />
       <HotspotSection />

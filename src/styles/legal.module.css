@@ -1,0 +1,301 @@
+/* Legal documents (/privacy-policy, /terms-condition) — components/LegalDoc.js */
+
+.wrap {
+  padding: 64px 0 96px;
+  background: #fff;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 760px);
+  justify-content: center;
+  gap: 64px;
+  align-items: start;
+}
+
+/* ---------- Table of contents ---------- */
+.aside {
+  position: sticky;
+  top: 32px;
+  max-height: calc(100vh - 64px);
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+.tocDesktop h2 {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #7a8794;
+  margin: 0 0 14px;
+}
+
+.tocList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-left: 2px solid #e3edf4;
+}
+
+.tocList a {
+  display: flex;
+  gap: 10px;
+  padding: 7px 0 7px 16px;
+  margin-left: -2px;
+  border-left: 2px solid transparent;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: #55616d;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.tocList a span {
+  flex: none;
+  font-size: 12px;
+  font-weight: 600;
+  color: #9aa7b3;
+  padding-top: 2px;
+}
+
+.tocList a:hover,
+.tocList a:focus-visible {
+  color: #2b90c3;
+  border-left-color: #2b90c3;
+}
+
+.tocMobile {
+  display: none;
+}
+
+/* ---------- Prose ---------- */
+.doc {
+  min-width: 0;
+  font-size: 17px;
+  line-height: 1.8;
+  color: #3d4954;
+}
+
+.part {
+  scroll-margin-top: 24px;
+  padding-bottom: 36px;
+  margin-bottom: 36px;
+  border-bottom: 1px solid #e3edf4;
+}
+
+.part:last-of-type {
+  border-bottom: 0;
+}
+
+.part h2 {
+  font-family: "NobelUno-Bold", sans-serif;
+  font-size: clamp(22px, 2.2vw, 28px);
+  line-height: 1.25;
+  color: var(--heading-color);
+  margin: 0 0 18px;
+}
+
+.part p {
+  margin: 0 0 18px;
+}
+
+.part p:last-child,
+.part ul:last-child {
+  margin-bottom: 0;
+}
+
+.part ul {
+  margin: 0 0 18px;
+  padding-left: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.part li {
+  position: relative;
+  padding-left: 22px;
+}
+
+.part li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.72em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2b90c3, #3ec6ef);
+}
+
+.part strong {
+  color: var(--heading-color);
+  font-weight: 600;
+}
+
+/* ---------- Contact box ---------- */
+.contact {
+  margin-top: 8px;
+  padding: 36px 34px;
+  border-radius: 24px;
+  color: #fff;
+  background: radial-gradient(500px 300px at 90% 0%, rgba(62, 198, 239, 0.3), transparent 70%), #0b1622;
+  box-shadow: 0 30px 60px rgba(11, 22, 34, 0.18);
+}
+
+.contact h2 {
+  font-family: "NobelUno-Bold", sans-serif;
+  font-size: clamp(22px, 2.2vw, 28px);
+  color: #fff;
+  margin: 0 0 8px;
+}
+
+.contact p {
+  color: #a9b7c4;
+  margin: 0 0 20px;
+}
+
+.contact ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 26px;
+  display: grid;
+  gap: 12px;
+}
+
+.contact li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+  color: #dfe7ee;
+  overflow-wrap: anywhere;
+}
+
+.contact li svg {
+  flex: none;
+  color: #3ec6ef;
+}
+
+.contact li a {
+  color: #fff !important;
+}
+
+.contact li a:hover {
+  color: #3ec6ef !important;
+}
+
+.contactBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 26px;
+  border-radius: 40px;
+  font-weight: 600;
+  background: linear-gradient(135deg, #2b90c3, #3ec6ef);
+  color: #fff !important;
+  box-shadow: 0 12px 30px rgba(43, 144, 195, 0.35);
+  transition: transform 0.2s;
+}
+
+.contactBtn:hover {
+  transform: translateY(-2px);
+}
+
+/* ---------- Dark theme ---------- */
+:global([data-theme="dark"]) .wrap {
+  background: #0d0d0d;
+}
+
+:global([data-theme="dark"]) .doc {
+  color: #c3ced8;
+}
+
+:global([data-theme="dark"]) .tocList {
+  border-color: #24303c;
+}
+
+:global([data-theme="dark"]) .tocList a {
+  color: #b3bfca;
+}
+
+:global([data-theme="dark"]) .tocList a:hover {
+  color: #3ec6ef;
+  border-left-color: #3ec6ef;
+}
+
+:global([data-theme="dark"]) .tocList a span {
+  color: #6f8293;
+}
+
+:global([data-theme="dark"]) .part {
+  border-color: #24303c;
+}
+
+:global([data-theme="dark"]) .part strong {
+  color: #fff;
+}
+
+:global([data-theme="dark"]) .tocMobile {
+  background: #151b22;
+  border-color: #24303c;
+}
+
+:global([data-theme="dark"]) .contact {
+  border: 1px solid #24303c;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 991px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .aside {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+  }
+  .tocDesktop {
+    display: none;
+  }
+  .tocMobile {
+    display: block;
+    border: 1px solid #e3edf4;
+    border-radius: 16px;
+    background: #f4f9fc;
+  }
+  .tocMobile summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 20px;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--heading-color);
+  }
+  .tocMobile summary svg {
+    color: #2b90c3;
+  }
+  .tocMobile nav {
+    padding: 0 20px 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .wrap {
+    padding: 40px 0 64px;
+  }
+  .doc {
+    font-size: 16px;
+    line-height: 1.75;
+  }
+  .part {
+    padding-bottom: 28px;
+    margin-bottom: 28px;
+  }
+  .contact {
+    padding: 28px 22px;
+  }
+}

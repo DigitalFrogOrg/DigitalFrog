@@ -1,176 +1,264 @@
-"use client";
-
-import { useEffect, useState } from "react";
-import Header from "../../components/Header";
-import MainBanner from "@/app/components/MainBanner";
-import Popup from "@/app/components/Popup";
+// Article layout for /blog/[id]. Server component; only ShareLinks runs on the client.
+import Link from "next/link";
+import {
+  FiArrowRight,
+  FiCalendar,
+  FiClock,
+  FiUser,
+  FiList,
+  FiCheck,
+} from "react-icons/fi";
+import Header from "@/app/components/Header";
 import Footer from "@/app/components/Footer";
-import { data } from "./data";
+import BudgetSection from "@/app/components/BudgetSection";
+import PostCard from "../PostCard";
+import ShareLinks from "./ShareLinks";
+import { relatedPosts, splitPoint } from "../posts";
+import { site, SITE_URL } from "@/config/site";
+import s from "@/styles/service.module.css";
+import b from "@/styles/blog.module.css";
 
-const BlogDetail = ({id}) => {
-  const [isPopupVisible, setIsPopupVisible] = useState(false);
-  const [content, setContent] = useState(null);
+const AUTHOR = "Digital Frog Team";
 
-  const togglePopup = () => {
-    setIsPopupVisible(!isPopupVisible);
-  };
+export default function BlogDetail({ post }) {
+  const { body } = post;
+  const url = `${SITE_URL}${post.href}`;
+  const related = relatedPosts(post, 3);
 
-  useEffect(() => {
-    if (id) {
-      const filterData = data.find((item) => item.id.toString() === id);
-      console.log(filterData);
-      setContent(filterData);
-    }
-  }, [id]);
+  const toc = [
+    { id: body.headingId, label: body.heading },
+    ...body.sections.map((x) => ({ id: x.id, label: x.heading, sub: true })),
+    ...(body.benefits.length
+      ? [{ id: body.benefitsId, label: body.benefitsHeading }]
+      : []),
+  ].filter((x) => x.label);
+
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      headline: post.title,
+      description: post.description,
+      image: [`${SITE_URL}${post.image}`],
+      ...(post.date
+        ? { datePublished: post.date, dateModified: post.date }
+        : {}),
+      author: { "@type": "Organization", name: site.name, url: SITE_URL },
+      publisher: {
+        "@type": "Organization",
+        name: site.name,
+        url: SITE_URL,
+        logo: { "@type": "ImageObject", url: `${SITE_URL}${site.logo}` },
+      },
+      mainEntityOfPage: { "@type": "WebPage", "@id": url },
+      keywords: post.tags.join(", "),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Blog",
+          item: `${SITE_URL}/blog`,
+        },
+        { "@type": "ListItem", position: 3, name: post.title, item: url },
+      ],
+    },
+  ];
 
   return (
     <>
       <Header />
-      <MainBanner MainBannerHeading="Blogs Details" />
-      {isPopupVisible && <Popup togglePopup={togglePopup} />}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
 
-      <div style={{ backgroundColor: "#FEF4ED" }}>
-        <div className="container app-testing blogSection1 appMobilePadding">
-          <div className="row">
-            <div className="col-md-6 d-flex align-items-start justify-content-center flex-column blogSection1Text">
-              <p style={{ color: "#696969", fontSize: "16px" }}>
-                {content?.section1?.date}
-              </p>
-              <h2 className="blogHeading">{content?.section1?.heading}</h2>
-              <p
-                className="paragraphText"
-                style={{ color: "#696969", marginTop: "20px" }}
-              >
-                {content?.section1?.description}
-              </p>
-
-              <div className="mt-2 d-flex gap-3" style={{ flexWrap: "wrap" }}>
-                {content?.section1?.hashtag?.length > 0 &&
-                  content?.section1?.hashtag?.map((item, i) => (
-                    <div className="tagBtn" key={i}>
-                      #{item}
-                    </div>
+      <article>
+        {/* Header */}
+        <header className={b.articleHero}>
+          <div className={`container ${s.heroInner}`}>
+            <div className={b.articleHead}>
+              <nav className={s.crumbs} aria-label="Breadcrumb">
+                <Link href="/">Home</Link>
+                <span>/</span>
+                <Link href="/blog">Blog</Link>
+                <span>/</span>
+                <span aria-current="page">{post.title}</span>
+              </nav>
+              {post.tags.length > 0 && (
+                <div className={b.tags}>
+                  {post.tags.map((t) => (
+                    <span key={t}>{t}</span>
                   ))}
+                </div>
+              )}
+              <h1 className={b.title}>{post.title}</h1>
+              <div className={b.byline}>
+                <span>
+                  <FiUser aria-hidden="true" /> {AUTHOR}
+                </span>
+                <span>
+                  <FiCalendar aria-hidden="true" />{" "}
+                  <time dateTime={post.date || undefined}>
+                    {post.dateLabel}
+                  </time>
+                </span>
+                <span>
+                  <FiClock aria-hidden="true" /> {post.readingTime} min read
+                </span>
               </div>
             </div>
-            <div className="col-md-6 blogSection1Img">
-              <img
-                src={content?.section1?.imgUrl}
-                alt={content?.section1?.heading}
-                className="w-100"
-              />
+            <figure className={b.cover}>
+              <img src={post.image} alt={post.title} />
+            </figure>
+          </div>
+        </header>
+
+        {/* Body */}
+        <div className={b.articleWrap}>
+          <div className="container">
+            <div className={b.layout}>
+              <aside className={b.tocCol}>
+                <div className={b.tocSticky}>
+                  <nav className={b.toc} aria-label="Table of contents">
+                    <h2>
+                      <FiList aria-hidden="true" /> On this page
+                    </h2>
+                    <ol>
+                      {toc.map((x) => (
+                        <li key={x.id} className={x.sub ? b.tocSub : ""}>
+                          <a href={`#${x.id}`}>{x.label}</a>
+                        </li>
+                      ))}
+                    </ol>
+                  </nav>
+                  <ShareLinks url={url} title={post.title} />
+                </div>
+              </aside>
+
+              <div className={b.prose}>
+                <p className={b.lede}>{post.description}</p>
+
+                {body.heading && <h2 id={body.headingId}>{body.heading}</h2>}
+                {body.intro && <p>{body.intro}</p>}
+
+                {body.sections.map((sec, i) => (
+                  <section key={sec.id} aria-labelledby={sec.id}>
+                    <h3 id={sec.id}>
+                      <span className={b.stepNum}>
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      {sec.heading}
+                    </h3>
+                    {sec.description && <p>{sec.description}</p>}
+                    {sec.points?.length > 0 && (
+                      <ul>
+                        {sec.points.map((pt) => {
+                          const { label, text } = splitPoint(pt);
+                          return (
+                            <li key={pt}>
+                              {label ? (
+                                <>
+                                  <strong>{label}:</strong> {text}
+                                </>
+                              ) : (
+                                text
+                              )}
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    )}
+                  </section>
+                ))}
+
+                {body.benefits.length > 0 && (
+                  <section aria-labelledby={body.benefitsId}>
+                    <h2 id={body.benefitsId}>{body.benefitsHeading}</h2>
+                    {body.benefitsImage && (
+                      <figure className={b.inlineFig}>
+                        <img
+                          src={body.benefitsImage}
+                          alt={body.benefitsHeading}
+                          loading="lazy"
+                        />
+                      </figure>
+                    )}
+                    <div className={b.benefits}>
+                      {body.benefits.map((x) => (
+                        <div key={x.heading} className={b.benefit}>
+                          <span className={s.tick}>
+                            <FiCheck />
+                          </span>
+                          <div>
+                            <h4>{x.heading}</h4>
+                            <p>{x.description}</p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+                )}
+
+                {/* End-of-article CTA */}
+                <aside className={b.endCta}>
+                  <h2>Planning something similar?</h2>
+                  <p>
+                    Book a free consultation with our team. We will review your
+                    idea, suggest the right approach and give you a clear
+                    estimate, with no obligation.
+                  </p>
+                  <Link href="/contact-us" className={s.btnWhite}>
+                    Book a free consultation <FiArrowRight />
+                  </Link>
+                </aside>
+
+                <div className={b.mobileShare}>
+                  <ShareLinks url={url} title={post.title} />
+                </div>
+              </div>
             </div>
           </div>
         </div>
-      </div>
+      </article>
 
-      <div className="blogSection2 row">
-        <div className="col-md-10">
-          <h1
-            className="blogHeading"
-            style={{ fontWeight: "bold", fontSize: "55px" }}
-          >
-            {content?.section2?.heading}
-          </h1>
-          <p className="my-4 paragraphText" style={{ color: "#696969" }}>
-            {content?.section2?.description}
-          </p>
-
-          {content?.section2?.blogList?.length > 0 &&
-            content?.section2?.blogList?.map((item, index) => (
-              <div key={index} className="my-4">
-                <h1
-                  className="blogHeadingSub"
-                  style={{ fontWeight: "bold", fontSize: "45px" }}
-                >
-                  {item.heading}
-                </h1>
-                <p className="mt-3 paragraphText">{item.description}</p>
-                {item.points.map((point, i) => (
-                  <div
-                    key={i}
-                    className="d-flex align-items-start my-2 ps-4 gap-3"
-                  >
-                    <div className="smallCircle mt-2" />
-                    <div className="paragraphText">{point}</div>
-                  </div>
-                ))}
+      {/* Related */}
+      {related.length > 0 && (
+        <section className={`${s.section} ${s.tint}`}>
+          <div className="container">
+            <div className={s.workHead}>
+              <div className={s.head}>
+                <span className={s.eyebrow}>Keep reading</span>
+                <h2 className={s.h2}>
+                  Related <span>Articles</span>
+                </h2>
               </div>
-            ))}
-        </div>
-      </div>
-
-      <div className="blogSection3" style={{ backgroundColor: "#FEF4ED" }}>
-        <div className="row blogSection3Row">
-          <div className="col-md-7 blogSection1">
-            <h1
-              className="blogHeading"
-              style={{
-                fontWeight: "bold",
-                fontSize: "55px",
-                marginBottom: "2rem",
-              }}
-            >
-              {content?.section3?.heading}
-            </h1>
-            {content?.section3?.benefits?.length > 0 &&
-              content?.section3?.benefits?.map((item, index) => (
-                <div key={index}>
-                  <h2
-                    className="subHeading"
-                    style={{
-                      fontSize: "26px",
-                      fontWeight: 600,
-                      color: "#0D0D0D",
-                    }}
-                  >
-                    {item.heading}
-                  </h2>
-                  <p className="paragraphText">{item.description}</p>
+              <Link href="/blog" className={s.textLink}>
+                View all posts <FiArrowRight />
+              </Link>
+            </div>
+            <div className="row g-4">
+              {related.map((p) => (
+                <div
+                  className={
+                    related.length === 2 ? "col-md-6" : "col-md-6 col-lg-4"
+                  }
+                  key={p.id}
+                >
+                  <PostCard post={p} />
                 </div>
               ))}
-          </div>
-          <div
-            className="col-md-5 pe-5 d-flex align-items-center"
-            style={{ marginTop: "", marginBottom: "" }}
-          >
-            <img
-              src={content?.section3?.imgUrl}
-              alt={content?.section3?.heading}
-              style={{ width: "" }}
-            />
-          </div>
-        </div>
-      </div>
-
-      <div className="blogLastSection mt-5">
-        <p
-          className="text-center mobSmallHeading"
-          style={{
-            fontSize: "36px",
-            fontWeight: "700",
-            color: "#fff",
-          }}
-        >
-          Have More Questions Or Ready To{" "}
-          <span style={{ color: "#2b90c3" }}>Start Building</span> <br /> Your
-          Dream product?
-        </p>
-        <div
-          className="row d-flex align-items-center justify-content-center"
-          style={{ marginTop: "-2rem" }}
-        >
-          <div className={`contactusBtnArea`}>
-            <div className="buttons" onClick={togglePopup}>
-              <button className="second-btn">Contact Us</button>
             </div>
           </div>
-        </div>
-      </div>
+        </section>
+      )}
 
+      <BudgetSection />
       <Footer />
     </>
   );
-};
-
-export default BlogDetail;
+}
