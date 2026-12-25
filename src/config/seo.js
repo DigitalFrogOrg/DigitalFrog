@@ -19,9 +19,9 @@ export const pages = {
       "Our proven process from discovery and design to development, launch and growth, so your app or automation project ships on time and on budget.",
   },
   "/achievements": {
-    title: "Achievements & Results",
+    title: "Case Studies & Our Work",
     description:
-      "Awards, milestones and results from the apps and digital products Digital Frog has delivered for startups and global brands.",
+      "Case studies of the websites, apps and digital products Digital Frog has designed and built for startups and growing brands across industries.",
   },
   "/faqs": {
     title: "FAQs",
@@ -99,6 +99,26 @@ export const pages = {
     title: "DevOps & MLOps Services",
     description:
       "DevOps and MLOps services: CI/CD automation, AWS/GCP/Azure cloud, Kubernetes, Terraform and production ML pipelines that ship faster and cut cloud costs.",
+  },
+  "/custom-software-development": {
+    title: "Custom Software Development Services",
+    description:
+      "Custom software development for startups and enterprises: SaaS platforms, internal tools, API integrations and legacy modernization, with full IP ownership.",
+  },
+  "/mvp-development": {
+    title: "MVP Development Services for Startups",
+    description:
+      "MVP development for startups: discovery, scoping, AI-assisted prototyping and a fast, investor-ready launch on web or mobile, built to iterate and scale.",
+  },
+  "/ui-ux-design": {
+    title: "UI/UX Design Agency & Product Design Services",
+    description:
+      "UI/UX design agency for web apps, SaaS and digital products: UX research, product design, design systems, WCAG accessibility and AI product UX.",
+  },
+  "/cross-platform-app-development": {
+    title: "Cross-Platform App Development: Flutter & React Native",
+    description:
+      "Cross-platform app development with Flutter and React Native: one codebase for iOS and Android, native performance, faster launch and lower maintenance.",
   },
   "/no-code-development": {
     title: "No-Code & Low-Code Development",

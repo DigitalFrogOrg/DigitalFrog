@@ -7,8 +7,21 @@ export const data = {
   bannerHeading: "AR & VR Development",
   visualChips: ["Unity", "Unreal Engine", "ARKit", "ARCore", "Meta Quest", "Apple Vision Pro"],
   visualLabel: "Immersive experiences · Mobile · Headset · Web",
+  // Hero: eyebrow, H1 (may use <span> for the gradient accent) and one-sentence value proposition.
+  hero: {
+    eyebrow: "AR & VR Development Company",
+    title: "Immersive AR & VR Apps <span>That Drive Real Results</span>",
+    text: "From virtual try-ons to VR training and Apple Vision Pro apps, we design and build immersive experiences that sell more, train faster and stand out.",
+  },
   intro: {
-    heading: "AR & VR Development<br /> Company",
+    heading: "Immersive Experiences, <span>Built Around Business Goals</span>",
+    // Optional image shown beside the overview, plus 4-5 short outcome bullets.
+    points: [
+      "Proof of concept in weeks, not months",
+      "One team for 3D, interaction design and engineering",
+      "Mobile, web, Meta Quest and Apple Vision Pro",
+      "Analytics built in to measure engagement and ROI",
+    ],
     text:
       "Digital Frog designs and builds augmented reality and virtual reality experiences that people actually use: mobile AR apps that let customers place products in their room, VR training that cuts onboarding time, and immersive showrooms that sell before anything is built. From a focused proof of concept to a launch on the App Store, Google Play, Meta Quest or Apple Vision Pro, we handle the strategy, 3D content, interaction design and engineering under one roof.",
   },
@@ -18,31 +31,37 @@ export const data = {
     items: [
       {
         heading: "Mobile AR App Development",
+        icon: "FiSmartphone",
         description:
           "iOS and Android AR apps built with ARKit and ARCore: product try-ons, place-in-room previews, interactive manuals and location-based experiences that run on the phones your customers already own.",
       },
       {
         heading: "VR App & Simulation Development",
+        icon: "FiEye",
         description:
           "Standalone and PC VR experiences for Meta Quest, Pico and SteamVR: safety and skills training, simulations, virtual tours and multiplayer collaboration spaces with realistic interaction.",
       },
       {
         heading: "WebAR & WebXR Experiences",
+        icon: "FiGlobe",
         description:
           "No-download AR and 3D experiences that open from a link or QR code, ideal for marketing campaigns, packaging, events and e-commerce product pages where every extra step loses users.",
       },
       {
         heading: "Mixed Reality & Spatial Computing",
+        icon: "FiLayers",
         description:
           "Spatial apps for Apple Vision Pro and Meta Quest passthrough that blend digital content with the real world, from 3D product configurators to hands-free field-service guidance.",
       },
       {
         heading: "3D Modeling & Digital Twins",
+        icon: "FiBox",
         description:
           "Optimized, real-time 3D assets, product models and digital twins of spaces or equipment, built to load fast on mobile and headsets without losing visual quality.",
       },
       {
         heading: "AR/VR Consulting & Prototyping",
+        icon: "FiCompass",
         description:
           "Not sure AR or VR is right for you? We run a short discovery and build a clickable prototype so you can test the idea with real users before committing to a full build.",
       },
@@ -54,31 +73,37 @@ export const data = {
     items: [
       {
         heading: "Retail & E-commerce",
+        icon: "FiShoppingCart",
         description:
           "Virtual try-ons and view-in-your-room previews that help shoppers buy with confidence and reduce returns.",
       },
       {
         heading: "Real Estate & Architecture",
+        icon: "FiHome",
         description:
           "Virtual property tours and off-plan walkthroughs that let buyers explore a space before it exists.",
       },
       {
         heading: "Training & Education",
+        icon: "FiBookOpen",
         description:
           "Repeatable, safe VR training for high-risk or costly scenarios, with progress tracking for every trainee.",
       },
       {
         heading: "Healthcare",
+        icon: "FiHeart",
         description:
           "Patient education, therapy and medical training experiences built with privacy and accessibility in mind.",
       },
       {
         heading: "Manufacturing & Field Service",
+        icon: "FiTool",
         description:
           "AR work instructions, remote expert assistance and digital twins that reduce errors and downtime.",
       },
       {
         heading: "Events & Marketing",
+        icon: "FiStar",
         description:
           "Memorable branded AR filters, WebAR campaigns and interactive installations that people share.",
       },
@@ -115,6 +140,13 @@ export const data = {
   },
   stack: {
     text: "Proven engines, SDKs and platforms for every immersive target.",
+    // Either `items` (flat list) or `groups: [{ name, items }]`.
+    groups: [
+      { name: "Engines", items: ["Unity", "Unreal Engine", "Three.js", "Blender"] },
+      { name: "AR SDKs", items: ["ARKit", "ARCore", "RealityKit", "Vuforia", "8th Wall"] },
+      { name: "XR platforms", items: ["visionOS", "OpenXR", "Meta Quest SDK", "WebXR"] },
+      { name: "Multiplayer & backend", items: ["Photon", "Node.js", "Firebase", "AWS"] },
+    ],
     items: [
       "Unity",
       "Unreal Engine",
@@ -161,6 +193,8 @@ export const data = {
       },
     ],
   },
+  // Case study slugs from achievements/caseStudies.js shown under "Recent work".
+  work: ["classcalc", "ontapp", "philcoin"],
   related: [
     { href: "/mobile-game-development", text: "Game Development" },
     { href: "/ai-ml-development", text: "AI & ML Development" },

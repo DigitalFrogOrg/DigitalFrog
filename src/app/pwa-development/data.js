@@ -1,58 +1,246 @@
-export const pwaDevelopmentService = [
-{heading:"Custom Progressive Web App Development",description:"Digital Frog’s tailored PWAs merge the best of web and native app technologies, delivering stable, cross-platform applications with a single codebase. By leveraging cutting-edge tools, we analyze your project requirements to efficiently develop high-performing PWAs that scale for small or large projects. Additionally, Digital Frog’s team integrates advanced APIs to enhance functionality and user experience."},
-{heading:"Application Shell Architecture",description:"Using modern frameworks and technologies, we craft high-performance PWAs with application shell architecture that ensures smooth navigation, functionality, and user interactions. This architecture delivers a native app-like experience with intuitive designs, placing your PWA among the top solutions in today’s competitive digital space."},
-{heading:"PWA Migration",description:"Our PWA migration service transforms your existing website into a mobile-friendly PWA that functions like a native app within browsers, eliminating the need for installation. With a focus on secure and efficient data migration, Digital Frog high-performance PWAs drive exceptional ROI through enhanced functionality and operations."},
-{heading:"Responsive Web App Design",description:"Digital Frog adopts a responsive design approach to ensure PWAs adapt to user behaviors across various screen sizes, platforms, and orientations. With Digital Frog’s expertise, you can expect interactive solutions, custom PWAs, and scalable projects that rank high in the digital marketplace."},
-]
+const q = (i) => String(i + 1).padStart(2, "0");
 
-export const developmentProcess = [
-    {heading:"PWA Consulting",description:"Digital Frog's seasoned PWA consultants provide expert guidance tailored to your project needs. They offer insights into your PWA’s potential, development strategy, and implementation methodology, ensuring you achieve scalable and feature-rich solutions that can expand your business reach globally."},
-    {heading:"PWA UI/UX Design",description:"Digital Frog’s design process focuses on creating intuitive and user-friendly interfaces that prioritize functionality and simplicity. By providing clear navigation and seamless user experiences, our UI/UX experts enhance engagement and drive conversions. Digital Frog’s specialize in wireframing, prototyping, and testing to craft visually appealing and functional PWAs."},
-    {heading:"PWA Development",description:"Digital Frog’s blend the best of mobile app and web technologies to deliver PWAs with app-like experiences. Using advanced frameworks like React, Angular, and Vue.js, Digital Frog ensures your PWA performs seamlessly across devices and offline environments. Digital Frog’s strategic development process positions your PWA as a top-tier solution in the market."},
-    {heading:"QA Testing",description:"Our rigorous manual and automated testing processes ensure your PWA is free from bugs and operates flawlessly. With a focus on delivering business-driven solutions, Digital Frog’s testing phase guarantees your PWA meets the highest quality standards and exceeds user expectations."},
-    {heading:"PWA Deployment And Launch",description:"Once testing is complete, Digital Frog guides your PWA through a smooth deployment process. Whether launching on specific platforms or optimizing for broader reach, our team ensures your PWA is ready to perform effectively from day one."},
-    {heading:"Support and Maintenance",description:"Our dedicated support team provides 24/7 assistance to resolve any technical challenges and ensure smooth performance. With continuous monitoring and updates, Digital Frog helps your PWA adapt to evolving needs and maintain peak functionality over time."},
-]
-
-export const whyChooseUs = [
-    {heading:"Diversified Experience",description:"With expertise spanning Education, Healthcare, eCommerce, and Fintech, Digital Frog handles complex web app requirements while delivering value-added services that prioritize customer satisfaction."},
-    {heading:"Multi-Module Approach",description:"Digital Frog’s team employs flexible collaboration strategies, including Staff Augmentation and managed delivery, to create efficient and scalable progressive web apps tailored to your needs."},
-    {heading:"Customer-Centered Policy",description:"Every project is approached with meticulous attention to detail. Using modern PWA technologies, Digital Frog’s craft apps that align with shared goals and foster long-term partnerships."},
-    {heading:"UI/UX design excellence",description:"Digital Frog’s deliver responsive, adaptive designs that enhance the user experience while creating seamless, mobile-friendly interfaces tailored to your product’s requirements."},
-    {heading:"Tech Mastery",description:"Digital Frog’s skilled team excels in using tools like Java, Angular, React, and Vue to build high-quality PWAs swiftly and efficiently."},
-    {heading:"Strategic focus",description:"Digital Frog develops exclusive PWAs with a commitment to meeting deadlines and exceeding customer expectations, ensuring your business objectives are fulfilled."},
-]
-
-export const faqData = [
+export const data = {
+  path: "/pwa-development",
+  schemaName: "Progressive Web App Development",
+  shortName: "PWA",
+  bannerHeading: "PWA Development",
+  visualChips: ["Service Workers", "Web Push", "Workbox", "React", "Angular", "Vue.js"],
+  visualLabel: "Installable · Offline-ready · One codebase",
+  hero: {
+    eyebrow: "PWA Development Company",
+    title: "Progressive Web App Development <span>That Feels Native</span>",
+    text: "Installable, offline-ready web apps that load instantly and send push notifications on iOS, Android and desktop, from a single codebase and without app store gatekeeping.",
+  },
+  intro: {
+    heading: "Progressive Web Apps: <span>App Reach Without App Store Friction</span>",
+    image: {
+      src: "/images/Group1707479693.webp",
+      alt: "Progressive web app installed on a phone home screen and running in a desktop browser",
+    },
+    points: [
+      "One codebase for iOS, Android and desktop",
+      "Works offline or on patchy connections",
+      "Add to home screen with no store download",
+      "Push notifications to bring users back",
+      "Indexed by search engines like any website",
+    ],
+    text:
+      "Digital Frog delivers progressive web app development for businesses that want app-like engagement without maintaining separate native apps. A PWA is a web application that users can install to their home screen, open offline, and receive push notifications from, while still loading from a URL and ranking in search. We build PWAs with service workers, a web app manifest and an application shell architecture, so the interface appears instantly and data syncs in the background when the connection returns. The result is one product that serves mobile and desktop users from the same code.",
+    more:
+      "Already have a website or web app? Our PWA migration work adds installability, caching and push to what you have, without a full rebuild. We are also clear about the limits: where you need deep hardware access or app store discovery, we will recommend native or cross-platform apps instead.",
+  },
+  services: {
+    heading: 'Our PWA <span style="color:#2b90c3">Development Services</span>',
+    text: "Everything needed to plan, build, migrate and maintain a progressive web app.",
+    items: [
+      {
+        heading: "Custom Progressive Web App Development",
+        icon: "FiSmartphone",
+        description:
+          "New PWAs built from scratch on React, Angular or Vue, with a single codebase that runs across phones, tablets and desktops, installs from the browser and integrates with your APIs, payments and authentication.",
+      },
+      {
+        heading: "Website to PWA Migration",
+        icon: "FiRefreshCw",
+        description:
+          "Turn an existing website or web app into an installable PWA: we add a manifest, service worker, caching strategy and offline screens, and migrate data and routes carefully so current users and SEO are not disrupted.",
+      },
+      {
+        heading: "Application Shell Architecture",
+        icon: "FiLayers",
+        description:
+          "We separate the app shell from dynamic content so navigation and layout load instantly from cache, giving repeat visitors a near-native startup while fresh data streams in from the network.",
+      },
+      {
+        heading: "Offline Mode & Background Sync",
+        icon: "FiWifiOff",
+        description:
+          "Caching strategies with Workbox, IndexedDB storage and background sync, so users can browse, fill in forms or place orders on weak connections and the app reconciles changes once they are back online.",
+      },
+      {
+        heading: "Push Notifications & Re-engagement",
+        icon: "FiBell",
+        description:
+          "Web push notifications on Android, desktop and installed iOS PWAs, with permission prompts timed at the right moment, user segmentation and deep links that take people straight to the screen that matters.",
+      },
+      {
+        heading: "PWA Performance & Lighthouse Audits",
+        icon: "FiActivity",
+        description:
+          "Audits against Lighthouse and Core Web Vitals, followed by fixes for bundle size, image delivery, caching and rendering, so your PWA stays fast on mid-range phones and slow mobile networks.",
+      },
+    ],
+  },
+  industries: {
+    heading: "Where PWAs Make the Most Sense",
+    text: "Use cases where installability and offline access matter more than app store presence.",
+    items: [
+      {
+        heading: "Retail & E-commerce",
+        icon: "FiShoppingCart",
+        description:
+          "Fast mobile storefronts that customers can install and browse offline, with push alerts for drops and orders.",
+      },
+      {
+        heading: "Restaurants & Hospitality",
+        icon: "FiCoffee",
+        description:
+          "Order-ahead, table-side ordering and loyalty apps that guests open from a QR code without a download.",
+      },
+      {
+        heading: "Education",
+        icon: "FiBookOpen",
+        description:
+          "Course content, quizzes and study tools that students can keep using on unreliable school or home connections.",
+      },
+      {
+        heading: "Healthcare",
+        icon: "FiHeart",
+        description:
+          "Appointment, intake and patient-information apps that are easy to access from any device and respect privacy requirements.",
+      },
+      {
+        heading: "Fintech",
+        icon: "FiDollarSign",
+        description:
+          "Lightweight account and payment experiences that reach users on any device, protected by secure authentication and encryption.",
+      },
+      {
+        heading: "Field Service & Logistics",
+        icon: "FiTruck",
+        description:
+          "Job lists, checklists and proof-of-delivery forms that keep working in basements, warehouses and rural areas with no signal.",
+      },
+    ],
+  },
+  process: {
+    text: "A clear path from PWA assessment to a fast, installable app in production.",
+    items: [
+      {
+        heading: "PWA Consulting & Assessment",
+        description:
+          "We check whether a PWA fits your goals and devices, and audit any existing site for migration readiness.",
+      },
+      {
+        heading: "UX & Offline Design",
+        description:
+          "Wireframes and prototypes that define installed behavior, offline states, sync messages and the right notification moments.",
+      },
+      {
+        heading: "Architecture & Caching Strategy",
+        description:
+          "We plan the app shell, service worker scope, cache rules and data storage before writing feature code.",
+      },
+      {
+        heading: "Sprint-Based Development",
+        description:
+          "Features built and deployed to a staging URL you can install on your own phone and test every sprint.",
+      },
+      {
+        heading: "QA Across Browsers & Devices",
+        description:
+          "Manual and automated testing on Safari, Chrome, Edge and Firefox, including offline, install and update flows.",
+      },
+      {
+        heading: "Launch, Monitoring & Support",
+        description:
+          "Production release, performance monitoring and safe service worker updates, followed by ongoing maintenance and feature work.",
+      },
+    ],
+  },
+  stack: {
+    text: "Standards-based web technology for installable, offline-capable apps.",
+    groups: [
+      { name: "Frameworks", items: ["React", "Next.js", "Angular", "Vue.js", "TypeScript"] },
+      { name: "PWA APIs & tooling", items: ["Service Workers", "Workbox", "Web App Manifest", "Web Push API", "IndexedDB"] },
+      { name: "Back end", items: ["Node.js", "Firebase", "Java", "PostgreSQL"] },
+      { name: "Quality & hosting", items: ["Lighthouse", "Playwright", "Vercel", "AWS"] },
+    ],
+  },
+  why: {
+    heading: "Why Choose Digital Frog <span>for Your PWA</span>",
+    text: "PWA specialists who know where the platform shines and where it does not.",
+    items: [
+      {
+        heading: "Honest Platform Advice",
+        icon: "FiCompass",
+        description:
+          "We tell you plainly when a PWA is the right call and when native or cross-platform will serve you better.",
+      },
+      {
+        heading: "Offline-First Engineering",
+        icon: "FiWifiOff",
+        description:
+          "Caching, local storage and sync conflicts are designed up front, so the app behaves predictably without signal.",
+      },
+      {
+        heading: "iOS Safari Know-How",
+        icon: "FiSmartphone",
+        description:
+          "We design around Safari’s PWA quirks and limits so installed apps work well for iPhone users too.",
+      },
+      {
+        heading: "SEO-Friendly Builds",
+        icon: "FiSearch",
+        description:
+          "Server rendering and clean URLs keep your PWA discoverable in search, unlike content locked inside a store app.",
+      },
+      {
+        heading: "Lower Cost of Ownership",
+        icon: "FiDollarSign",
+        description:
+          "One codebase and instant web deployments mean fewer versions to maintain and no store review delays.",
+      },
+      {
+        heading: "Flexible Engagement",
+        icon: "FiUsers",
+        description:
+          "Managed end-to-end delivery or staff augmentation alongside your in-house developers, whichever suits your team and timeline.",
+      },
+    ],
+  },
+  work: ["orderpay", "coopers-hawk", "ontapp"],
+  related: [
+    { href: "/web-app-development", text: "Web App Development" },
+    { href: "/cross-platform-app-development", text: "Cross-Platform App Development" },
+    { href: "/mobile-app-design", text: "Mobile App Design" },
+  ],
+  faqs: [
     {
-      questionId: "01",
-      question: "What is Progressive Web App development?",
+      question: "What is progressive web app development?",
       answer:
-        "PWA development involves creating web applications that combine the best features of websites and mobile apps, offering offline functionality, fast performance, and cross-platform compatibility.",
+        "Progressive web app development is the process of building a web application that behaves like a native app. Using a web app manifest and service workers, a PWA can be installed to the home screen, load instantly from cache, work offline and send push notifications, while still being served from a URL and indexed by search engines. One codebase serves phones, tablets and desktops.",
     },
     {
-      questionId: "02",
-      question: "How much does a Progressive Web App cost?",
+      question: "How much does a progressive web app cost?",
       answer:
-        "The cost varies depending on the app’s complexity, features, and development time. It typically ranges from $10,000 to $50,000 or more for custom solutions.",
+        "The cost of a PWA depends on whether you are building new or migrating an existing site, how much offline functionality and data sync you need, the number of screens and integrations, and whether you need push notifications. Migrating a well-built site is usually far smaller than a full custom build. We give a fixed, milestone-based estimate after a free consultation.",
     },
     {
-      questionId: "03",
-      question: "What is an example of a Progressive Web App?",
+      question: "How long does PWA development take?",
       answer:
-        "Popular PWAs include Twitter Lite, Pinterest, and Spotify, all of which offer app-like experiences directly through web browsers.",
+        "Adding PWA features such as installability, caching and offline pages to an existing modern website typically takes 3 to 6 weeks. A new progressive web app with accounts, offline data sync and push notifications usually takes 10 to 20 weeks, depending on scope and integrations. You can install and test the staging build on your own devices throughout.",
     },
     {
-      questionId: "04",
-      question:
-        "What is a PWA company?",
+      question: "PWA vs native app: which should I choose?",
       answer:
-        "A PWA company specializes in designing and developing progressive web applications that are fast, reliable, and accessible across platforms, enhancing user engagement and business growth.",
+        "Choose a PWA when reach, search visibility, fast updates and a single codebase matter most, and your features run well in the browser. Choose native or cross-platform apps when you need deep hardware access, heavy background processing, in-app purchases through the stores or app store discovery. Many businesses launch a PWA first and add store apps once demand is proven.",
     },
     {
-      questionId: "05",
-      question: "What is a Progressive Web App developer?",
+      question: "Do progressive web apps work on iPhone?",
       answer:
-        "A PWA developer is a professional skilled in creating web apps that deliver app-like experiences using frameworks like Angular, React, and Vue, ensuring performance and compatibility.",
+        "Yes. iPhone and iPad users can add a PWA to their home screen from Safari, and installed PWAs support web push notifications on recent iOS versions. Some capabilities remain more limited than on Android, such as certain background tasks and storage behavior. We test on real iOS devices and design around those limits so the experience stays reliable.",
     },
-  ];
+    {
+      question: "Can a PWA be published on the App Store or Google Play?",
+      answer:
+        "A PWA can be listed on Google Play using a Trusted Web Activity wrapper, and on the Microsoft Store. Apple’s App Store generally requires more native functionality than a wrapped website, so we usually recommend a cross-platform app if an iOS store listing is essential. We will advise on the best route for your audience.",
+    },
+    {
+      question: "What are some examples of progressive web apps?",
+      answer:
+        "Well-known examples include Twitter Lite (now X), Pinterest, Starbucks ordering and the Spotify web player, all of which offer app-like experiences directly in the browser. They show the typical PWA pattern: fast loading on mobile networks, installation without a store download, and a single product that serves both web and mobile users.",
+    },
+  ].map((f, i) => ({ questionId: q(i), ...f })),
+};

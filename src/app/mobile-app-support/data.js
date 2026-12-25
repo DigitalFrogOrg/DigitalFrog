@@ -1,59 +1,234 @@
-export   const faqData = [
-    {
-      questionId: "01",
-      question: "What is App Maintenance?",
-      answer:
-        "App maintenance involves regular updates, bug fixes, performance optimization, and feature enhancements to ensure an app remains functional, secure, and aligned with user expectations.",
-    },
-    {
-      questionId: "02",
-      question:
-        "How much does it cost for mobile app maintenance?",
-      answer:
-        "Mobile app maintenance costs vary depending on complexity, app size, and service requirements, typically ranging from $500 to $5,000 per month.",
-    },
-    {
-      questionId: "03",
-      question:
-        "How long does app maintenance take?",
-      answer:
-        "The duration depends on the app’s requirements. Routine maintenance might take hours, while complex updates or integrations could take days or weeks.",
-    },
-    {
-      questionId: "04",
-      question: "What does app maintenance include?",
-      answer:
-        "App maintenance includes bug fixes, security updates, performance optimization, compliance checks, feature updates, and user feedback integration to improve functionality and user experience.",
-    },
-    {
-      questionId: "05",
-      question: "What is the difference between application maintenance and support?",
-      answer:
-        "Maintenance focuses on updates and optimization, while support addresses user issues, troubleshooting, and ensuring the app operates smoothly in real-time.",
-    },
-  ];
+const q = (i) => String(i + 1).padStart(2, "0");
 
-  export const maintainanceProcess = [
-    {heading:"Enhance App Quality",description:"Digital Frog combines expert maintenance and support with seamless updates, user feedback integration, and performance tracking. Our team ensures app productivity, code optimization, and long-term functionality for diverse mobile apps."},
-    {heading:"Unwavering Reassurance",description:"Digital Frog delivers tailored, data-driven solutions by providing extensive support hours to maintain and enhance mobile app quality. Customer satisfaction remains at the core of every maintenance project we undertake."},
-    {heading:"Embankment Support",description:"Regular monitoring, app integrations, and security enhancements define our application support. Digital Frog ensures compliance and introduces new features to align with project KPIs and business goals."},
-    {heading:"Cost-Effective Excellence",description:"Our maintenance services balance maximum productivity with cost efficiency. Digital Frog guarantees quick responses and app stability under optimized operational guidelines, minimizing expenses for our clients."},
-    // {heading:"Performance Tracking and Mobile Testing",description:"Our top-notch services establish fast responsiveness and sleek user experience to identify performance and ensure strategic mobile testing.Our top-notch services establish fast responsiveness and sleek user . application services originate sharp concentration on valuable feedback and review"},
-    // {heading:"User Feedback Integration",description:"Digital Frog’s application services originate sharp concentration on valuable feedback and reviews on support and maintenance of the mobile app. We integrate valuable insights for app enhancement to ensure reliable services from our experts. application and reviews on support and maintenance of the mobile app."},
-  ]
-
-  export const cynergyStudio = [
-    {heading:"Enhance App Quality",description:"Under one roof you can build and maintain your application with the impeccable maintenance and support team of Digital Frog. Here, we offer tremendous mobile solutions from mobile app code to mobile app updates. Our services present continuous support in developing several types of mobile apps and reviewing feedback, and performance updates."},
-    {heading:"Unwavering Reassurance",description:"At Digital Frog, we aim to demonstrate the precious design of mobile app support and maintenance projects to fabricate data-driven solutions as per modified mobile software. We provide extensive support Digital Frog,  -driven solutions as per modified mobile software. We provide extensive support hours to ensure customer satisfaction by all means."},
-    {heading:"Embankment Support",description:"Application support includes regular mobile app security monitoring, mobile app integrations, and featured enhancements of mobile apps. Digital Frog’s world-class compliance management services ensure abetted service launch to support KPIs of multiple mobile projects."},
-    {heading:"Cost-Effective Excellence",description:"Digital Frog’s highly optimized app maintenance services entail maximum productivity under well-maintained operational guidelines with minimum maintenance cost. In-app support bestows quick responses on each support request under a limited cost flowwell-maintained operational guidelines with minimum maintenance cost."},
-  ]
-
-  export const whychooseus = [
-    {heading:"Expert Developers",description:"Our experienced specialists leverage the latest trends and tools to deliver cutting-edge solutions. From app registration to innovative design, Digital Frog provides tailored services for every business need."},
-    {heading:"Track Record of Bug Fixing",description:"Digital Frog implements robust strategies to detect and resolve bugs promptly. Our approach ensures smooth operations and secure data integration."},
-    {heading:"Exceptional Performance",description:"By prioritizing user experience and app performance, Digital Frog utilizes advanced tools to upgrade and optimize your mobile software effectively."},
-    {heading:"Proactive & Preventive",description:"Digital Frog’s services anticipate potential challenges, delivering innovative, edge-cutting solutions that keep your app ahead in the competitive market."},
-    {heading:"Flexibility & Scalability",description:"Digital Frog offers flexible, scalable solutions tailored to each client’s needs. Our adaptive approach ensures precise and effective maintenance services."},
-    {heading:"Transparency Processes",description:"Digital Frog maintains full transparency throughout the maintenance cycle. Regular monitoring and progress reports keep clients informed and engaged at every stage of the project."},
-  ]
+export const data = {
+  path: "/mobile-app-support",
+  schemaName: "Mobile App Support & Maintenance",
+  shortName: "App Support",
+  bannerHeading: "Mobile App Support & Maintenance",
+  visualChips: ["iOS Updates", "Android Updates", "Crashlytics", "Sentry", "Security Patches", "Monitoring"],
+  visualLabel: "Monitor · Fix · Update · Improve",
+  hero: {
+    eyebrow: "Mobile App Maintenance Company",
+    title: "Mobile App Support <span>and Maintenance That Lasts</span>",
+    text: "We keep your iOS and Android apps stable, secure and compatible with every OS release, and keep shipping improvements so the product grows after launch.",
+  },
+  intro: {
+    heading: "Mobile App Support and Maintenance, <span>Handled End to End</span>",
+    text:
+      "Launching an app is the start of its life, not the end. Every year Apple and Google ship new OS versions, devices and store policies, third-party SDKs change, and users report issues you never saw in testing. Digital Frog provides mobile app support and maintenance that keeps your product healthy: crash and performance monitoring, prompt bug fixes, OS and SDK upgrades, security patches, dependency updates and store compliance. Alongside the essential upkeep, we ship planned feature enhancements so your app keeps improving. We support apps we built and apps built by other teams, starting with a code review and knowledge handover.",
+    more:
+      "Support is organized around agreed response times, a shared priority system and a monthly view of what was fixed, what was improved and what is coming next. You always know the health of your app and where the maintenance effort went.",
+    image: {
+      src: "/images/image-consulting.webp",
+      alt: "Mobile app support engineer monitoring app health, crashes and updates",
+    },
+    points: [
+      "Ready for each new iOS and Android release",
+      "Crash and performance monitoring in production",
+      "Agreed response times by issue severity",
+      "Security patches and dependency upgrades",
+      "Planned enhancements, not just bug fixes",
+    ],
+  },
+  services: {
+    heading: "Our App Support & <span>Maintenance Services</span>",
+    text: "Everything needed to keep a live mobile app reliable, compliant and moving forward.",
+    items: [
+      {
+        heading: "OS & Device Compatibility Updates",
+        icon: "FiRefreshCw",
+        description:
+          "We test against iOS and Android betas, update target SDK levels, adopt required platform APIs and fix layout issues on new screen sizes, so each major OS release lands without breaking your app or store listing.",
+      },
+      {
+        heading: "Bug Fixing & Issue Resolution",
+        icon: "FiTool",
+        description:
+          "Reported issues are triaged by severity, reproduced, fixed and released through a controlled pipeline. Critical problems are handled first, with hotfixes and staged rollouts used to limit the impact on your users.",
+      },
+      {
+        heading: "Monitoring & Incident Response",
+        icon: "FiActivity",
+        description:
+          "Crash reporting, performance tracing and backend alerts with tools like Firebase Crashlytics and Sentry. We watch trends after every release and act on regressions before they turn into bad reviews or churn.",
+      },
+      {
+        heading: "Security Patches & Dependency Updates",
+        icon: "FiShield",
+        description:
+          "Regular updates to third-party libraries, SDKs and backend packages, with fixes for known vulnerabilities, certificate and key rotation, and reviews of data handling against GDPR and app store privacy requirements.",
+      },
+      {
+        heading: "Performance Optimization",
+        icon: "FiZap",
+        description:
+          "We profile startup time, memory, battery use, network calls and app size, then tune the code and assets that slow users down. Faster, lighter apps tend to retain users and rank better in the stores.",
+      },
+      {
+        heading: "Feature Enhancements",
+        icon: "FiTrendingUp",
+        description:
+          "A planned stream of improvements based on analytics, reviews and your roadmap: new features, UX refinements, AI capabilities and integrations, delivered in regular, predictable releases alongside the essential maintenance work that keeps the app stable.",
+      },
+    ],
+  },
+  industries: {
+    heading: "Apps We <span>Keep Running</span>",
+    text: "Ongoing support for products where downtime and bugs carry a real cost.",
+    items: [
+      {
+        heading: "Fintech & Payments",
+        icon: "FiCreditCard",
+        description: "Careful updates and monitoring for apps where a failed transaction or security issue directly affects customers.",
+      },
+      {
+        heading: "Healthcare",
+        icon: "FiHeart",
+        description: "Maintenance that respects HIPAA and GDPR obligations, with audit-friendly change records and secure data handling.",
+      },
+      {
+        heading: "E-commerce & Retail",
+        icon: "FiShoppingCart",
+        description: "Stable checkout, payments and promotions during peak trading periods, with fast fixes when something breaks.",
+      },
+      {
+        heading: "Hospitality & Food",
+        icon: "FiCoffee",
+        description: "Ordering, booking and loyalty apps kept in sync with POS, menu and payment integrations as those systems change.",
+      },
+      {
+        heading: "Education",
+        icon: "FiBookOpen",
+        description: "Learning apps updated ahead of each school term, with device compatibility for classroom tablets and phones.",
+      },
+      {
+        heading: "SaaS & Enterprise",
+        icon: "FiBriefcase",
+        description: "Companion and internal apps maintained alongside your web platform, keeping pace with API and identity provider changes.",
+      },
+    ],
+  },
+  process: {
+    heading: "How Our Support <span>Works</span>",
+    text: "A predictable routine for keeping your app healthy, with clear priorities and regular reporting.",
+    items: [
+      {
+        heading: "Onboarding & Code Review",
+        description: "We review the codebase, infrastructure, accounts and release process, and document risks and quick wins.",
+      },
+      {
+        heading: "Monitoring Setup",
+        description: "Crash reporting, performance tracing, uptime checks and alerts configured so problems surface before users report them.",
+      },
+      {
+        heading: "Agree Priorities & Response Times",
+        description: "Together we define severity levels, response times and communication channels that match your business needs.",
+      },
+      {
+        heading: "Fix, Update & Improve",
+        description: "Bug fixes, OS upgrades, security patches and enhancements delivered in planned releases or urgent hotfixes.",
+      },
+      {
+        heading: "Test & Release",
+        description: "Each change is regression tested on real devices, then rolled out in stages through the App Store and Google Play.",
+      },
+      {
+        heading: "Report & Plan Ahead",
+        description: "Monthly summaries of app health, work completed and upcoming platform changes, with a prioritized backlog.",
+      },
+    ],
+  },
+  stack: {
+    text: "Tooling we use to monitor, maintain and release live mobile apps.",
+    groups: [
+      { name: "Mobile", items: ["Swift", "Kotlin", "Flutter", "React Native", "Xcode", "Android Studio"] },
+      { name: "Monitoring", items: ["Firebase Crashlytics", "Sentry", "Datadog", "Firebase Performance"] },
+      { name: "Release & CI/CD", items: ["Fastlane", "GitHub Actions", "Bitrise", "TestFlight", "Google Play Console"] },
+      { name: "Backend & cloud", items: ["Node.js", "Firebase", "AWS", "Google Cloud"] },
+    ],
+  },
+  why: {
+    heading: "Why Teams Trust Us <span>With Their Live Apps</span>",
+    text: "Maintenance run by the same engineers who design and build mobile products.",
+    items: [
+      {
+        heading: "Proactive, Not Reactive",
+        icon: "FiBell",
+        description: "We track OS betas, SDK deprecations and store policy changes so updates happen before deadlines, not after.",
+      },
+      {
+        heading: "We Take Over Any Codebase",
+        icon: "FiGitBranch",
+        description: "Native or cross-platform, built by us or someone else, we onboard with a structured review and handover.",
+      },
+      {
+        heading: "Clear Response Times",
+        icon: "FiClock",
+        description: "Severity levels and response targets agreed in writing, so everyone knows what happens when something breaks.",
+      },
+      {
+        heading: "Safe Releases",
+        icon: "FiCheckCircle",
+        description: "Regression testing, staged rollouts and quick rollback plans reduce the risk of each update reaching users.",
+      },
+      {
+        heading: "Visible Work",
+        icon: "FiBarChart2",
+        description: "Shared backlog and monthly reporting show what was fixed, what improved and where hours were spent.",
+      },
+      {
+        heading: "Room to Grow",
+        icon: "FiTrendingUp",
+        description: "When you are ready for new features or AI capabilities, the same team scales up without a new onboarding.",
+      },
+    ],
+  },
+  work: ["orderpay", "ontapp", "classcalc"],
+  related: [
+    { href: "/mobile-app-testing", text: "Mobile App Testing" },
+    { href: "/devops-mlops", text: "DevOps & MLOps" },
+    { href: "/native-app-development", text: "Native App Development" },
+    { href: "/mobile-app-consulting", text: "Mobile App Consulting" },
+  ],
+  cta: {
+    heading: "Need a team to look after your app?",
+    text: "Tell us about your app and what has been going wrong. We will review it in a free consultation and propose a support plan that fits.",
+  },
+  faqs: [
+    {
+      question: "What is included in mobile app support and maintenance?",
+      answer:
+        "Our mobile app support and maintenance covers crash and performance monitoring, bug fixes, compatibility updates for new iOS and Android versions, security patches, dependency and SDK upgrades, app store compliance and performance tuning. Most clients also include a planned budget for feature enhancements, so the app keeps improving rather than simply staying online.",
+    },
+    {
+      question: "How much does mobile app maintenance cost?",
+      answer:
+        "Maintenance cost depends on the size and complexity of the app, the number of platforms and integrations, the response times you need and how much enhancement work you want each month. After a free consultation and a short code review, we give you a fixed, milestone-based or monthly estimate with the scope written out clearly.",
+    },
+    {
+      question: "Can you maintain an app that another company built?",
+      answer:
+        "Yes. We regularly take over apps built by other agencies or in-house teams. We start with a code and infrastructure review, collect access to repositories, stores and cloud accounts, and document any risks. From there we stabilize the app and move into a regular maintenance routine.",
+    },
+    {
+      question: "How quickly do you respond to critical issues?",
+      answer:
+        "Response times are agreed with you at the start and depend on severity. A production outage or a crash affecting many users is treated as the top priority and worked on immediately within the agreed support hours, while minor bugs and improvements are scheduled into planned releases. We put the severity levels and targets in writing.",
+    },
+    {
+      question: "Why does my app need updates for new iOS and Android versions?",
+      answer:
+        "Apple and Google release major OS versions every year, change required SDK levels and update store policies. Without updates, apps can crash, lose features, display incorrectly on new devices or eventually be blocked from publishing updates. We test on beta releases ahead of launch so your app is ready on day one.",
+    },
+    {
+      question: "What is the difference between app support and app maintenance?",
+      answer:
+        "Support is reactive: responding to incidents, user-reported bugs and questions so the app keeps working. Maintenance is proactive: OS and SDK upgrades, security patches, refactoring, performance work and dependency updates that prevent problems. A good plan combines both, and we offer them together under one team.",
+    },
+    {
+      question: "Do you offer monthly app maintenance plans?",
+      answer:
+        "Yes. Many clients choose a monthly plan with a set level of maintenance and enhancement capacity, agreed response times and monthly reporting. If your needs are lighter or more occasional, we can also work on a time and materials basis or quote fixed-scope update projects.",
+    },
+  ].map((f, i) => ({ questionId: q(i), ...f })),
+};

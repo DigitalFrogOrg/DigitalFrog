@@ -1,69 +1,247 @@
-export const section2Data = [
-    {heading:"Enterprise Web Apps",description:"Managing large-scale industries in today’s dynamic tech environment requires efficient and robust solutions. Digital Frog’s enterprise web apps streamline operations, enhance collaboration, and support internal and external workflows from concept to launch. With innovative development techniques and a highly skilled team, we deliver structured and scalable web applications that fuel substantial business growth."},
-    {heading:"Progressive Web Apps (PWAs)",description:"Combine the best of web and mobile technologies with Progressive Web Apps that are fast, reliable, and responsive. Digital Frog’s PWAs provide a seamless user experience with offline capabilities and cross-platform functionality. Designed with modern frameworks and technologies, these apps ensure exceptional performance and user satisfaction."},
-    {heading:"Web Portal",description:"Effortlessly centralize access and data with custom-built web portals designed to cater to clients, employees, and vendors alike. Digital Frog’s solutions ensure secure, intuitive, and feature-rich portals that enhance collaboration and simplify workflows. Leverage our expertise to create cost-efficient web portals that meet your specific business needs."},
-    {heading:"Cross-Platform Web App Development",description:"Reduce development time and cost with cross-platform web apps that function seamlessly across multiple devices and operating systems. Digital Frog’s team builds apps that maintain consistent quality and performance while ensuring faster deployment and greater accessibility."},
-    {heading:"Web App Consultation",description:"Make informed decisions with our expert consultation services. We guide you through every stage of web app development, from evaluating risks and identifying growth opportunities to defining methodologies and marketing strategies. Digital Frog’s team collaborates with you to craft a roadmap for scalable, user-focused web solutions tailored to your business objectives."},
-    {heading:"E-commerce Web App Development",description:"Transform your online store with robust, scalable e-commerce web applications. Digital Frog's e-commerce solutions deliver personalized shopping experiences, fast performance, and advanced features that drive engagement and boost ROI. Whether you're launching a new platform or upgrading an existing one, Digital Frog ensures your e-commerce goals are achieved with precision."},
-    {heading:"Custom Web Application",description:"Every business has unique needs, and we deliver custom web apps built to address them. Digital Frog's team specializes in developing bespoke web solutions that offer exceptional performance, scalability, and compatibility. Whether you need a complex business platform or a simple yet effective web tool, our tailored solutions are designed to exceed expectations."},
-    {heading:"Single-Page Web Apps",description:"Simplify user interactions and reduce load times with Single-Page Applications. SPAs deliver dynamic and interactive user experiences by updating content without reloading the entire page. Digital Frog develops SPAs with a focus on modern design, smooth navigation, and efficient resource utilization to help businesses achieve their goals."},
-]
+const q = (i) => String(i + 1).padStart(2, "0");
 
-export const section3Data = [
-    {heading:"Project Scoping",description:"We begin by gathering comprehensive information about your project’s goals, target audience, required functionalities, and advanced features. Digital Frog’s team prioritizes understanding your vision while aligning it with the latest web trends, ensuring your web application stands out. With a focus on quality, scalability, and maintenance, we build solutions designed to compete with the best in the industry."},
-    {heading:"Wireframing",description:"To establish a solid foundation, Digital Frog designs an intuitive app structure, navigation system, and wireframe layouts. This process guarantees a user-friendly interface and a responsive framework, enabling your web application to perform seamlessly across various devices and platforms."},
-    {heading:"Web Application Design",description:"Digital Frog’s team of skilled designers creates visually captivating and functionally innovative web applications. With a focus on cutting-edge UI/UX design and user-centered web architecture, Digital Frog aims to engage your audience and maximize ROI. Every design is tailored to meet your business needs and leave a lasting impression on your users."},
-    {heading:"Front-End Development",description:"Using the latest technologies, Digital Frog’s front-end development team builds visually appealing and interactive interfaces. Digital Frog ensures your web application is intuitive, responsive, and compatible across multiple devices and platforms, providing users with a seamless experience."},
-    {heading:"Back-End Development",description:"Digital Frog specializes in developing powerful back-end solutions that form the backbone of your web application. By focusing on scalability, security, and efficiency, Digital Frog creates robust web applications capable of handling complex operations and ensuring reliable performance."},
-    {heading:"Testing And Integration",description:"Rigorous testing is conducted to evaluate the application’s quality, identify and resolve bugs, and address any potential issues. Digital Frog also integrate modern tools and technologies to enhance the functionality of your web app, ensuring it meets the highest standards of performance and security."},
-]
-
-export const section5Data = [
-    {heading:"Value-Driven Web App Consulting",description:"Transform your ideas into impactful digital realities with Digital Frog’s custom web application consulting. Our experienced developers carefully analyze your requirements, design frameworks, and craft development plans to deliver bespoke web solutions. With Digital Frog’s tailored approach, we create web applications that stand out in today’s competitive market."},
-    {heading:"Agile Web Solutions",description:"Digital Frog embraces agile methodologies to ensure iterative development cycles, fostering collaboration and incorporating customer feedback. This approach allows us to deliver top-tier web solutions that align with your business goals while adapting to changing needs."},
-    {heading:"Website vs. Web Portal",description:"Designed for a broad audience, websites provide general access to information or services via a public URL. Built for specific users, web portals offer a centralized system to streamline workflows or provide tailored content. Digital Frog’s developers excel in creating both dynamic websites and user-focused web portals, offering seamless functionality and an exceptional user experience."},
-    {heading:"Web App Security",description:"Digital Frog prioritize the safety of your users' data through automated testing and rigorous audits. Our personalized approach ensures compliance with regulatory standards and implements robust security measures, providing peace of mind for both you and your customers."},
-    {heading:"Online Web Services",description:"From initial consultations to post-launch support, Digital Frog provides comprehensive online web services tailored to your needs. Whether you're starting a new project or enhancing an existing one, our team is here to guide you through every step of the process, ensuring smooth and efficient development."},
-    {heading:"Competitive Budget Allocation",description:"Our cost-effective web development solutions are designed to maximize your ROI. Digital Frog offers customizable packages that align with your budget while delivering high-quality results. With us, you get tailored services that drive growth and profitability without compromising on quality."},
-]
-
-export const chooseUsData = [
-    {heading:"Quality Assurance",description:"Quality is at the core of everything we do. Digital Frog’s rigorous development protocols include comprehensive testing of functions, operations, and performance to ensure your web app meets the highest standards. Post-launch, we provide ongoing maintenance, including software updates and proactive threat management, to keep your app running smoothly."},
-    {heading:"Reliability",description:"Digital Frog are committed to building lasting partnerships. Our proven track record highlights our dedication to creating customer-centric strategies and delivering reliable, high-performing web applications that meet your business objectives."},
-    {heading:"Exponential Innovation",description:"Digital Frog thrives on creativity and innovation. Leveraging the latest tools and technologies, our team crafts bespoke software solutions and frameworks tailored to your specific needs. Digital Frog’s forward-thinking approach ensures your web project stays ahead of industry trends, driving growth and engagement."},
-]
-
-export const faqData = [
+export const data = {
+  path: "/web-app-development",
+  schemaName: "Web App Development",
+  shortName: "web app",
+  bannerHeading: "Web App Development",
+  visualChips: ["React", "Next.js", "TypeScript", "Node.js", "PostgreSQL", "AWS"],
+  visualLabel: "Dashboards · Portals · SaaS front ends",
+  hero: {
+    eyebrow: "Web App Development Company",
+    title: "Web App Development <span>For Products People Use Daily</span>",
+    text: "We design and build fast, secure browser-based applications, from customer dashboards to booking and e-commerce platforms, using React, Next.js and a cloud back end built to scale.",
+  },
+  intro: {
+    heading: "Web Applications That <span>Work Hard in the Browser</span>",
+    image: {
+      src: "/images/image82.webp",
+      alt: "Responsive web application dashboard shown on desktop and laptop screens",
+    },
+    points: [
+      "Responsive on desktop, tablet and mobile",
+      "Role-based access and secure authentication",
+      "Fast loads with server rendering and caching",
+      "Analytics and AI features built in from day one",
+      "Clean, documented code you own outright",
+    ],
+    text:
+      "Digital Frog is a web application development company that builds interactive software people log in to and use every day: analytics dashboards, booking and ordering flows, admin panels, client portals and e-commerce platforms. Unlike a marketing website, a web app handles accounts, data, payments and business logic, so we treat it as a product. Our team covers UX design, React and Next.js front ends, Node.js or Python APIs, databases and cloud hosting, then ships in short sprints you can review in a live staging environment, with your feedback shaping each next release.",
+    more:
+      "Need AI in the browser? We add search, summarization, recommendations and chat assistants on top of your own data, with clear controls on cost and privacy. Everything runs on any modern browser, with no install or app store approval standing between your users and the next release.",
+  },
+  services: {
+    heading: 'Our Web App <span style="color:#2b90c3">Development Services</span>',
+    text: "Browser-based products for customers, partners and internal teams, designed and engineered by one team.",
+    items: [
+      {
+        heading: "Custom Web Application Development",
+        icon: "FiMonitor",
+        description:
+          "Full-stack web apps built around your workflows: user accounts, permissions, forms, search, notifications and payments, delivered as a responsive product that works in any modern browser and grows with new features over time.",
+      },
+      {
+        heading: "Dashboards & Data Visualization",
+        icon: "FiBarChart2",
+        description:
+          "Real-time dashboards and reporting tools that turn raw data into decisions: KPI views, filters, exports and charts connected to your database, analytics warehouse or third-party APIs, with access controls for every role.",
+      },
+      {
+        heading: "Customer & Partner Portals",
+        icon: "FiUsers",
+        description:
+          "Secure self-service portals where customers, vendors or members can sign in, manage accounts, track orders, upload documents and get support around the clock, reducing email back-and-forth and manual admin for your team.",
+      },
+      {
+        heading: "E-commerce & Booking Web Apps",
+        icon: "FiShoppingCart",
+        description:
+          "Ordering, booking and checkout experiences that go beyond a template store: custom catalogs, subscriptions, reservations and Stripe payments, tuned for speed on mobile browsers where most of your buyers arrive.",
+      },
+      {
+        heading: "Single-Page App & Front-End Engineering",
+        icon: "FiLayout",
+        description:
+          "Interactive single-page applications and front ends in React, Next.js or Vue, with a shared component library, accessible UI and state management that keeps complex, data-heavy screens responsive without full page reloads.",
+      },
+      {
+        heading: "Web App Modernization & Performance",
+        icon: "FiRefreshCw",
+        description:
+          "Slow or dated web app? We audit Core Web Vitals, security and code quality, then rebuild screens incrementally on a modern stack, so users get a faster product without a risky big-bang relaunch.",
+      },
+    ],
+  },
+  industries: {
+    heading: "Web Apps Across Industries",
+    text: "Browser-based products we design for sectors with demanding users and data.",
+    items: [
+      {
+        heading: "Hospitality & Food Service",
+        icon: "FiCoffee",
+        description:
+          "Online ordering, reservations, loyalty and location management that work smoothly on a guest’s phone browser.",
+      },
+      {
+        heading: "Education & EdTech",
+        icon: "FiBookOpen",
+        description:
+          "Learning platforms, classroom tools and progress dashboards that students, teachers and administrators can use on any school device.",
+      },
+      {
+        heading: "Fintech & Payments",
+        icon: "FiDollarSign",
+        description:
+          "Account dashboards, payment flows and transaction histories built with strong authentication, encryption and complete audit trails.",
+      },
+      {
+        heading: "Healthcare",
+        icon: "FiHeart",
+        description:
+          "Patient portals, scheduling and clinical dashboards designed around privacy rules such as HIPAA and GDPR.",
+      },
+      {
+        heading: "Retail & E-commerce",
+        icon: "FiShoppingBag",
+        description:
+          "Custom storefronts, product configurators and back-office tools that keep catalogs, stock levels and orders in sync.",
+      },
+      {
+        heading: "Logistics & Field Operations",
+        icon: "FiTruck",
+        description:
+          "Tracking dashboards, dispatch boards and job management screens that operations teams keep open and rely on all day.",
+      },
+    ],
+  },
+  process: {
+    text: "A structured path from idea to a live, monitored web application.",
+    items: [
+      {
+        heading: "Scoping & Requirements",
+        description:
+          "We map users, roles, core tasks and integrations, then agree on a prioritized feature list and milestones.",
+      },
+      {
+        heading: "UX & Wireframes",
+        description:
+          "Wireframes and clickable flows for key screens, tested with stakeholders before any visual design or code.",
+      },
+      {
+        heading: "UI Design System",
+        description:
+          "A responsive visual design and reusable component set that keeps every screen consistent and accessible.",
+      },
+      {
+        heading: "Front-End & Back-End Build",
+        description:
+          "Sprint-based development of the interface, APIs and database, deployed to a staging link you can review weekly.",
+      },
+      {
+        heading: "Testing & Security Review",
+        description:
+          "Automated and manual testing across browsers and devices, plus checks for common web vulnerabilities and load.",
+      },
+      {
+        heading: "Launch & Ongoing Support",
+        description:
+          "Production deployment, monitoring and error tracking, followed by maintenance and new features as usage grows.",
+      },
+    ],
+  },
+  stack: {
+    text: "Modern, widely supported technologies that are easy to hire for and maintain.",
+    groups: [
+      { name: "Front end", items: ["React", "Next.js", "Vue.js", "TypeScript", "Tailwind CSS"] },
+      { name: "Back end", items: ["Node.js", "NestJS", "Python", "Django", "GraphQL"] },
+      { name: "Data", items: ["PostgreSQL", "MongoDB", "Redis", "Elasticsearch"] },
+      { name: "Cloud & delivery", items: ["AWS", "Vercel", "Google Cloud", "Docker", "GitHub Actions"] },
+    ],
+  },
+  why: {
+    heading: "Why Build Your Web App <span>With Digital Frog</span>",
+    text: "What makes a web application succeed after launch, not just on demo day.",
+    items: [
+      {
+        heading: "Product Thinking, Not Page Building",
+        icon: "FiTarget",
+        description:
+          "We design around the tasks users repeat daily, so the app saves time instead of adding clicks.",
+      },
+      {
+        heading: "Performance as a Requirement",
+        icon: "FiZap",
+        description:
+          "Core Web Vitals budgets, server rendering and caching are planned from the first sprint, not patched later.",
+      },
+      {
+        heading: "Security by Default",
+        icon: "FiLock",
+        description:
+          "Role-based access, encrypted data, input validation and dependency scanning are standard parts of every web app we build.",
+      },
+      {
+        heading: "Weekly Working Releases",
+        icon: "FiGitBranch",
+        description:
+          "You review real features on a staging link every sprint, so feedback shapes the product early.",
+      },
+      {
+        heading: "AI Where It Helps",
+        icon: "FiCpu",
+        description:
+          "Search, summaries and assistants added only where they shorten a real workflow, with costs kept visible.",
+      },
+      {
+        heading: "Full Code Ownership",
+        icon: "FiFileText",
+        description:
+          "Your repository, your cloud accounts and documented handover, so you are never locked in to us.",
+      },
+    ],
+  },
+  work: ["classcalc", "orderpay", "ontapp"],
+  related: [
+    { href: "/pwa-development", text: "PWA Development" },
+    { href: "/custom-software-development", text: "Custom Software Development" },
+    { href: "/ui-ux-design", text: "UI/UX Design" },
+    { href: "/devops-mlops", text: "DevOps & MLOps" },
+  ],
+  faqs: [
     {
-      questionId: "01",
       question: "What are web application development services?",
       answer:
-        "Web application development services involve designing, building, and maintaining interactive web-based software tailored to meet business needs, ensuring usability, scalability, and security for users across various platforms.",
+        "Web application development services cover the design, engineering and hosting of interactive software that runs in a browser, such as dashboards, portals, booking systems and e-commerce platforms. A full-service team handles UX and UI design, front-end and back-end development, databases, integrations, testing, deployment and ongoing maintenance, so you get one accountable partner from first wireframe to live product.",
     },
     {
-      questionId: "02",
-      question: "How much does web application development cost?",
+      question: "How much does web app development cost?",
       answer:
-        "The cost varies based on complexity, features, and platform requirements, typically ranging from $5,000 to $150,000 or more. Consulting with developers ensures accurate estimates tailored to your needs.",
+        "Cost depends on the number of user roles and screens, the complexity of business logic, third-party integrations such as payments or CRMs, and any AI or real-time features. A focused internal dashboard is a very different budget from a multi-tenant customer platform. After a free consultation we give you a fixed, milestone-based estimate so you know the scope and cost before development starts.",
     },
     {
-      questionId: "03",
-      question:
-        "How much does it cost to deploy a web app?",
+      question: "How long does it take to build a web application?",
       answer:
-        "Deployment costs depend on hosting, server configurations, and scaling needs, typically ranging from $100 to $1,000 or more. Cloud platforms may offer flexible pricing for deployment.",
+        "A focused web app with a handful of core features typically takes 8 to 14 weeks from kickoff to launch. Larger platforms with several user roles, integrations and reporting usually take 4 to 8 months. We release in sprints, so you see working software on a staging link within the first few weeks rather than waiting for a single launch date.",
     },
     {
-      questionId: "04",
-      question:
-        "What is the difference between a web application and a web service?",
-      answer:
-        "A web application is user-focused, providing interactive features, while a web service is system-focused, enabling communication between applications through APIs or data exchange protocols.",
-    },
-    {
-      questionId: "05",
       question: "Is a web application the same as a website?",
       answer:
-        "No, a website delivers static content for users to view, while a web application offers dynamic, interactive functionality, allowing users to perform specific tasks or operations online.",
+        "No. A website mainly presents information, such as pages about your company and services. A web application lets users do things: sign in, manage data, place orders, book appointments or analyze reports. Web apps need user accounts, a database, business logic and stronger security, which is why they are planned and tested like software products rather than marketing pages.",
     },
-  ];
+    {
+      question: "Which framework do you recommend for web app development?",
+      answer:
+        "For most products we recommend React with Next.js on the front end and Node.js or Python on the back end, backed by PostgreSQL. This stack is fast, well supported and easy to hire for. We choose Vue, Django or other options when they fit your existing team or systems better, and explain the trade-offs before committing.",
+    },
+    {
+      question: "Should I build a web app, a PWA or a native mobile app?",
+      answer:
+        "Build a web app when most use happens on desktop or across many devices, and you want instant updates without app store reviews. Add PWA features if users need installation, offline access or push notifications on mobile. Choose native iOS and Android apps when you need deep device features or a strong app store presence. We often start web-first and extend later.",
+    },
+    {
+      question: "Who owns the code and do you provide support after launch?",
+      answer:
+        "You own the source code, designs and data, and everything lives in your own repository and cloud accounts. After launch we offer ongoing support covering monitoring, security patches, dependency updates, bug fixes and new features, either as a monthly plan or on demand. We also provide documentation and handover if your in-house team takes over.",
+    },
+  ].map((f, i) => ({ questionId: q(i), ...f })),
+};

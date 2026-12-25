@@ -24,40 +24,44 @@ function Header() {
     development: {
       heading: "Development",
       links: [
-        // { href: "/ai-ml-development", text: "AI & Ml Development" },
-        { href: "/android-development", text: "Android Development " },
-        { href: "/ios-development", text: "iOS Development " },
-        { href: "/no-code-development", text: "No-Code / Low-Code Development " },
-        { href: "/ar-vr-development", text: "AR & VR Development" },
-        { href: "/blockchain-development", text: "Blockchain Development" },
+        { href: "/ai-ml-development", text: "AI & ML Development", badge: "Top" },
+        { href: "/ai-app-development", text: "AI App Development" },
+        { href: "/custom-software-development", text: "Custom Software & SaaS" },
+        { href: "/mvp-development", text: "MVP Development" },
+        { href: "/web-app-development", text: "Web App Development" },
+        { href: "/pwa-development", text: "PWA Development" },
+        { href: "/no-code-development", text: "No-Code / Low-Code" },
       ],
       links2: [
-        { href: "/mobile-game-development", text: "Mobile Game Development " },
+        { href: "/android-development", text: "Android Development" },
+        { href: "/ios-development", text: "iOS Development" },
         { href: "/native-app-development", text: "Native App Development" },
-        { href: "/pwa-development", text: "PWA Development " },
-        { href: "/web-app-development", text: "Web App Development " },
+        { href: "/cross-platform-app-development", text: "Cross-Platform Apps" },
+        { href: "/mobile-game-development", text: "Mobile Game Development" },
+        { href: "/ar-vr-development", text: "AR & VR Development" },
+        { href: "/blockchain-development", text: "Blockchain Development" },
         { href: "/devops-mlops", text: "DevOps & MLOps" },
       ],
-     
     },
     design: {
       heading: "Design",
       links: [
-        { href: "/android-app-design", text: "Android App Design " },
-        { href: "/ios-app-design", text: "iOS App Design " },
+        { href: "/ui-ux-design", text: "UI/UX Design" },
+        { href: "/mobile-app-design", text: "Mobile App Design" },
       ],
       links2: [
-        { href: "/mobile-app-design", text: "Mobile App Design " },
+        { href: "/android-app-design", text: "Android App Design" },
+        { href: "/ios-app-design", text: "iOS App Design" },
       ],
     },
     maintenance: {
       heading: "Maintenance & Consulting",
       links: [
-        { href: "/mobile-app-consulting", text: "Mobile App Consulting " },
-        { href: "/mobile-app-support", text: "Mobile App Support & Maintenance " },
+        { href: "/mobile-app-consulting", text: "Mobile App Consulting" },
+        { href: "/mobile-app-support", text: "Support & Maintenance" },
       ],
       links2: [
-        { href: "/mobile-app-testing", text: "Mobile App Testing " },
+        { href: "/mobile-app-testing", text: "Mobile App Testing" },
       ],
     },
   };
@@ -172,23 +176,16 @@ function Header() {
                                   <ul>
                                     {tabsContent[activeTab].links.map(
                                       (link, index) => (
-                                        <div>
-                                           {(activeTab == 'development' && index === 0) && <li>
-                                                                        <Link href={"/ai-ml-development"} style={{fontWeight:'800'}} className={isActive('/ai-ml-development')}>
-                                                                           AI & ML Development 
-                                                                          <div className="top-button"><h4 style={{fontSize: "15px",margin:"0px"}}>Top</h4></div>
-                                                                           </Link>
-                                                                         </li>}
-                                        <li key={index}>
+                                        <li key={link.href}>
                                           <Link
                                           style={{fontWeight:'800'}}
                                             href={link.href}
                                             className={isActive(link.href )}
                                           >
                                             {link.text}
+                                            {link.badge && <div className="top-button"><h4 style={{fontSize: "15px",margin:"0px"}}>{link.badge}</h4></div>}
                                           </Link>
                                         </li>
-                                        </div>
                                       )
                                     )}
                                   </ul>

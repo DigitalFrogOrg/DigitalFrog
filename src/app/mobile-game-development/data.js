@@ -1,62 +1,237 @@
-export const topRanked = [
-    {heading:"Native Mobile App Development",description:"Digital Frog specializes in creating native mobile applications for both Android and iOS platforms, ensuring a seamless experience for users with robust security and functionality. Whether you need offline access or advanced features, our team designs apps that meet your specific needs."},
-    {heading:"Cross-Platform App Development",description:"Digital Frog’s expertise with tools like React Native, Xamarin, and Flutter enables us to create efficient cross-platform apps that provide consistent performance across devices. These frameworks enhance versatility and speed, making them an excellent choice for businesses that need to launch quickly."},
-    {heading:"Hybrid Mobile App Development",description:"Our hybrid development services combine the best of both worlds, offering cross-platform functionality while ensuring your app performs flawlessly on both Android and iOS devices. Digital Frog leverages modern technologies to deliver smooth, high-performing hybrid apps."},
-    {heading:"Progressive Web App Development",description:"With our progressive web app development services, Digital Frog creates apps that offer the same functionality as native apps but without the need for installation. These apps provide an engaging, seamless experience while being accessible on any platform or device."},
-]
+const q = (i) => String(i + 1).padStart(2, "0");
 
-export  const faqData = [
+export const data = {
+  path: "/mobile-game-development",
+  schemaName: "Mobile Game Development",
+  shortName: "Mobile Game",
+  bannerHeading: "Mobile Game Development",
+  visualChips: ["Unity", "Unreal Engine", "Godot", "Photon", "PlayFab", "Game Center"],
+  visualLabel: "Casual · Puzzle · Multiplayer · Gamified apps",
+  hero: {
+    eyebrow: "Mobile Game Development Company",
+    title: "Mobile Game Development <span>from Concept to Live Ops</span>",
+    text: "We design, build and launch iOS and Android games in Unity and Unreal, with the monetization, analytics and live operations a game needs to keep players coming back.",
+  },
+  intro: {
+    heading: "A Mobile Game Development Company <span>Focused on Retention</span>",
+    text:
+      "Getting a mobile game into the stores is the easy part. Keeping players past day one, and earning enough from them to fund growth, is where most games struggle. Digital Frog is a mobile game development company that plans the core loop, progression, economy and monetization alongside the art and code, so design decisions are tested against retention data instead of guesswork. We build casual, puzzle, hyper-casual, educational and multiplayer games in Unity, Unreal Engine and Godot, publish them to the App Store and Google Play, and stay on for updates, events and balancing after launch.",
+    more:
+      "We also build gamified features for non-game apps, such as challenges, streaks, rewards and leaderboards, and use AI where it saves real time: procedural level generation, smarter difficulty tuning and faster concept art exploration that our artists then refine into final, consistent game assets.",
+    image: {
+      src: "/images/faqs-sec.webp",
+      alt: "Mobile game development team designing gameplay for iOS and Android games",
+    },
+    points: [
+      "Playable prototype before full production",
+      "Game design, art and engineering in one team",
+      "Ads, in-app purchases and subscriptions",
+      "Analytics and A/B testing built in from day one",
+      "Live ops, events and updates after launch",
+    ],
+  },
+  services: {
+    heading: "Our Mobile Game <span>Development Services</span>",
+    text: "Every stage of a mobile game, from the first paper prototype to seasonal events a year after launch.",
+    items: [
+      {
+        heading: "Game Design & Prototyping",
+        icon: "FiCompass",
+        description:
+          "Core loop, progression, level design and economy documented in a lean game design document, then proven in a playable prototype so you can test the fun with real players before funding full production.",
+      },
+      {
+        heading: "Unity Game Development",
+        icon: "FiPlay",
+        description:
+          "2D and 3D games in Unity and C# for iOS and Android from one project, with optimized assets, smooth frame rates on mid-range phones and clean code that supports new levels, modes and events.",
+      },
+      {
+        heading: "Unreal & High-Fidelity 3D Games",
+        icon: "FiBox",
+        description:
+          "Visually rich 3D titles built in Unreal Engine with careful performance budgets for mobile GPUs, scalable graphics settings and asset streaming so the game still runs well on older devices.",
+      },
+      {
+        heading: "Multiplayer & Backend",
+        icon: "FiUsers",
+        description:
+          "Real-time and turn-based multiplayer, matchmaking, leaderboards, cloud saves and player accounts using Photon, Nakama, PlayFab or a custom backend, with server-side validation against cheating, designed to scale as your player base grows.",
+      },
+      {
+        heading: "Game Art, Animation & Audio",
+        icon: "FiPenTool",
+        description:
+          "Characters, environments, UI, VFX and animation in a consistent art style, with sound design and music direction, all produced within mobile memory, texture and download size limits from the very first sprint.",
+      },
+      {
+        heading: "Monetization, Launch & Live Ops",
+        icon: "FiTrendingUp",
+        description:
+          "Rewarded and interstitial ads, in-app purchases, battle passes and subscriptions, plus store optimization, soft launch in test markets, remote config, A/B tests and a calendar of live events after release.",
+      },
+    ],
+  },
+  industries: {
+    heading: "Games & Gamification <span>We Build</span>",
+    text: "Entertainment titles and games with a business purpose.",
+    items: [
+      {
+        heading: "Casual & Puzzle Games",
+        icon: "FiGrid",
+        description:
+          "Match, merge, word and puzzle games with clear progression, daily rewards and economies tuned for retention.",
+      },
+      {
+        heading: "Hyper-Casual & Arcade",
+        icon: "FiZap",
+        description:
+          "Fast-to-learn games built for rapid prototyping, low-cost market testing and ad-driven monetization once a concept proves itself.",
+      },
+      {
+        heading: "Multiplayer & Social Games",
+        icon: "FiMessageSquare",
+        description:
+          "Competitive and cooperative games with fair matchmaking, friends lists, in-game chat, clans and seasonal leaderboards.",
+      },
+      {
+        heading: "Educational Games",
+        icon: "FiBookOpen",
+        description:
+          "Learning games for schools and edtech brands that pair curriculum goals with progress tracking for teachers and parents.",
+      },
+      {
+        heading: "Branded & Advergames",
+        icon: "FiStar",
+        description:
+          "Short promotional games for campaigns and loyalty programs that drive engagement and capture opt-in leads.",
+      },
+      {
+        heading: "Gamified Apps",
+        icon: "FiAward",
+        description:
+          "Streaks, badges, challenges and rewards added to fitness, finance or learning apps to lift daily engagement.",
+      },
+    ],
+  },
+  process: {
+    heading: "Our Game <span>Development Process</span>",
+    text: "A production pipeline that validates the fun early and protects your budget.",
+    items: [
+      {
+        heading: "Concept & Market Fit",
+        description: "We define the genre, audience, reference games and monetization model, then write a lean design document.",
+      },
+      {
+        heading: "Playable Prototype",
+        description: "A rough but playable build of the core loop, tested with real players to confirm the game is fun.",
+      },
+      {
+        heading: "Vertical Slice",
+        description: "One polished level with final art style, audio and UI that sets the quality bar for production.",
+      },
+      {
+        heading: "Full Production",
+        description: "Content, features, monetization and backend built in sprints, with a playable build on your phone at every milestone.",
+      },
+      {
+        heading: "QA & Soft Launch",
+        description: "Device testing, balancing and a soft launch in test markets to measure retention and revenue before scaling.",
+      },
+      {
+        heading: "Global Launch & Live Ops",
+        description: "Worldwide App Store and Google Play release, followed by events, new content, balancing updates and performance monitoring.",
+      },
+    ],
+  },
+  stack: {
+    text: "Industry-standard engines and live-game services for iOS and Android.",
+    groups: [
+      { name: "Engines", items: ["Unity", "Unreal Engine", "Godot", "C#", "C++"] },
+      { name: "Art & audio", items: ["Blender", "Spine", "Adobe Photoshop", "FMOD"] },
+      { name: "Multiplayer & backend", items: ["Photon", "Nakama", "PlayFab", "Firebase"] },
+      { name: "Monetization & analytics", items: ["Unity LevelPlay", "AdMob", "StoreKit", "Google Play Billing", "GameAnalytics"] },
+      { name: "Platform services", items: ["Game Center", "Google Play Games", "Remote Config"] },
+    ],
+  },
+  why: {
+    heading: "Why Studios & Brands <span>Choose Us</span>",
+    text: "A game team that treats fun, performance and revenue as one problem.",
+    items: [
+      {
+        heading: "Fun Proven Early",
+        icon: "FiTarget",
+        description: "A playable prototype comes before big art budgets, so you only scale ideas that players actually enjoy.",
+      },
+      {
+        heading: "Ethical Monetization",
+        icon: "FiDollarSign",
+        description: "Rewarded ads and fair in-app purchases that earn revenue without frustrating players or breaking store rules.",
+      },
+      {
+        heading: "Mobile Performance First",
+        icon: "FiBattery",
+        description: "Frame rate, load time, battery drain and download size are budgeted and checked on real mid-range devices.",
+      },
+      {
+        heading: "Data-Driven Balancing",
+        icon: "FiBarChart2",
+        description: "Analytics events, funnels and A/B tests are planned with the design, so tuning is based on player behavior.",
+      },
+      {
+        heading: "Built for Live Ops",
+        icon: "FiRefreshCw",
+        description: "Remote config and content pipelines let you run events and add levels without a full store update.",
+      },
+      {
+        heading: "Full Ownership",
+        icon: "FiLock",
+        description: "You own the source project, art assets, store accounts and all game data from day one.",
+      },
+    ],
+  },
+  work: ["classcalc", "pauseitive", "philcoin"],
+  related: [
+    { href: "/ar-vr-development", text: "AR & VR Development" },
+    { href: "/cross-platform-app-development", text: "Cross-Platform App Development" },
+    { href: "/ui-ux-design", text: "UI/UX Design" },
+    { href: "/mobile-app-testing", text: "Mobile App Testing" },
+  ],
+  faqs: [
     {
-      questionId: "01",
-      question: "How much does it cost to create an app?",
+      question: "How much does mobile game development cost?",
       answer:
-        "The cost of developing an app varies based on its complexity, features, platform, and design. Simple apps may cost between $10,000 to $50,000, while more advanced apps can range from $50,000 to $500,000 or more, depending on the requirements and functionalities.",
+        "Cost depends mostly on genre, art style and amount of content, plus multiplayer, backend and live ops needs. A simple hyper-casual or puzzle game costs far less than a 3D multiplayer title with seasonal events. We start with a free consultation, often recommend a paid prototype first, and then provide a fixed, milestone-based estimate for full production.",
     },
     {
-      questionId: "02",
-      question: "What are the 3 types of mobile applications?",
+      question: "How long does it take to make a mobile game?",
       answer:
-        "The three main types of mobile apps are: 1.	Native Apps: Built for a specific platform (iOS/Android) and offer high performance. 2.	Web Apps: Accessed through a browser and platform-independent. 3.	Hybrid Apps: A combination of native and web apps, offering cross-platform functionality.",
+        "A hyper-casual prototype can take 2 to 4 weeks. A polished casual or puzzle game typically takes 3 to 6 months to reach soft launch, and mid-core or multiplayer games often take 6 to 12 months or more. Soft launch and tuning add time before a global release, but they protect your marketing budget.",
     },
     {
-      questionId: "03",
-      question: "What is an API in mobile development?",
+      question: "Should our game use Unity, Unreal Engine or Godot?",
       answer:
-        "An API (Application Programming Interface) is a set of protocols and tools that allows different software applications to communicate with each other. In mobile development, APIs are used to connect apps to external services, databases, or hardware, enabling functionality like payment gateways and geolocation services.",
+        "Unity is the most common choice for mobile because it handles 2D and 3D well, has a large asset and SDK ecosystem and builds efficiently for iOS and Android. Unreal suits high-fidelity 3D games that need its rendering power. Godot is a lightweight open-source option for smaller 2D titles. We recommend an engine after reviewing your game concept.",
     },
     {
-      questionId: "04",
-      question: "What are the requirements for developing an app from scratch?",
+      question: "How do mobile games make money?",
       answer:
-        "To develop an app from scratch, you need a clear idea of the app's purpose, a detailed design, technical specifications, development tools, a team of developers, access to APIs, a testing phase, and post-launch maintenance for updates and bug fixes.",
+        "The main models are in-app purchases, rewarded and interstitial ads, subscriptions or battle passes, and paid downloads. Most successful mobile games combine ads and purchases, with the balance depending on genre and audience. We design the economy and monetization during pre-production, then tune it with analytics and A/B tests during soft launch.",
     },
     {
-      questionId: "05",
-      question:
-        "What is the best software for mobile app development?",
+      question: "What should I look for in a mobile game development company?",
       answer:
-        "The best software for mobile app development depends on the platform. Popular tools include: Xcode, Android Studio , Flutter , React Native and Unity",
+        "Look for a team that covers game design, art, engineering and live ops, insists on a playable prototype before full production, and can explain how they will measure retention and revenue. Ask who owns the source project and assets, how they handle store submission and what support looks like after launch. A good mobile game development company answers these clearly.",
     },
-  ];
-
-export const benefitsWorking = [
-    {heading:"Project Outlook",description:"Digital Frog is committed to minimizing risks, aligning business goals with clear project scopes, and ensuring that all aspects of app development are fully optimized. Our team works closely with clients to ensure that project timelines, objectives, and deliverables are met with precision."},
-    {heading:"Collaboration",description:"Our development process is highly collaborative, ensuring that you are kept up-to-date on every phase of your project. Digital Frog values your input and makes sure you are informed and involved in the app development process from start to finish. "},
-    {heading:"Cost Estimation",description:"Digital Frog offers transparent and accurate cost estimates, taking into account the unique requirements of your project. Our detailed analysis ensures that you can plan for all factors affecting the development process, ensuring a smooth workflow. "},
-    {heading:"Risk Management",description:"Digital Frog conducts thorough risk assessments to identify potential challenges early in the development process. Our proactive approach helps mitigate issues and ensures a smoother development experience, giving you peace of mind."},
-    {heading:"Project Documentation",description:"Digital Frog provides comprehensive documentation for every project, ensuring that all technical and operational aspects are clearly defined. This ensures project clarity and reduces the chance of misunderstandings, ensuring a smooth development process."},
-    {heading:"Reporting",description:"Digital Frog believes in transparency throughout the development cycle. Our reports offer clear insights into progress, testing results, and key performance metrics to ensure that the project is on track. "},
-]
-
-export const uptoTime = [
-    {heading:"User Centric Design",description:"Our design approach focuses on user experience, ensuring that your app is intuitive, easy to navigate, and highly engaging. Digital Frog prioritizes user needs to create apps that attract and retain customers."},
-    {heading:"Modern Technology",description:"Digital Frog leverages cutting-edge technologies like AI, machine learning, and data science to create innovative apps that elevate user experience and streamline business operations."},
-    {heading:"Intuitive UX and UI",description:"Our development process ensures that both the user interface (UI) and user experience (UX) are optimized for simplicity, speed, and functionality, leading to higher user satisfaction and better conversion rates."},
-    {heading:"Cross-platform App",description:"Digital Frog builds apps that work seamlessly across platforms, reducing development time and cost while ensuring a high-quality experience on all devices."},
-    {heading:"Application Security",description:"Security is at the forefront of our app development process. Digital Frog ensures that your app is secure from potential vulnerabilities, protecting both your business and your users."},
-    {heading:"Offline Functionality",description:"Digital Frog creates apps that work seamlessly offline, ensuring that your users can access important features without internet connectivity issues."},
-    {heading:"Social Integration",description:"Digital Frog’s apps support social media integration, allowing users to share content and engage with others across various platforms."},
-    {heading:"Easy Payment Gateway",description:"Digital Frog integrates secure and efficient payment solutions into our apps, making transactions easy and trustworthy for users."},
-    {heading:"App Analytics",description:"With integrated analytics, you can track and monitor your app’s performance, gain valuable insights into user behavior, and make data-driven decisions to improve your app."},
-    {heading:"Regular Updates",description:"Digital Frog ensures that your app remains relevant and functional by regularly releasing updates that improve performance, fix bugs, and introduce new features. "},
-]
+    {
+      question: "Who owns the game, source code and art assets?",
+      answer:
+        "You do. The Unity or Unreal project, source code, art, audio and design documents are delivered to your repository, and the game is published under your own App Store and Google Play accounts. Third-party assets and fonts are licensed in your name where possible, and we document anything that carries its own license terms.",
+    },
+    {
+      question: "Do you support the game after launch?",
+      answer:
+        "Yes. Live operations are where many games earn much of their revenue. After launch we can run events and content updates, rebalance the economy, fix bugs, update SDKs and ad networks, keep up with new iOS and Android versions and monitor crash and performance data. You can choose a monthly live ops plan or a dedicated game team.",
+    },
+  ].map((f, i) => ({ questionId: q(i), ...f })),
+};

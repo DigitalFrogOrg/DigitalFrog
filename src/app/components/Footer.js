@@ -95,13 +95,22 @@ function Footer() {
                     <Link href="/ai-automation">AI &amp; Automation</Link>
                   </li>
                   <li>
-                    <Link href="/native-app-development">Mobile App Development</Link>
+                    <Link href="/ai-ml-development">AI &amp; ML Development</Link>
                   </li>
                   <li>
-                    <Link href="/android-development"> Android App Development</Link>
+                    <Link href="/custom-software-development">Custom Software &amp; SaaS</Link>
                   </li>
                   <li>
-                  <Link href="/ios-development">IOS App Development</Link>
+                    <Link href="/mvp-development">MVP Development</Link>
+                  </li>
+                  <li>
+                    <Link href="/cross-platform-app-development">Cross-Platform Apps</Link>
+                  </li>
+                  <li>
+                    <Link href="/android-development">Android App Development</Link>
+                  </li>
+                  <li>
+                    <Link href="/ios-development">iOS App Development</Link>
                   </li>
                   <li>
                     <Link href="/ar-vr-development">AR &amp; VR Development</Link>
@@ -113,7 +122,10 @@ function Footer() {
                     <Link href="/devops-mlops">DevOps &amp; MLOps</Link>
                   </li>
                   <li>
-                  <Link href="/mobile-app-consulting">App Consulting</Link>
+                    <Link href="/ui-ux-design">UI/UX Design</Link>
+                  </li>
+                  <li>
+                    <Link href="/mobile-app-consulting">App Consulting</Link>
                   </li>
                   {/* <li>See More.</li> */}
                 </ul>
