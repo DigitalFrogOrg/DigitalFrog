@@ -6,11 +6,11 @@ export const data = {
   shortName: "Blockchain",
   bannerHeading: "Blockchain Development",
   visualChips: ["Ethereum", "Solidity", "Polygon", "Solana", "Hyperledger", "Web3.js"],
-  visualLabel: "Smart contracts · dApps · Tokenisation · Enterprise",
+  visualLabel: "Smart contracts · dApps · Tokenization · Enterprise",
   intro: {
     heading: "Blockchain Development<br /> Company",
     text:
-      "Digital Frog builds secure, practical blockchain solutions for startups and enterprises: smart contracts, decentralised apps, tokenisation platforms, crypto payments and private ledgers that bring transparency and automation to real business processes. We start with the business case, not the hype, and choose the right chain, architecture and security practices so your product is safe, scalable and ready for real users.",
+      "Digital Frog builds secure, practical blockchain solutions for startups and enterprises: smart contracts, decentralized apps, tokenization platforms, crypto payments and private ledgers that bring transparency and automation to real business processes. We start with the business case, not the hype, and choose the right chain, architecture and security practices so your product is safe, scalable and ready for real users.",
   },
   services: {
     heading: 'Our Blockchain <span style="color:#2b90c3">Development Services</span>',
@@ -24,12 +24,12 @@ export const data = {
       {
         heading: "dApp Development",
         description:
-          "Decentralised web and mobile apps with polished front ends, wallet connection, on-chain and off-chain data, and a user experience that feels as smooth as any modern app.",
+          "Decentralized web and mobile apps with polished front ends, wallet connection, on-chain and off-chain data, and a user experience that feels as smooth as any modern app.",
       },
       {
-        heading: "Tokenisation & Digital Assets",
+        heading: "Tokenization & Digital Assets",
         description:
-          "Fungible tokens, NFTs and real-world asset tokenisation for loyalty programs, memberships, ticketing, ownership records and fractional investment platforms.",
+          "Fungible tokens, NFTs and real-world asset tokenization for loyalty programs, memberships, ticketing, ownership records and fractional investment platforms.",
       },
       {
         heading: "Crypto Payments & Wallets",
@@ -62,7 +62,7 @@ export const data = {
       },
       {
         heading: "Real Estate",
-        description: "Tokenised property, fractional ownership and transparent transaction records.",
+        description: "Tokenized property, fractional ownership and transparent transaction records.",
       },
       {
         heading: "Healthcare",

@@ -17,7 +17,7 @@ const details = {
       "Intuitive navigation for menus, locations and membership",
       "Reservation and membership management tools",
       "Mobile-responsive build across all devices",
-      "Performance and accessibility optimisation",
+      "Performance and accessibility optimization",
     ],
   },
   "kc-elite-marketing": {
@@ -28,7 +28,7 @@ const details = {
       "Dynamic platform showcasing services and success stories",
       "Client testimonial sections and interactive service pages",
       "Easy-to-navigate information structure",
-      "Search engine optimisation",
+      "Search engine optimization",
       "Mobile-responsive build",
     ],
   },
@@ -49,7 +49,7 @@ const details = {
       "User-friendly interface for features, benefits and pricing",
       "Interactive product demonstrations",
       "Intuitive contact forms",
-      "Performance and mobile optimisation",
+      "Performance and mobile optimization",
     ],
   },
   philcoin: {
@@ -79,8 +79,8 @@ const details = {
       "Clean, professional redesign",
       "Secure payment gateway integration",
       "Seamless onboarding tools",
-      "Analytics and tracking for user behaviour",
-      "Speed and mobile optimisation",
+      "Analytics and tracking for user behavior",
+      "Speed and mobile optimization",
     ],
   },
 };

@@ -37,9 +37,9 @@ export const data = {
           "Spatial apps for Apple Vision Pro and Meta Quest passthrough that blend digital content with the real world, from 3D product configurators to hands-free field-service guidance.",
       },
       {
-        heading: "3D Modelling & Digital Twins",
+        heading: "3D Modeling & Digital Twins",
         description:
-          "Optimised, real-time 3D assets, product models and digital twins of spaces or equipment, built to load fast on mobile and headsets without losing visual quality.",
+          "Optimized, real-time 3D assets, product models and digital twins of spaces or equipment, built to load fast on mobile and headsets without losing visual quality.",
       },
       {
         heading: "AR/VR Consulting & Prototyping",
@@ -104,7 +104,7 @@ export const data = {
         description: "Agile sprints in Unity, Unreal or WebXR, with builds you can try on device every sprint.",
       },
       {
-        heading: "Testing & Optimisation",
+        heading: "Testing & Optimization",
         description: "Device testing for frame rate, tracking, comfort and performance across phones and headsets.",
       },
       {
@@ -149,7 +149,7 @@ export const data = {
       },
       {
         heading: "Performance Obsessed",
-        description: "Optimised assets and code for smooth frame rates and fast loading, even on mid-range phones.",
+        description: "Optimized assets and code for smooth frame rates and fast loading, even on mid-range phones.",
       },
       {
         heading: "Transparent Pricing",

@@ -30,7 +30,7 @@ export default function WorkflowVisual({ className }) {
       className={className}
       viewBox="0 0 640 480"
       role="img"
-      aria-label="Diagram: enquiries from your website and email flow into an AI agent that updates your CRM, replies to the customer and notifies your team"
+      aria-label="Diagram: inquiries from your website and email flow into an AI agent that updates your CRM, replies to the customer and notifies your team"
     >
       <defs>
         <radialGradient id="wfGlow" cx="50%" cy="50%" r="50%">
@@ -62,7 +62,7 @@ export default function WorkflowVisual({ className }) {
       ))}
 
       {/* inputs */}
-      <Node x={10} y={78} title="New enquiry" sub="Website · WhatsApp" />
+      <Node x={10} y={78} title="New inquiry" sub="Website · WhatsApp" />
       <Node x={10} y={318} title="Invoice received" sub="Email · PDF" />
 
       {/* AI core */}

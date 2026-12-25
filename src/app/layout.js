@@ -58,13 +58,21 @@ const organizationJsonLd = {
   logo: `${SITE_URL}${site.logo}`,
   email: site.email,
   description: site.description,
+  areaServed: "Worldwide",
+  knowsAbout: ["Artificial intelligence", "AI agents", "Workflow automation", "Mobile app development", "Web development", "AR/VR", "Blockchain", "DevOps", "MLOps"],
   sameAs: site.socials,
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" data-theme="light" suppressHydrationWarning>
       <head>
+        {/* Apply the saved theme before first paint (no light/dark flash) */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}`,
+          }}
+        />
         {GTM_ID && (
           <Script id="gtm" strategy="afterInteractive">
             {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());

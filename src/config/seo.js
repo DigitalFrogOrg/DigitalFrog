@@ -93,7 +93,7 @@ export const pages = {
   "/blockchain-development": {
     title: "Blockchain Development Company",
     description:
-      "Secure blockchain development: smart contracts, dApps, tokenisation, crypto payments and enterprise ledgers on Ethereum, Polygon, Solana and Hyperledger.",
+      "Secure blockchain development: smart contracts, dApps, tokenization, crypto payments and enterprise ledgers on Ethereum, Polygon, Solana and Hyperledger.",
   },
   "/devops-mlops": {
     title: "DevOps & MLOps Services",
@@ -125,7 +125,7 @@ export const pages = {
   "/android-app-design": {
     title: "Android App Design",
     description:
-      "Android app design based on Material Design: clean, accessible interfaces optimised for every screen size.",
+      "Android app design based on Material Design: clean, accessible interfaces optimized for every screen size.",
   },
 
   // Consulting & support

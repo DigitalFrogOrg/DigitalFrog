@@ -8,11 +8,12 @@ import { usePathname } from "next/navigation";
 import Popup from "./Popup";
 import PopupMenu from "./PopupMenu";
 import appStore from "../../store/store";
+import ThemeToggle, { useTheme } from "./ThemeToggle";
 
 function Header() {
   const [activeTab, setActiveTab] = useState("development");
   const [isOpen, setIsOpen] = useState(false); // Use a single state for toggling both menus
-  const [theme, setTheme] = useState("light");
+  const theme = useTheme();
   const [dropdownOpen, setDropdownOpen] = useState(false); // State for controlling dropdown visibility
   const [showButton, setShowButton] = useState(false); // State for scroll button
   const [isPopupVisible, setIsPopupVisible] = useState(false);
@@ -64,9 +65,6 @@ function Header() {
   const pathname = usePathname();
 
   useEffect(() => {
-    const savedTheme = localStorage.getItem("theme") || "light";
-    setTheme(savedTheme);
-    document.documentElement.setAttribute("data-theme", savedTheme);
 
     // Handle scroll event for button visibility
     const handleScroll = () => {
@@ -258,9 +256,10 @@ function Header() {
                 </ul>
               </div>
             </ul>
-            <div className="buttons">
+            <div className="buttons d-flex align-items-center gap-3">
+              <ThemeToggle />
               <Link href="/contact-us">
-                <button className="second-btn">Contact Us</button>
+                <button className="second-btn">Free Consultation</button>
               </Link>
             </div>
           </div>

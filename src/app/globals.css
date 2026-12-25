@@ -6016,7 +6016,9 @@ filter: invert(44%) sepia(95%) saturate(397%) hue-rotate(156deg) brightness(94%)
 } */
 /* ---------- Dark mode fixes (banners and cards kept light backgrounds while text turned white) ---------- */
 [data-theme="dark"] .main-banner,
-[data-theme="dark"] .about-banner {
+[data-theme="dark"] .about-banner,
+[data-theme="dark"] .case-studies-slider,
+[data-theme="dark"] .main-video-banner {
   background-color: #0b1622 !important;
 }
 [data-theme="dark"] .appCardContainer,
@@ -6029,4 +6031,33 @@ filter: invert(44%) sepia(95%) saturate(397%) hue-rotate(156deg) brightness(94%)
 }
 [data-theme="dark"] .paragraphText {
   color: #b3bfca !important;
+}
+
+/* ---------- Theme toggle ---------- */
+.theme-toggle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid rgba(125, 129, 139, 0.35);
+  background: transparent;
+  color: var(--heading-color);
+  font-size: 18px;
+  transition: border-color 0.25s, color 0.25s, transform 0.25s;
+  flex-shrink: 0;
+}
+.theme-toggle:hover {
+  border-color: #2b90c3;
+  color: #2b90c3;
+  transform: rotate(-12deg);
+}
+.footer-legal a {
+  color: inherit !important;
+  text-decoration: none;
+  opacity: 0.8;
+}
+.footer-legal a:hover {
+  opacity: 1;
+  color: #2b90c3 !important;
 }

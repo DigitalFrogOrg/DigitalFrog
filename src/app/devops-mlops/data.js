@@ -27,7 +27,7 @@ export const data = {
           "Secure, scalable architecture on AWS, Google Cloud or Azure, and low-risk migration from on-premise or legacy hosting with minimal downtime.",
       },
       {
-        heading: "Kubernetes & Containerisation",
+        heading: "Kubernetes & Containerization",
         description:
           "Docker and Kubernetes setups (EKS, GKE, AKS) with autoscaling, zero-downtime deployments and Helm or GitOps workflows your team can run confidently.",
       },
@@ -42,7 +42,7 @@ export const data = {
           "Production ML pipelines with experiment tracking, model registry, automated training and scalable model serving for classic ML and LLM applications.",
       },
       {
-        heading: "Monitoring, Security & Cost Optimisation",
+        heading: "Monitoring, Security & Cost Optimization",
         description:
           "Observability with Prometheus, Grafana and alerting, DevSecOps checks in every pipeline, and cloud cost reviews that cut waste without hurting performance.",
       },
@@ -87,11 +87,11 @@ export const data = {
       },
       {
         heading: "Roadmap",
-        description: "A prioritised plan with quick wins first, target architecture and clear success metrics.",
+        description: "A prioritized plan with quick wins first, target architecture and clear success metrics.",
       },
       {
         heading: "Foundation",
-        description: "Infrastructure as code, containerisation, environments and secure access set up properly.",
+        description: "Infrastructure as code, containerization, environments and secure access set up properly.",
       },
       {
         heading: "Automation",

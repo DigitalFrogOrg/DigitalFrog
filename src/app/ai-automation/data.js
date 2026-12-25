@@ -59,7 +59,7 @@ export const steps = [
   { title: "Audit", time: "Week 1-2", text: "We interview your team, map your processes and rank every automation opportunity by effort and return." },
   { title: "Design & Build", time: "Week 3-6", text: "We design each workflow, build and integrate it with your tools, then test it against real-world scenarios." },
   { title: "Launch", time: "Week 6-8", text: "We roll out in stages, train your team and keep a human in the loop until the results are proven." },
-  { title: "Optimise", time: "Ongoing", text: "We monitor performance, fix issues before you notice them and keep expanding what is automated." },
+  { title: "Optimize", time: "Ongoing", text: "We monitor performance, fix issues before you notice them and keep expanding what is automated." },
 ];
 
 export const industries = [
@@ -77,9 +77,9 @@ export const industries = [
   {
     key: "realestate",
     label: "Real Estate",
-    intro: "Respond to every enquiry in minutes and let agents spend their time on viewings and closing.",
+    intro: "Respond to every inquiry in minutes and let agents spend their time on viewings and closing.",
     useCases: [
-      { title: "Lead qualification agent", text: "Replies instantly to portal and website enquiries, asks qualifying questions and scores each lead." },
+      { title: "Lead qualification agent", text: "Replies instantly to portal and website inquiries, asks qualifying questions and scores each lead." },
       { title: "Viewing scheduler", text: "Books, confirms and reminds viewings automatically from agents' calendars." },
       { title: "Document processing", text: "Extracts data from IDs, contracts and applications into your CRM, ready for checking." },
       { title: "Listing syndication", text: "Publishes and updates listings across portals and social channels from one place." },

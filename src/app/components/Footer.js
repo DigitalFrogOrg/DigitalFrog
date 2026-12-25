@@ -6,15 +6,11 @@ import { FaInstagram } from "react-icons/fa";
 import { FaLinkedinIn } from "react-icons/fa";
 import { FaPhoneAlt, FaEnvelope } from "react-icons/fa";
 import { FaLocationDot } from "react-icons/fa6";
+import ThemeToggle, { useTheme } from "./ThemeToggle";
 
 function Footer() {
   const currentYear = new Date().getFullYear();
-  const [theme, setTheme] = useState("light");
-  useEffect(() => {
-    const savedTheme = localStorage.getItem("theme") || "light";
-    setTheme(savedTheme);
-    document.documentElement.setAttribute("data-theme", savedTheme);
-  }, []);
+  const theme = useTheme();
 
   return (
     <footer>
@@ -145,12 +141,14 @@ function Footer() {
           <div className="row" style={{ alignItems: "center" }}>
             <div className="col-sm-5">
               <p>
-                Copyright @ {currentYear}. <strong> Digital Frog</strong>. All Right
-                Reserved.
+                &copy; {currentYear} <strong>Digital Frog</strong>. All rights reserved.
               </p>
             </div>
             <div className="col-sm-2"></div>
-            <div className="col-sm-5 d-flex justify-content-end">
+            <div className="col-sm-5 d-flex justify-content-end align-items-center gap-4 footer-legal">
+              <Link href="/privacy-policy">Privacy Policy</Link>
+              <Link href="/terms-condition">Terms</Link>
+              <ThemeToggle />
               {/* <p className="text-end">
                 Designed & Developed By Digital Frog
               </p> */}
