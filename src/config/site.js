@@ -7,6 +7,9 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://digitalfro
 const gtmEnv = process.env.NEXT_PUBLIC_GTM_ID;
 export const GTM_ID = gtmEnv === "off" ? "" : gtmEnv || "GTM-NKQ4Z7DZ";
 
+// Lead form API (Digital Frog backend). Override with NEXT_PUBLIC_LEAD_API_URL at build time.
+export const LEAD_API_URL = (process.env.NEXT_PUBLIC_LEAD_API_URL || "https://api.digitalfrog.io/api").replace(/\/$/, "");
+
 export const site = {
   name: "Digital Frog",
   url: SITE_URL,

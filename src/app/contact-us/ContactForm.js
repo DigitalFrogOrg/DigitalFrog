@@ -2,7 +2,7 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { FiAlertCircle, FiArrowRight, FiCheckCircle, FiPaperclip, FiX } from "react-icons/fi";
-import { submitForm } from "@/api/formServices";
+import { submitLead } from "@/lib/leads";
 import c from "@/styles/contact.module.css";
 
 // Budget brackets are options for the visitor to pick, not pricing claims.
@@ -111,7 +111,7 @@ export default function ContactForm() {
       payload.append("timeline", values.timeline);
       payload.append("message", values.message.trim());
 
-      await submitForm(payload);
+      await submitLead(payload);
       setStatus("success");
       setValues(EMPTY);
       clearFile();

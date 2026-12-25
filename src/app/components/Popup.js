@@ -1,5 +1,5 @@
 import React,{useState,useRef,useEffect} from 'react';
-import { submitForm } from '@/api/formServices';
+import { submitLead } from "@/lib/leads";
 
 function Popup({ togglePopup }) {
      const outsideRef = useRef(null);
@@ -63,7 +63,7 @@ function Popup({ togglePopup }) {
             if (selectedFile) {
                 payload.append("file", selectedFile);
               }
-            const response = await submitForm(payload)
+            const response = await submitLead(payload)
             alert(response.data.message)
         } catch (error) {
             alert("Failed to submit form.")

@@ -1,37 +1,47 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Digital Frog
 
-## Getting Started
+Website for **Digital Frog**, an AI-first product studio: AI & automation, mobile and web apps,
+product design and growth marketing. Live at [digitalfrog.io](https://digitalfrog.io).
 
-First, run the development server:
+## Stack
+
+- Next.js (App Router), exported as a static site (`output: "export"`)
+- React, Bootstrap 5, CSS Modules, react-icons
+- Light and dark themes (`data-theme` on `<html>`)
+- Google Tag Manager with Consent Mode v2
+- Served by nginx in Docker; deployed to EC2 by GitHub Actions on push to `main`
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # static export to ./out
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Configuration
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+Build-time environment variables (all optional):
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+| Variable | Default | Purpose |
+|---|---|---|
+| `NEXT_PUBLIC_SITE_URL` | `https://digitalfrog.io` | Canonical URLs, sitemap, structured data |
+| `NEXT_PUBLIC_GTM_ID` | `GTM-NKQ4Z7DZ` | Tag Manager container; `off` disables tracking |
+| `NEXT_PUBLIC_LEAD_API_URL` | `https://api.digitalfrog.io/api` | Lead form endpoint (`POST /form/submit`, multipart) |
 
-## Learn More
+## Project layout
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+  app/                 routes (one folder per page), shared components in app/components
+  app/<service>/data.js  content for each service page, rendered by components/ServicePage
+  config/              site settings and per-page SEO (seo.js)
+  lib/                 helpers (lead form submission)
+  styles/              CSS Modules
+public/                images, fonts, video
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deployment
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
-# CynergyStudio
+`docker build` runs `npm ci && npm run build` and copies `out/` into an nginx image using
+`nginx.conf`. Pushing to `main` triggers `.github/workflows/deploy.yml`.

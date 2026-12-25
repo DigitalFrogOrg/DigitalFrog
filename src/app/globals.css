@@ -2203,29 +2203,6 @@ button.dive_buttons::before {
   }
 }
 
-/* cynergy_studio */
-/* section.cynergy_studio { */
-/* padding: 130px 100px; */
-/* } */
-.cynergy_studio_col {
-  margin-top: 100px;
-  margin-bottom: 100px;
-  color: #fff;
-  background: #373a40;
-  padding: 100px 0px;
-  border-radius: 25px;
-  text-align: center;
-}
-.cynergy_studio_col h2 {
-  font-size: 48px;
-  font-weight: 600;
-  /* color: var(--heading-color); */
-  margin-bottom: 50px;
-}
-.cynergy_studio_detail {
-  width: 80%;
-  margin: 0 auto;
-}
 .back-to-top,
 .callBtn {
   position: fixed;
@@ -3785,14 +3762,6 @@ section.recent_news {
 .inner-blog-section-2 p {
   font-size: 14px;
 }
-.benefits-cynergy {
-  padding: 100px 0px;
-}
-.benefits-cynergy h2 {
-  font-size: 66px;
-  font-weight: bold;
-  margin-bottom: 30px;
-}
 
 .effect8:hover {
   transition: all 0.6s;
@@ -4772,14 +4741,6 @@ textarea:focus {
   color: white;
 }
 
-.workingWithCynergy {
-  padding: 100px 0px;
-}
-.workingWithCynergy h2 {
-  font-size: 55px;
-  font-weight: bold;
-  text-align: center;
-}
 
 .appImageCardContainer img {
   width: 80px;

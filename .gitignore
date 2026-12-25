@@ -37,3 +37,10 @@ next-env.d.ts
 
 # claude code local settings
 .claude/
+
+# npm is the package manager (package-lock.json); keep other lockfiles out
+yarn.lock
+pnpm-lock.yaml
+
+# local screenshot scratch
+public/__shot/

@@ -3,7 +3,7 @@ import { useRef, useState } from "react";
 import Link from "next/link";
 import { FiCheck, FiPaperclip, FiArrowRight, FiPhone, FiMail, FiX } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
-import { submitForm } from "@/api/formServices";
+import { submitLead } from "@/lib/leads";
 import q from "@/styles/quote.module.css";
 
 /* Quick-quote lead form shown near the bottom of most pages.
@@ -112,7 +112,7 @@ function BudgetSection() {
       payload.append("timeline", form.timeline);
       payload.append("nda", nda ? "Yes" : "No");
       if (file) payload.append("file", file);
-      await submitForm(payload);
+      await submitLead(payload);
       if (typeof window !== "undefined") {
         window.dataLayer = window.dataLayer || [];
         window.dataLayer.push({ event: "generate_lead", form_name: "quick_quote", service: form.projectType });

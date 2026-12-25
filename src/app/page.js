@@ -4,14 +4,10 @@ import HotspotSection from "./components/HotspotSection";
 import FaqsSection from "./components/FaqsSection";
 import BudgetSection from "./components/BudgetSection";
 // import MidMobileScroll from "./components/MidMobileScroll";
-import TestimonialSlider from "./components/TestimonialSlider";
 // import Trustees from "./components/Trustees";
-import TestimonialTabs from "./components/TestimonialTabs";
 import RecentNews from "./components/RecentNews";
 // Icons
 import { FaFacebook, FaInstagram, FaLinkedin } from "react-icons/fa";
-import MarqueeSlider from "./components/MarqueeSlider";
-import GrowthSec from "./components/GrowthSec";
 import CustomizeHeading from "./components/CustomizeHeading";
 import VideoPlayer from "./components/VideoPlayer/VideoPlayer";
 import Link from "next/link";
@@ -25,10 +21,6 @@ import * as Fi from "react-icons/fi";
 import { caseStudies } from "@/app/achievements/caseStudies";
 import { phases } from "@/app/how-we-do-it/data";
 
-// Client logos, stats, testimonials and the Parceled case study slider came from the
-// previous template and are not verified for Digital Frog. Turn this on only after
-// every logo, number and quote has been confirmed.
-const SHOW_UNVERIFIED_PROOF = false;
 
 const SERVICE_GROUPS = [
   {
@@ -287,7 +279,6 @@ export default function Home() {
         </div>
       </section>
 
-      {SHOW_UNVERIFIED_PROOF && <GrowthSec />}
 
       {/* Process */}
       <section className={`${s.section} ${s.dark}`}>
@@ -353,7 +344,6 @@ export default function Home() {
         </div>
       </section>
 
-      {SHOW_UNVERIFIED_PROOF && <TestimonialSlider />}
 
       {/* Industries */}
       <section className={`${s.section} ${s.tint}`}>
@@ -378,8 +368,6 @@ export default function Home() {
         </div>
       </section>
 
-      {SHOW_UNVERIFIED_PROOF && <TestimonialTabs />}
-      {SHOW_UNVERIFIED_PROOF && <MarqueeSlider />}
 
       {/* Engagement */}
       <section className={s.section}>
