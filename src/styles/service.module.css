@@ -89,6 +89,11 @@
   z-index: 2;
 }
 
+/* Process section: plain page background so tinted sections alternate (adapts to dark mode) */
+.plain {
+  background-color: var(--white) !important;
+}
+
 .stack {
   display: flex;
   flex-wrap: wrap;

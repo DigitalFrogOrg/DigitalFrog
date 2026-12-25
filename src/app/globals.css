@@ -6014,3 +6014,19 @@ filter: invert(44%) sepia(95%) saturate(397%) hue-rotate(156deg) brightness(94%)
 /* .service-icon{
   filter: invert(44%) sepia(95%) saturate(397%) hue-rotate(156deg) brightness(94%) contrast(89%) !important;
 } */
+/* ---------- Dark mode fixes (banners and cards kept light backgrounds while text turned white) ---------- */
+[data-theme="dark"] .main-banner,
+[data-theme="dark"] .about-banner {
+  background-color: #0b1622 !important;
+}
+[data-theme="dark"] .appCardContainer,
+[data-theme="dark"] .appImageCardContainer {
+  background-color: #151b22;
+  box-shadow: 0 0 0 1px #24303c !important;
+}
+[data-theme="dark"] .cardDesc {
+  color: #b3bfca !important;
+}
+[data-theme="dark"] .paragraphText {
+  color: #b3bfca !important;
+}

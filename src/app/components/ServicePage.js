@@ -110,7 +110,7 @@ export default function ServicePage({ data, Icon }) {
       </div>
 
       {/* Process */}
-      <div className="iosDesignProcess appMobilePaddingSmall" style={{ background: "#fff" }}>
+      <div className={`iosDesignProcess appMobilePaddingSmall ${s.plain}`}>
         <div className="container">
           <h2 className="mainHeadingMobile">
             Our {d.shortName}
