@@ -247,8 +247,9 @@ function page() {
             </div>
             <div className="col-md-6 py-2 paddingRight3">
               <img
-                src="./images/solution.png"
-                alt="faqs-sec"
+                src="./images/mobile-slide.png"
+                alt="Mobile game app interface"
+                style={{ maxWidth: 420, display: "block", margin: "0 auto" }}
                 className="w-100"
               />
             </div>

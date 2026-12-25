@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from "react";
 
 const CustomizeHeading = () => {
-  const words = ["Connect.", "Grow.", "Inspire."];
+  const words = ["Automate.", "Scale.", "Connect.", "Grow."];
   const [currentWordIndex, setCurrentWordIndex] = useState(0);
   const [displayedText, setDisplayedText] = useState("");
   const [charIndex, setCharIndex] = useState(0);
@@ -31,7 +31,7 @@ const CustomizeHeading = () => {
   return (
     <>
       <h1 className="w-100">
-        We Design Apps <br/> That{" "}
+        We Build AI &amp; Apps <br/> That{" "}
         <strong>
         <span style={{ color: "#2b90c3" }}>{displayedText}</span>
         </strong>

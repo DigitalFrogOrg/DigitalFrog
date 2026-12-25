@@ -21,6 +21,8 @@ import VideoPlayer from "./components/VideoPlayer/VideoPlayer";
 import Link from "next/link";
 import AutomationTeaser from "./components/AutomationTeaser";
 import { pageMeta } from "@/config/seo";
+import { FiArrowRight } from "react-icons/fi";
+import hero from "@/styles/hero.module.css";
 
 export const metadata = pageMeta("/");
 
@@ -63,10 +65,36 @@ export default function Home() {
     <>
       <Header />
       <div className="main-banner">
-        <div className="container-fluid h-100">
+        <div className={hero.bg} aria-hidden="true" />
+        <div className="container-fluid h-100" style={{ position: "relative", zIndex: 1 }}>
           <div className="row h-100">
-            <div className="col-md-10 d-flex align-items-center justify-content-center">
-              <CustomizeHeading />
+            <div className="col-md-10 d-flex align-items-center">
+              <div className={hero.content}>
+                <span className={hero.eyebrow}>
+                  <span className={hero.dot} /> AI-first product studio
+                </span>
+                <CustomizeHeading />
+                <p className={hero.sub}>
+                  We design and build mobile apps, web platforms and AI automation that help ambitious
+                  businesses launch faster, run smarter and grow.
+                </p>
+                <div className={hero.ctas}>
+                  <Link href="/contact-us" className={hero.primary}>
+                    Start your project <FiArrowRight />
+                  </Link>
+                  <Link href="/ai-automation" className={hero.secondary}>
+                    Explore AI &amp; Automation
+                  </Link>
+                </div>
+                <ul className={hero.services}>
+                  <li>AI Agents</li>
+                  <li>Mobile Apps</li>
+                  <li>Web Platforms</li>
+                  <li>AR &amp; VR</li>
+                  <li>Blockchain</li>
+                  <li>DevOps &amp; MLOps</li>
+                </ul>
+              </div>
             </div>
 
             <div className="col-md-2 d-flex align-items-center justify-content-center">
@@ -77,7 +105,7 @@ export default function Home() {
                     <a href="https://www.instagram.com/digitalfrog.io?igsh=MTJjejMwb2RiMWgycQ==" target="_blank"><FaInstagram /></a>
                     <a href="https://www.facebook.com/digitalfrog.io" target="_blank"><FaFacebook /></a>
                   </div>
-                  <span>We Are The Mobile Business Builders</span>
+                  <span>We Are The AI &amp; App Builders</span>
                 </div>
               </div>
             </div>

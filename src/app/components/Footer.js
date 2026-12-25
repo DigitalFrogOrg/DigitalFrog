@@ -130,8 +130,9 @@ function Footer() {
                   <li> <a href="https://www.facebook.com/share/19yv32mkyT/" target="_blank"> Facebook </a></li>
                   <li><a href="https://www.instagram.com/digitalfrog.io/" target="_blank"> Instagram</a></li>
                   <li><a href="https://github.com/digitalfrogio" target="_blank"> Github</a></li>
+                  {/* TODO: add real URLs, then re-enable
                   <li><a href="#"> LinkedIn</a></li>
-                  <li><a href="#"> X</a></li>
+                  <li><a href="#"> X</a></li> */}
                 </ul>
               </div>
             </div>
