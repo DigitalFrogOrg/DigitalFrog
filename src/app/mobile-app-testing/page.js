@@ -74,7 +74,7 @@ const page = () => {
            
             </div>
             <div className="col-md-6">
-              <img className="imgWidth95" src="./images/Group1707479828.png" alt="Group1707479828" />
+              <img className="imgWidth95" src="./images/Group1707479828.webp" alt="Group1707479828" />
             </div>
           </div>
         </div>

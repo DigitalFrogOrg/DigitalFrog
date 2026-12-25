@@ -33,7 +33,7 @@ const page = () => {
             <DropUsALine />
           </div>
           <div className="col-md-6">
-            <img src="/images/androidDev.png" alt="androidDev" className="w-100" />
+            <img src="/images/androidDev.webp" alt="androidDev" className="w-100" />
           </div>
         </div>
       </div>
@@ -80,7 +80,7 @@ const page = () => {
           </div>
           <div className="col-md-6 mgTop25">
             <img
-              src="./images/image85.png"
+              src="./images/image85.webp"
               alt="image85"
               className="w-100 z-3 position-relative mid-mob"
             />
@@ -130,7 +130,7 @@ const page = () => {
         <div className="row">
           <div className="col-md-6 d-flex align-items-center justify-content-start">
             <img
-              src="./images/androiddeveloper.png"
+              src="./images/androiddeveloper.webp"
               alt="androiddeveloper"
               className="w-100 androiddeveloperImg"
             />

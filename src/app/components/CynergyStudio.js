@@ -110,13 +110,13 @@ function CynergyStudio() {
             <div className="col-md-12 studio-slider">
               <Slider {...settings}>
                 <div className="d-flex align-items-center justify-content-center">
-                  <img src="/images/slider-image-3.png" />
+                  <img src="/images/slider-image-3.webp" />
                 </div>
                 <div className="d-flex align-items-center justify-content-center">
-                  <img src="/images/slider-image-1.png" />
+                  <img src="/images/slider-image-1.webp" />
                 </div>
                 <div className="d-flex align-items-center justify-content-center">
-                  <img src="/images/slider-image-2.png" />
+                  <img src="/images/slider-image-2.webp" />
                 </div>
               </Slider>
             </div>

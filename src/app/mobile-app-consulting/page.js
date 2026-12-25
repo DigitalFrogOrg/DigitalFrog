@@ -36,7 +36,7 @@ const page = () => {
               </div>
               <div className="col-md-5 paddingRight3 py-2">
                 <img
-                  src="./images/Group1707479835.png"
+                  src="./images/Group1707479835.webp"
                   alt="image-consulting"
                   className="h-100 w-100"
                 />
@@ -69,7 +69,7 @@ const page = () => {
             </div>
             <div className="col-md-6 paddingLeft3 py-2">
               <img
-                src="./images/Group1707479662.png"
+                src="./images/Group1707479662.webp"
                 alt="faqs-sec"
                 className="h-100 w-100"
               />
@@ -81,7 +81,7 @@ const page = () => {
       <div className="container right-let-mid appMobilePadding">
         <div className="row">
           <div className="col-md-6">
-            <img src="./images/Group986783.png" className="w-100 h-100" />
+            <img src="./images/Group986783.webp" className="w-100 h-100" />
           </div>
           <div className="col-md-6 d-flex align-items-start justify-content-center flex-column paddingLeft3 gap-3">
             <h2 className="mainHeadingMobile mgTop25">Mobile App Optimization & Audit</h2>
@@ -103,7 +103,7 @@ const page = () => {
             <DropUsALine />
           </div>
           <div className="col-md-6 mgTop25">
-            <img src="./images/Group235483574.png" className="w-100 h-100" />
+            <img src="./images/Group235483574.webp" className="w-100 h-100" />
           </div>
         </div>
       </div>
@@ -111,7 +111,7 @@ const page = () => {
       <div className="container right-let-mid appMobilePadding">
         <div className="row">
           <div className="col-md-6">
-            <img src="./images/Group2235467.png" className="w-100 h-100" />
+            <img src="./images/Group2235467.webp" className="w-100 h-100" />
           </div>
           <div className="col-md-6 d-flex mgTop25 align-items-start justify-content-center flex-column paddingLeft3 gap-3">
             <h2 className="mainHeadingMobile">Mobile App Design</h2>

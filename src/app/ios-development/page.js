@@ -23,7 +23,7 @@ const page = () => {
         <div className="row">
           <div className="col-md-6">
             <img
-              src="./images/22201.png"
+              src="./images/22201.webp"
               alt="22201"
               className="w-100"
               style={{ margin: "-50px" }}
@@ -191,7 +191,7 @@ const page = () => {
             </div>
             <div className="col-md-6 paddingLeft3">
               <img
-                src="./images/Group1707479746.png"
+                src="./images/Group1707479746.webp"
                 alt="Group1707479746"
                 className="w-100"
               />
@@ -245,7 +245,7 @@ const page = () => {
                   </div>
                   <div className="col-md-5 marginTopMobile">
                     <img
-                      src="./images/landing_prospecting.png"
+                      src="./images/landing_prospecting.webp"
                       alt="landing_prospecting"
                       className="w-100 h-100"
                     />
@@ -292,7 +292,7 @@ const page = () => {
                 <h1 className=" mainHeadingMobile">Optimized Process</h1>
               </div>
               <img
-                src="./images/banner-bottom.png"
+                src="./images/banner-bottom.webp"
                 alt="banner-bottom"
                 className="w-100 mt-5"
               />
@@ -328,7 +328,7 @@ const page = () => {
           </div>
           <div className="col-md-6">
             <img
-              src="./images/App-Navs/main-laptop.png"
+              src="./images/App-Navs/main-laptop.webp"
               alt="main-laptop"
               className="w-100"
             />

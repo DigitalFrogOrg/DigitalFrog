@@ -82,12 +82,12 @@ const CaseStudySlider = () => {
                                     <p className="paragraphText">ASL Flurry Is An Educational App Designed</p>
                                 </div>
                                 <div className="slide-item">
-                                <img src="/images/casestudy3.png" alt="IONOS eCommerce" className="w-100" />
+                                <img src="/images/casestudy3.webp" alt="IONOS eCommerce" className="w-100" />
                                     <h2 className="mt-4" style={{fontWeight:'300',fontSize:'30px'}}>IONOS eCommerce</h2>
                                     <p className="paragraphText">The Professionally Website Or App</p>
                                 </div>
                                 <div className="slide-item">
-                                <img src="/images/casestudy4.png" alt="PartyShark" className="w-100" />
+                                <img src="/images/casestudy4.webp" alt="PartyShark" className="w-100" />
                                     <h3 className="mt-4" style={{fontWeight:'300',fontSize:'30px'}}>PartyShark</h3>
                                     <p className="paragraphText">PartyShark Is The Ultimate Party App.</p>
                                 </div>

@@ -164,7 +164,7 @@ const handleFileChange = (e) => {
           <div className="row">
             <div className="col-md-7">
               {/* <img
-                src="/images/SmartObject.png"
+                src="/images/SmartObject.webp"
                 alt="SmartObject"
                 className="w-100 h-100"
               /> */}

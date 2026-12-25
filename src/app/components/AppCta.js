@@ -24,7 +24,7 @@ const AppCta = ({CtaHeading}) => {
           </div>
           <div className="col-md-5">
             <img
-              src="./images/mobile-cta.png"
+              src="./images/mobile-cta.webp"
               alt="mobile-cta"
               className="w-100 mobile-cta"
             />

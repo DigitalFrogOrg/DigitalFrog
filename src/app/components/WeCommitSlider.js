@@ -58,7 +58,7 @@ const WeCommitSlider = () => {
             <div>
               <div className="weCommitbox">
                 <img
-                  src="./images/group4523.png"
+                  src="./images/group4523.webp"
                   alt="group4523"
                   className="w-100"
                 />
@@ -71,7 +71,7 @@ const WeCommitSlider = () => {
             <div>
               <div className="weCommitbox">
                 <img
-                  src="./images/group2352.png"
+                  src="./images/group2352.webp"
                   alt="group2352"
                   className="w-100"
                 />
@@ -84,7 +84,7 @@ const WeCommitSlider = () => {
             <div>
               <div className="weCommitbox">
                 <img
-                  src="./images/group4232.png"
+                  src="./images/group4232.webp"
                   alt="group4232"
                   className="w-100"
                 />
@@ -97,7 +97,7 @@ const WeCommitSlider = () => {
             <div>
               <div className="weCommitbox">
                 <img
-                  src="./images/group4232.png"
+                  src="./images/group4232.webp"
                   alt="group4232"
                   className="w-100"
                 />

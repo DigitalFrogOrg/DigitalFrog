@@ -7,7 +7,7 @@ export const data = [
                 heading: "How To Develop an App For Apple Vision Pro",
                 description: "Apple Vision Pro, Apple's groundbreaking mixed-reality headset, has opened up new possibilities for app development in AR and VR. With its cutting-edge technology and immersive user interface, it provides developers with an opportunity to create innovative experiences. In this article, we’ll explore the process of developing apps for the Apple Vision Pro, the tools required, key considerations, and tips for success.",
                 hashtag: ["ARVR", "appdevelopment", "AppleVisionPro"],
-                imgUrl: "../images/blogSection1.png",
+                imgUrl: "../images/blogSection1.webp",
             },
             section2: {
                 heading: "Steps to Develop an App for Apple Vision Pro",
@@ -80,11 +80,11 @@ export const data = [
                         description: "By building for Apple Vision Pro, you position your app to benefit from future advancements in Apple’s AR/VR ecosystem."
                     }
                 ],
-                imgUrl: "../images/applevision1.jpg"
+                imgUrl: "../images/applevision1.webp"
             }
     },
     {id:2,
-        section1:{date:"12 / Jun / 2024",heading:"AI Technology In Education, Industry: Detailed Article",description:"The integration of Artificial Intelligence (AI) in the education sector is transforming how students learn, teachers instruct, and educational institutions operate.  From personalized learning experiences to automated administrative tasks, AI has opened up new avenues for enhancing education. In this article, we’ll dive deep into how AI technology is reshaping the education industry, its benefits, challenges, and the future prospects of this technological advancement.",hashtag:["softwaredevelopment"],imgUrl:"../images/aieducation1.jpg"},
+        section1:{date:"12 / Jun / 2024",heading:"AI Technology In Education, Industry: Detailed Article",description:"The integration of Artificial Intelligence (AI) in the education sector is transforming how students learn, teachers instruct, and educational institutions operate.  From personalized learning experiences to automated administrative tasks, AI has opened up new avenues for enhancing education. In this article, we’ll dive deep into how AI technology is reshaping the education industry, its benefits, challenges, and the future prospects of this technological advancement.",hashtag:["softwaredevelopment"],imgUrl:"../images/aieducation1.webp"},
         section2:{heading:"Key Applications of AI Technology in Education",description:"Artificial Intelligence in education refers to the use of machine learning algorithms, data analytics, and AI-powered tools to enhance teaching and learning experiences. It includes technologies that can adapt to individual learning needs, automate administrative processes, and provide insights that help educators make informed decisions. AI’s role in education ranges from supporting teachers in the classroom to offering personalized tutoring for students and streamlining school management.",blogList:[
             {heading:'Personalized Learning',description:'One of the most significant contributions of AI in education is personalized learning. Traditional classrooms often struggle to address the diverse learning needs of each student. AI solves this problem by analyzing a student’s performance, learning style, and pace and then customizing content accordingly. For example:',points:["Intelligent Tutoring Systems (ITS): AI-based tutors can identify a student's strengths and weaknesses and adjust the curriculum in real-time. This ensures that learners receive content that matches their level of understanding, leading to better learning outcomes.","Adaptive Learning Platforms: Platforms like Knewton and Smart Sparrow use machine learning to create personalized learning paths for students. These systems can suggest learning materials, exercises, and quizzes based on the student’s progress and comprehension."]},
             {heading:"Automating Administrative Tasks",description:"Teachers and educational institutions often spend a significant amount of time on administrative tasks, which can detract from actual teaching. AI can automate many of these tasks, such as:",points:["Grading: AI-powered grading systems can evaluate multiple-choice and even essay-based answers, providing accurate and unbiased results. This helps educators save time and reduces grading inconsistencies.","Scheduling: AI systems can optimize timetables for students and teachers, ensuring that classes are scheduled efficiently. They can also send reminders for assignments, exams, and other important events.","Attendance Monitoring: AI can track attendance using facial recognition technology, eliminating the need for manual roll calls and improving accuracy."]},
@@ -97,7 +97,7 @@ export const data = [
             {heading:"Time-Saving for Educators:",description:"By automating tasks like grading and attendance tracking, AI allows educators to dedicate more time to lesson planning and student engagement. Teachers can focus on addressing individual student needs rather than being bogged down by administrative work."},
             {heading:"Improved Accessibility:",description:"AI-powered tools can make education more accessible to students with disabilities. For example, text-to-speech and speech-to-text technologies can assist students with visual or hearing impairments. Similarly, AI can translate content into different languages, making learning more inclusive for non-native speakers."},
             {heading:"Enhanced Student Engagement:",description:"AI helps make learning more interactive, engaging, and fun. By incorporating multimedia content, games, and interactive quizzes, AI-based platforms keep students interested and motivated to learn. This can lead to better retention of knowledge and improved academic performance."}
-        ],imgUrl:"../images/blogBenefit.png"}
+        ],imgUrl:"../images/blogBenefit.webp"}
 
     },
     {
@@ -180,7 +180,7 @@ export const data = [
                     description: "With natural, human-like responses, ChatGPT improves user satisfaction and engagement in your software."
                 }
             ],
-            imgUrl: "../images/chatgpt2.png"
+            imgUrl: "../images/chatgpt2.webp"
         }
     }
 ]

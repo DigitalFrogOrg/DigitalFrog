@@ -26,7 +26,7 @@ const page = () => {
           <div className="row">
             <div className="col-md-5">
               <img
-                src="./images/ios-sec-img.png"
+                src="./images/ios-sec-img.webp"
                 alt="why-choose-us"
                 className="w-100"
               />

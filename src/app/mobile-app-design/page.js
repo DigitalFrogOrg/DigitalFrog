@@ -30,7 +30,7 @@ const page = () => {
             </div>
             <div className="col-md-6 footerSection">
               <img
-                src="./images/why-choose-us.png"
+                src="./images/why-choose-us.webp"
                 alt="why-choose-us"
                 className="w-100"
               />
@@ -107,7 +107,7 @@ const page = () => {
         <div className="row">
           <div className="col-md-5">
             <img
-              src="./images/benefits-cynergy.png"
+              src="./images/benefits-cynergy.webp"
               alt="benefits-cynergy"
               className="w-100 h-100"
             />

@@ -32,7 +32,7 @@ const page = () => {
           </div>
           <div className="col-md-6 footerSection">
             <img
-              src="./images/Group37653456.png"
+              src="./images/Group37653456.webp"
               alt="Group37653456"
               className="w-100"
             />
@@ -82,7 +82,7 @@ const page = () => {
           {/* <div className="row mt-5">
             <div className="col-md-6">
               <div className="SuccessfullBox">
-                <img src="./images/232343.png" alt="232343" className="w-100" />
+                <img src="./images/232343.webp" alt="232343" className="w-100" />
                 <h3 className="">App Store Preview</h3>
                 <p className="paragraphText">
                   We may share the information that we collect, both personal
@@ -101,7 +101,7 @@ const page = () => {
             </div>
             <div className="col-md-6 marginTopMobile">
             <div className="SuccessfullBox">
-                <img src="./images/756834.png" alt="756834" className="w-100" />
+                <img src="./images/756834.webp" alt="756834" className="w-100" />
                 <h3 className="">KC Elite Ecommerce Store</h3>
                 <p className="paragraphText">
                   We may share the information that we collect, both personal
@@ -122,7 +122,7 @@ const page = () => {
           <div className="row mt-5">
             <div className="col-md-6">
               <div className="SuccessfullBox">
-                <img src="./images/748358.jpg" alt="748358" className="w-100" />
+                <img src="./images/748358.webp" alt="748358" className="w-100" />
                 <h3 className="">Cooper's Hawk</h3>
                 <p className="paragraphText">
                   We may share the information that we collect, both personal

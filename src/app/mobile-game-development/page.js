@@ -58,7 +58,7 @@ function page() {
           <div className="row">
             <div className="col-md-6 paddingRight3 py-2">
               <img
-                src="./images/faqs-sec.png"
+                src="./images/faqs-sec.webp"
                 alt="faqs-sec"
                 className="h-100 w-100"
               />
@@ -195,7 +195,7 @@ function page() {
           <div className="row">
             <div className="col-md-5 d-flex align-items-center justify-content-center">
               <img
-                src="./images/mobile-app.png"
+                src="./images/mobile-app.webp"
                 alt="faqs-sec"
                 className="h-100 w-100 object-fit-cover rounded"
               />

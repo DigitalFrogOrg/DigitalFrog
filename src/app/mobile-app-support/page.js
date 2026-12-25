@@ -35,7 +35,7 @@ const page = () => {
             </div>
             <div className="col-md-5 mgTop25 paddingRight3 py-2">
               <img
-                src="./images/image-consulting.png"
+                src="./images/image-consulting.webp"
                 alt="image-consulting"
                 className="h-100 w-100"
               />
@@ -54,7 +54,7 @@ const page = () => {
              reliable maintenance and support.
             </p>
             <img
-              src="./images/banner-bottom.png"
+              src="./images/banner-bottom.webp"
               alt="banner-bottom"
               className="w-100 mt-5"
             />
@@ -101,7 +101,7 @@ const page = () => {
             </div>
             <div className="col-md-5 marginTopMobile">
               <img
-                src="./images/landing_prospecting.png"
+                src="./images/landing_prospecting.webp"
                 alt="landing_prospecting"
                 className="w-100 h-100"
               />

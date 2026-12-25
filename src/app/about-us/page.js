@@ -116,7 +116,7 @@ function page() {
         {/* <div className="row">
           <div className="col-md-6">
             <img
-              src="./images/about-picture.png"
+              src="./images/about-picture.webp"
               alt="about-picture"
               className="w-100"
             />
@@ -231,7 +231,7 @@ function page() {
         </div>
         <div className="row py-5">
           <img
-            src="./images/mobile-ui-elements.png"
+            src="./images/mobile-ui-elements.webp"
             alt="mobile-ui-elements"
             className="w-100"
           />

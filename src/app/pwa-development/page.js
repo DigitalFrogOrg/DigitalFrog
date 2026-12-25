@@ -32,7 +32,7 @@ const page = () => {
             </div>
             <div className="col-md-6">
               <img
-                src="./images/Group1707479745.png"
+                src="./images/Group1707479745.webp"
                 alt="why-choose-us"
                 className="w-100"
               />
@@ -56,7 +56,7 @@ const page = () => {
         <div className="row mt-5">
           <div className="col-md-6 paddingRight3">
             <img
-              src="./images/Group1707479693.png"
+              src="./images/Group1707479693.webp"
               alt="Group1707479693"
               className="w-100 h-100"
             />

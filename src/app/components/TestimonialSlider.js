@@ -10,25 +10,25 @@ const TestimonialSlider = () => {
       id: 1,
       title: "Case Study",
       text: "Parceled is a powerful real estate tool designed to simplify property data access for users. With its comprehensive map-based search, users can explore parcel details, property boundaries, and ownership information across the United States.",
-      imgSrc: "/images/sliderone.png",
+      imgSrc: "/images/sliderone.webp",
     },
     {
       id: 2,
       title: "Case Study",
       text: "Parceled is a powerful real estate tool designed to simplify property data access for users. With its comprehensive map-based search, users can explore parcel details, property boundaries, and ownership information across the United States.",
-      imgSrc: "/images/slidertwo.png",
+      imgSrc: "/images/slidertwo.webp",
     },
     {
       id: 3,
       title: "Case Study",
       text: "Parceled is a powerful real estate tool designed to simplify property data access for users. With its comprehensive map-based search, users can explore parcel details, property boundaries, and ownership information across the United States.",
-      imgSrc: "/images/sliderthree.png",
+      imgSrc: "/images/sliderthree.webp",
     },
     {
       id: 4,
       title: "Case Study",
       text: "Parceled is a powerful real estate tool designed to simplify property data access for users. With its comprehensive map-based search, users can explore parcel details, property boundaries, and ownership information across the United States.",
-      imgSrc: "/images/sliderfour.png",
+      imgSrc: "/images/sliderfour.webp",
     },
   ];
 

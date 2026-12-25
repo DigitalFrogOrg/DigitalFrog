@@ -52,7 +52,7 @@ function MidMobileScroll() {
               &nbsp;&nbsp;&nbsp;HEALTH
             </h2>
             <img
-              src="/images/mobile-navs.png"
+              src="/images/mobile-navs.webp"
               alt="mobile-navs"
               className="mobile-navs"
               style={{
