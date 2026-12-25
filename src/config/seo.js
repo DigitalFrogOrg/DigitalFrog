@@ -43,6 +43,11 @@ export const pages = {
   },
 
   // AI
+  "/ai-automation": {
+    title: "AI Automation Agency & AI Agents",
+    description:
+      "Automate repetitive work with custom AI agents and workflow automation. Free automation audit, fixed-price builds and ongoing care from Digital Frog.",
+  },
   "/ai-app-development": {
     title: "AI App Development Services",
     description:
@@ -79,6 +84,21 @@ export const pages = {
     title: "Web App Development Services",
     description:
       "Scalable web applications and platforms built with modern frameworks: secure, fast and designed to grow with your business.",
+  },
+  "/ar-vr-development": {
+    title: "AR & VR App Development Company",
+    description:
+      "Custom AR and VR app development for iOS, Android, Meta Quest, Apple Vision Pro and the web: immersive training, virtual try-ons, 3D showrooms and WebAR.",
+  },
+  "/blockchain-development": {
+    title: "Blockchain Development Company",
+    description:
+      "Secure blockchain development: smart contracts, dApps, tokenisation, crypto payments and enterprise ledgers on Ethereum, Polygon, Solana and Hyperledger.",
+  },
+  "/devops-mlops": {
+    title: "DevOps & MLOps Services",
+    description:
+      "DevOps and MLOps services: CI/CD automation, AWS/GCP/Azure cloud, Kubernetes, Terraform and production ML pipelines that ship faster and cut cloud costs.",
   },
   "/no-code-development": {
     title: "No-Code & Low-Code Development",

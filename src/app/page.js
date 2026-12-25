@@ -19,6 +19,7 @@ import GrowthSec from "./components/GrowthSec";
 import CustomizeHeading from "./components/CustomizeHeading";
 import VideoPlayer from "./components/VideoPlayer/VideoPlayer";
 import Link from "next/link";
+import AutomationTeaser from "./components/AutomationTeaser";
 import { pageMeta } from "@/config/seo";
 
 export const metadata = pageMeta("/");
@@ -84,6 +85,7 @@ export default function Home() {
         </div>
       </div>
       <VideoPlayer />
+      <AutomationTeaser />
       <GrowthSec />
       <FutureSection />
       <Evolution />
@@ -92,8 +94,7 @@ export default function Home() {
       <TestimonialSlider />
       <div className="container-fluid mobile-experiences">
         <h2 className="text-center">
-          Make the industries section like the screenshot
-          <br /> Reimagine Mobile Experiences Across Every Industry.
+          Reimagine Mobile Experiences Across Every Industry.
         </h2>
         <p className="text-center">
           Digital Frog crafts powerful mobile apps across a wide range of

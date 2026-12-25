@@ -27,12 +27,15 @@ function Header() {
         { href: "/android-development", text: "Android Development " },
         { href: "/ios-development", text: "iOS Development " },
         { href: "/no-code-development", text: "No-Code / Low-Code Development " },
+        { href: "/ar-vr-development", text: "AR & VR Development" },
+        { href: "/blockchain-development", text: "Blockchain Development" },
       ],
       links2: [
         { href: "/mobile-game-development", text: "Mobile Game Development " },
         { href: "/native-app-development", text: "Native App Development" },
         { href: "/pwa-development", text: "PWA Development " },
         { href: "/web-app-development", text: "Web App Development " },
+        { href: "/devops-mlops", text: "DevOps & MLOps" },
       ],
      
     },
@@ -217,6 +220,27 @@ function Header() {
                 
                   <li>
                     <Link
+                      href="/ai-automation"
+                      className={`${isActive("/ai-automation")} navHeading`}
+                    >
+                      AI &amp; Automation
+                      <span
+                        style={{
+                          marginLeft: 6,
+                          padding: "2px 7px",
+                          borderRadius: 10,
+                          fontSize: 10,
+                          verticalAlign: "middle",
+                          background: "#2b90c3",
+                          color: "#fff",
+                        }}
+                      >
+                        New
+                      </span>
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
                       href="/how-we-do-it"
                       className={`${isActive("/how-we-do-it")} navHeading`}
                     >
@@ -386,6 +410,7 @@ function Header() {
 
             
           </li>
+              <li><Link href="/ai-automation">AI &amp; Automation</Link></li>
               <li><Link href="/achievements">Achievements</Link></li>
               <li><Link href="/faqs">FAQs</Link></li>
               <li><Link href="/contact-us">Contact Us</Link></li>

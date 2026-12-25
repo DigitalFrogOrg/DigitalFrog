@@ -96,6 +96,9 @@ function Footer() {
                 <h5>What we do</h5>
                 <ul>
                   <li>
+                    <Link href="/ai-automation">AI &amp; Automation</Link>
+                  </li>
+                  <li>
                     <Link href="/native-app-development">Mobile App Development</Link>
                   </li>
                   <li>
@@ -103,6 +106,15 @@ function Footer() {
                   </li>
                   <li>
                   <Link href="/ios-development">IOS App Development</Link>
+                  </li>
+                  <li>
+                    <Link href="/ar-vr-development">AR &amp; VR Development</Link>
+                  </li>
+                  <li>
+                    <Link href="/blockchain-development">Blockchain Development</Link>
+                  </li>
+                  <li>
+                    <Link href="/devops-mlops">DevOps &amp; MLOps</Link>
                   </li>
                   <li>
                   <Link href="/mobile-app-consulting">App Consulting</Link>

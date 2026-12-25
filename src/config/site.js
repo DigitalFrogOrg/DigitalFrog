@@ -2,8 +2,10 @@
 // Set NEXT_PUBLIC_SITE_URL at build time to override the domain (no trailing slash).
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://digitalfrog.io").replace(/\/$/, "");
 
-// Google Analytics 4 measurement id (e.g. G-XXXXXXXXXX). Analytics is only loaded when this is set.
-export const GA_ID = process.env.NEXT_PUBLIC_GA_ID || "";
+// Google Tag Manager container. GA4 and other tags (ads, pixels) are configured inside GTM.
+// Override with NEXT_PUBLIC_GTM_ID, or set it to "off" to disable tracking (e.g. on staging).
+const gtmEnv = process.env.NEXT_PUBLIC_GTM_ID;
+export const GTM_ID = gtmEnv === "off" ? "" : gtmEnv || "GTM-NKQ4Z7DZ";
 
 export const site = {
   name: "Digital Frog",
