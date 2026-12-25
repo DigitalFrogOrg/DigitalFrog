@@ -1,32 +1,185 @@
-export const agile = [
-    {heading:'Concept and Initiation',description:'The Agile process begins with the concept and initiation phase, where project goals are defined and aligned with client requirements. During this step, stakeholders and development teams collaborate to identify the primary objectives, target audience, and key deliverables. This phase sets the foundation for the entire project by ensuring everyone has a shared understanding of the scope and vision. The Agile approach emphasizes flexibility, allowing adjustments to be made as the project progresses. This step includes creating an initial backlog of features, prioritizing tasks, and outlining a high-level roadmap to guide subsequent iterations.'},
-    {heading:"Planning and Requirements Gathering",description:"Once the concept is established, the planning and requirements-gathering phase begins. Teams work closely with clients and stakeholders to detail the functional and non-functional requirements of the product. User stories are created to define specific tasks from the end-user perspective, ensuring the product addresses real-world needs. The team also identifies dependencies, sets sprint goals, and prepares a detailed timeline. Agile planning focuses on delivering value incrementally, enabling teams to adapt to changes and maintain a clear understanding of project priorities."},
-    {heading:"Design and Prototyping",description:"In the design phase, the team develops wireframes, prototypes, and system architectures to visualize how the application will look and function. Agile encourages iterative design, meaning prototypes are continuously refined based on feedback. By involving clients and stakeholders early in this phase, the team ensures the design aligns with expectations and remains user-centric. The prototypes are not just visual aids but tools to explore functionality, usability, and layout, paving the way for seamless development."},
-    {heading:"Iterative Development and Coding",description:"The development phase in Agile is structured around iterative sprints. Each sprint focuses on delivering specific features or components of the product. The team writes and tests code in smaller increments, ensuring continuous progress and the early identification of issues. Agile promotes collaboration, with daily stand-up meetings to address blockers and synchronize efforts. This approach minimizes risks, maintains high-quality standards, and ensures that deliverables are functional and ready for review at the end of each sprint. Transparency and adaptability are key during this phase."},
-    {heading:"Testing and Quality Assurance",description:"Agile integrates testing as a continuous process rather than a standalone phase. Automated and manual testing methods are employed throughout the development cycle to identify and address bugs promptly. Functional testing ensures features meet user expectations, while performance and compatibility tests verify the product's stability across devices and platforms. By prioritizing quality assurance at every step, Agile teams reduce the chances of errors affecting the final product. Feedback loops from testing also guide improvements, ensuring the product evolves efficiently."},
-    {heading:"Deployment and Feedback Implementation",description:"The final step involves deploying the product for use, whether in a live environment or as a beta release. Agile focuses on delivering a minimum viable product (MVP) early to gather real-world feedback. This feedback is used to refine features, improve performance, and plan future iterations. Agile’s cyclical nature ensures the product remains aligned with user needs, fostering long-term success. Post-deployment, the team monitors performance, provides maintenance, and begins planning for the next sprint cycle."},
-]
+// Content for /how-we-do-it. Durations are typical ranges, not guarantees.
+// Do not add numbers (clients, projects, ratings) unless they are verified.
 
-export const waterfall = [
-    {heading:"Requirements Analysis",description:"The Waterfall methodology begins with a comprehensive requirements analysis phase, where all project objectives, deliverables, and constraints are identified. This stage involves close collaboration with stakeholders to document the project scope, functionality, and technical specifications. Clear and detailed requirements are crucial, as the Waterfall approach does not accommodate significant changes once the project progresses to later stages. During this phase, developers and stakeholders agree on a roadmap, ensuring all parties are aligned on expectations and outcomes. This step lays the groundwork for the project, providing a structured blueprint for the development process."},
-    {heading:"System Design",description:"After gathering and finalizing requirements, the next phase is system design. Here, developers create architectural designs, wireframes, and technical workflows that define how the system will operate. This includes selecting technologies, creating data models, and designing the overall system framework. Detailed documentation is prepared, serving as a guide for developers during implementation. The goal is to ensure that the design aligns with both the functional and non-functional requirements outlined in the first phase. A well-thought-out design minimizes errors and streamlines the subsequent development process."},
-    {heading:"Implementation and Coding",description:"In the implementation phase, developers translate the system design into actual code. The Waterfall approach emphasizes completing this phase sequentially, with each feature or module developed fully before moving to the next. Developers follow the detailed design and requirements documentation, ensuring that every feature is built according to the specified guidelines. This step is highly structured, leaving little room for deviation. The coding process focuses on precision and adherence to the project’s predetermined framework, ensuring consistency and minimizing the need for rework."},
-    {heading:"Testing and Verification",description:"Once the implementation phase is complete, the project moves into testing and verification. This stage involves rigorous testing to identify and fix bugs, ensure functionality, and verify that the product meets the original requirements. Testing includes unit testing, system testing, and integration testing. The Waterfall model emphasizes thorough testing before deployment to avoid issues during production. By addressing errors at this stage, the product is refined to meet quality standards. This phase also ensures that the system operates seamlessly and is free from critical defects, enhancing reliability and user satisfaction."},
-    {heading:"Deployment and Integration",description:"With the system tested and verified, the deployment phase begins. In this step, the final product is released to the end users or integrated into the existing infrastructure. Deployment in the Waterfall model is a one-time event, as the product is considered complete and ready for use. Teams ensure a smooth transition by preparing user manuals, training resources, and support materials. This phase also involves configuring the system in the production environment and conducting final checks to ensure everything works as expected."},
-    {heading:"Maintenance and Support",description:"The final phase of the Waterfall methodology is maintenance and support. After deployment, the development team addresses any issues that arise during real-world use, such as bugs or performance problems. Updates, patches, and minor enhancements are provided as needed. This phase ensures the product remains functional and relevant over time. While the Waterfall approach does not prioritize iterative development, maintenance allows for limited adjustments to meet evolving user needs or resolve unforeseen challenges."},
-]
+export const principles = [
+  {
+    icon: "FiTarget",
+    heading: "Outcomes over output",
+    description: "Every project starts from a business goal and a way to measure it, not a feature list.",
+  },
+  {
+    icon: "FiPlayCircle",
+    heading: "Working software every sprint",
+    description: "You see and test real progress every two weeks, so there are no surprises at the end.",
+  },
+  {
+    icon: "FiFileText",
+    heading: "Clear scope and pricing",
+    description: "Written estimates, milestone sign-offs and change requests agreed before work starts.",
+  },
+  {
+    icon: "FiKey",
+    heading: "You own everything",
+    description: "Source code, designs, accounts and IP are yours. NDAs are signed on request from day one.",
+  },
+];
 
-export const hybrid = [
-    {heading:"Requirement Gathering and Analysis",description:"In the hybrid method, the development process begins with thorough requirement gathering and analysis. This step combines the structured documentation of the Waterfall model with the collaborative flexibility of Agile. Stakeholders, clients, and the development team work closely to identify the project’s goals, technical specifications, and user expectations. A comprehensive list of requirements is created, ensuring that the project starts with a clear understanding of the objectives. However, unlike the traditional Waterfall model, the hybrid method leaves room for evolving requirements, providing a foundation for iterative adjustments throughout the project."},
-    {heading:"Planning and Roadmap Creation",description:"The planning phase in the hybrid method involves creating a detailed roadmap that incorporates Agile sprints within a Waterfall-style overarching timeline. This allows for a structured approach while maintaining adaptability. The roadmap defines key deliverables, milestones, and deadlines. Agile sprints are outlined to break the project into smaller, manageable units of work. This combination ensures that while the broader project remains on schedule, teams can adjust their approach during each sprint. Planning also involves risk assessment and resource allocation, providing a clear framework for smooth execution."},
-    {heading:"Design and Prototyping",description:"In the hybrid approach, the design phase blends Waterfall’s structured documentation with Agile’s iterative prototyping. Initial designs, wireframes, and technical workflows are created to meet the project’s specifications. Prototypes are developed to provide visual representations of the product and are shared with stakeholders for feedback. This iterative feedback loop allows for early identification and resolution of design flaws, ensuring the final product aligns with user needs. By combining upfront planning with iterative design improvements, the hybrid method ensures a robust and user-centered design."},
-    {heading:"Development in Iterative Cycles",description:"The development phase in the hybrid model adopts Agile’s iterative cycles while adhering to the structured plan set during the initial phases. Teams work in sprints, focusing on delivering specific features or modules in each cycle. Regular feedback from stakeholders is integrated into the development process, allowing for continuous improvement. This iterative approach ensures that any changes in requirements or priorities are addressed promptly without derailing the overall timeline. The hybrid method’s flexibility during development makes it particularly effective for complex projects with evolving needs."},
-    {heading:"Testing and Quality Assurance",description:"Testing in the hybrid method combines Waterfall’s comprehensive end-to-end testing with Agile’s continuous testing during each sprint. Each module or feature is rigorously tested as it is developed, ensuring that issues are identified and resolved early. Once all modules are completed, a final round of system-wide testing is conducted to verify the product’s overall functionality, performance, and security. By integrating testing throughout the development cycle, the hybrid approach minimizes the risk of major issues at the end of the project, enhancing product quality and reliability."},
-    {heading:"Deployment and Continuous Maintenance",description:"The deployment phase in the hybrid method is structured yet flexible. The product is released to end users in stages, allowing for phased rollouts or beta testing before full-scale deployment. Feedback from users during this phase is incorporated into subsequent updates, reflecting Agile’s focus on continuous improvement. Post-deployment, the development team provides ongoing maintenance and support, addressing bugs, implementing enhancements, and ensuring the product remains aligned with user needs. This combination of structured delivery and iterative updates ensures long-term success and user satisfaction."},
-]
+export const phases = [
+  {
+    icon: "FiCompass",
+    heading: "Discovery & Strategy",
+    duration: "Typically 1–2 weeks",
+    description:
+      "We get to know your business, users and goals, then turn them into a focused plan. Workshops, competitor and market review, and technical feasibility checks tell us what to build first and what to leave out.",
+    deliverables: ["Product brief and success metrics", "Prioritized feature list (MVP scope)", "User journeys and risks", "Fixed, milestone-based estimate"],
+  },
+  {
+    icon: "FiPenTool",
+    heading: "UX & UI Design",
+    duration: "Typically 2–4 weeks",
+    description:
+      "Wireframes become a clickable prototype you can put in front of real users. Once the flows are validated, we produce polished, accessible UI and a design system that keeps the product consistent as it grows.",
+    deliverables: ["Wireframes and user flows", "Clickable prototype", "High-fidelity UI for every screen", "Design system and handoff specs"],
+  },
+  {
+    icon: "FiLayers",
+    heading: "Architecture & Planning",
+    duration: "Typically 1 week, alongside design",
+    description:
+      "Our engineers choose the right stack, design the data model, integrations and infrastructure, and plan for security and scale. The backlog is broken into sprints with clear acceptance criteria.",
+    deliverables: ["Technical architecture document", "Tech stack recommendation", "Sprint plan and backlog", "Security and compliance checklist"],
+  },
+  {
+    icon: "FiCode",
+    heading: "Agile Development",
+    duration: "Typically 6–16 weeks, in 2-week sprints",
+    description:
+      "We build in short sprints with code reviews, automated tests and continuous integration from the first commit. At the end of every sprint you get a demo and a build you can try yourself.",
+    deliverables: ["Working build every sprint", "Sprint demo and written report", "Clean, documented source code", "CI/CD pipeline and staging environment"],
+  },
+  {
+    icon: "FiCheckCircle",
+    heading: "QA & Launch",
+    duration: "Typically 1–3 weeks",
+    description:
+      "Functional, regression, performance and security testing on real devices and browsers, then a planned release. We handle App Store and Google Play submission, production setup and monitoring.",
+    deliverables: ["Test plan and QA report", "Store submission and approval", "Production deployment", "Analytics and crash monitoring"],
+  },
+  {
+    icon: "FiTrendingUp",
+    heading: "Growth & Support",
+    duration: "Ongoing",
+    description:
+      "After launch we track how people use the product, fix issues fast and keep it current with OS and security updates. A prioritized roadmap turns real usage data into the next release.",
+    deliverables: ["Maintenance and support plan", "Usage analytics reviews", "Product roadmap updates", "Feature releases and A/B tests"],
+  },
+];
 
-export const process = [
-    {heading:"Specifications and Planning",description:"Effective app development begins with thorough specifications and planning. This stage defines the project’s scope, objectives, and technical requirements. Collaborating closely with stakeholders, we outline features, user journeys, and potential challenges, ensuring alignment with business goals. Detailed research and analysis help us identify target audiences and market trends, creating a roadmap for the development process. By setting clear expectations and milestones, we establish a foundation for success. At this stage, Digital Frog emphasizes transparency and strategic foresight, enabling teams to anticipate risks, optimize resources, and streamline the path to delivering a high-performing and user-centric mobile application."},
-    {heading:"Designs, Wireframe, and Prototype",description:"The design process begins with crafting wireframes, providing a visual blueprint for app functionality and layout. These wireframes evolve into interactive prototypes, showcasing user journeys and app behavior. This iterative approach enables stakeholders to review and refine the design before development begins. Our team ensures the app is visually appealing, intuitive, and aligned with branding and user expectations. By addressing usability and interface challenges early, we reduce development risks and enhance user experience. At Digital Frog, we prioritize user-centric designs, ensuring every wireframe and prototype leads to an engaging, high-quality final product tailored to your unique business needs."},
-    {heading:"Estimates and Timeline",description:"We provide precise estimates and realistic timelines, ensuring transparency and efficiency. Our team balances deadlines, resources, and deliverables to achieve seamless project execution."},
-]
+export const methods = [
+  {
+    key: "agile",
+    icon: "FiRepeat",
+    heading: "Agile (Scrum)",
+    best: "Best for new products and evolving requirements",
+    description:
+      "Work is planned in two-week sprints from a prioritized backlog. You review a working build at the end of each sprint and can reprioritize as you learn from users.",
+    steps: ["Backlog and sprint planning", "Two-week build sprints", "Sprint demo and review", "Retrospective and reprioritization"],
+  },
+  {
+    key: "waterfall",
+    icon: "FiList",
+    heading: "Waterfall",
+    best: "Best for fixed scope and strict compliance",
+    description:
+      "Requirements, design, build, test and release happen in sequence with formal sign-off at each stage. Predictable when the scope is fully known and unlikely to change.",
+    steps: ["Detailed requirements sign-off", "Complete system design", "Build and integration", "Full verification and release"],
+  },
+  {
+    key: "hybrid",
+    icon: "FiGitMerge",
+    heading: "Hybrid",
+    best: "Best for most client projects",
+    description:
+      "Discovery, design and budget are fixed up front like Waterfall; development runs in Agile sprints inside that plan. You get a predictable budget with room to adapt.",
+    steps: ["Fixed discovery and design phase", "Milestone-based roadmap and budget", "Agile sprints within milestones", "Staged releases and feedback"],
+  },
+];
+
+// Comparison table: rows x [agile, waterfall, hybrid]
+export const comparison = [
+  { label: "Flexibility to change scope", values: ["High", "Low", "Medium–High"] },
+  { label: "Budget predictability", values: ["Medium", "High", "High"] },
+  { label: "Time to first release", values: ["Fastest", "Slowest", "Fast"] },
+  { label: "Your involvement", values: ["Every sprint", "Mainly at sign-offs", "Milestones and sprint demos"] },
+  { label: "Documentation", values: ["Lean, living docs", "Extensive, up front", "Balanced"] },
+];
+
+export const cadence = [
+  { icon: "FiFlag", heading: "Kickoff workshop", description: "Goals, roles, tools and the first sprint agreed in one session." },
+  { icon: "FiMessageSquare", heading: "Shared Slack or Teams channel", description: "Direct access to your project lead and the people building your product." },
+  { icon: "FiMonitor", heading: "Sprint demos", description: "A live walkthrough of what was built, plus a build you can test." },
+  { icon: "FiBarChart2", heading: "Written progress reports", description: "Done, next, risks and budget status, sent at the end of each sprint." },
+  { icon: "FiTrello", heading: "Transparent project board", description: "Full visibility into the backlog and every task in Jira, Linear or ClickUp." },
+  { icon: "FiCalendar", heading: "Milestone reviews", description: "Sign-off on each milestone before the next one starts, so budget stays in control." },
+];
+
+export const quality = [
+  { icon: "FiGitPullRequest", heading: "Peer code reviews", description: "Every change is reviewed before it is merged, against agreed coding standards." },
+  { icon: "FiCpu", heading: "Automated testing", description: "Unit, integration and end-to-end tests run on every build in CI." },
+  { icon: "FiUploadCloud", heading: "CI/CD pipelines", description: "Repeatable, automated deployments to staging and production." },
+  { icon: "FiShield", heading: "Security by design", description: "OWASP practices, encrypted data, least-privilege access and dependency scanning." },
+  { icon: "FiLock", heading: "Privacy and compliance", description: "GDPR-aware data handling, with HIPAA or PCI requirements planned in when they apply." },
+  { icon: "FiBookOpen", heading: "Documentation and handover", description: "Architecture notes, runbooks and access handover so you are never locked in." },
+];
+
+export const aiPoints = [
+  "AI-assisted research and prototyping to validate ideas faster",
+  "AI pair programming, with every line reviewed by an engineer",
+  "Automated test generation to widen coverage",
+  "AI features designed into your product where they add real value",
+];
+
+const q = (i) => String(i + 1).padStart(2, "0");
+
+export const faqs = [
+  {
+    question: "What is your software development process?",
+    answer:
+      "We follow six phases: discovery and strategy, UX and UI design, architecture and planning, agile development in two-week sprints, QA and launch, then growth and support. Each phase ends with clear deliverables you sign off, so you always know what has been done and what comes next.",
+  },
+  {
+    question: "Do you use Agile or Waterfall?",
+    answer:
+      "Most projects use a hybrid: discovery, design and budget are agreed up front, and development runs in Agile sprints within that plan. For fixed-scope or compliance-heavy work we can run Waterfall, and for fast-moving products pure Agile. We recommend the right model during discovery.",
+  },
+  {
+    question: "How long does it take to build an app or software product?",
+    answer:
+      "A focused MVP typically takes 8 to 16 weeks from discovery to launch. Larger platforms with many integrations take longer and are usually released in stages. You get a timeline with milestones after the discovery phase, before development starts.",
+  },
+  {
+    question: "How involved do I need to be during the project?",
+    answer:
+      "Plan on a kickoff workshop, a short sprint demo every two weeks and quick answers to questions in a shared channel. Most clients spend one to two hours a week with us. We handle the day-to-day work and flag decisions that need you early.",
+  },
+  {
+    question: "How do you estimate cost?",
+    answer:
+      "Cost depends on scope, platforms, integrations and design complexity. After a free consultation we run discovery and give you a written, milestone-based estimate. You can choose a fixed price, a dedicated team or time and materials, and changes are always agreed in writing first.",
+  },
+  {
+    question: "Who owns the code and intellectual property?",
+    answer:
+      "You do. All source code, designs, documentation and accounts are transferred to you, and we sign an NDA on request before you share any details. Repositories and cloud accounts can live in your organization from day one.",
+  },
+  {
+    question: "Do you work with clients outside your time zone?",
+    answer:
+      "Yes. We work with clients worldwide and set overlapping working hours for meetings and quick decisions. Sprint demos, written reports and a shared project board keep everyone aligned regardless of location.",
+  },
+  {
+    question: "What happens after launch?",
+    answer:
+      "We offer maintenance and support plans covering bug fixes, OS and security updates, monitoring and new features. We also review usage analytics with you and turn them into a roadmap for the next release.",
+  },
+].map((f, i) => ({ questionId: q(i), ...f }));

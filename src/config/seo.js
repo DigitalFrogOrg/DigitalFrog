@@ -14,9 +14,9 @@ export const pages = {
       "Meet Digital Frog: a product team of designers, engineers and AI specialists building apps and automation that deliver measurable business results.",
   },
   "/how-we-do-it": {
-    title: "How We Work",
+    title: "How We Work: Our Software Development Process",
     description:
-      "Our proven process from discovery and design to development, launch and growth, so your app or automation project ships on time and on budget.",
+      "Our six-phase software development process: discovery, UX/UI design, architecture, agile sprints, QA and launch, then growth. Agile, Waterfall or Hybrid.",
   },
   "/achievements": {
     title: "Case Studies & Our Work",
