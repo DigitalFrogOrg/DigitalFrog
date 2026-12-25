@@ -41,6 +41,7 @@ const PopupMenu = ({ togglePopup }) => {
     marketing: {
       heading: "Marketing",
       links: [
+        { href: "/ai-marketing", text: "AI Marketing" },
         { href: "/digital-marketing", text: "Digital Marketing" },
         { href: "/seo-services", text: "SEO Services" },
         { href: "/ppc-management", text: "PPC & Paid Ads" },

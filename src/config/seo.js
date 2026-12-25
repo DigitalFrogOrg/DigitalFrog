@@ -127,6 +127,11 @@ export const pages = {
     description:
       "Cross-platform app development with Flutter and React Native: one codebase for iOS and Android, native performance, faster launch and lower maintenance.",
   },
+  "/ai-marketing": {
+    title: "AI Marketing Agency: AI Search, Content & Lead Agents",
+    description:
+      "AI marketing services: get cited in ChatGPT and AI Overviews, scale content and ad creative, and qualify leads with AI agents, with human review built in.",
+  },
   "/digital-marketing": {
     title: "Digital Marketing Agency for SaaS, Apps & Tech Companies",
     description:

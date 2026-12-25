@@ -57,7 +57,8 @@ function Header() {
     marketing: {
       heading: "Marketing",
       links: [
-        { href: "/digital-marketing", text: "Digital Marketing", badge: "New" },
+        { href: "/ai-marketing", text: "AI Marketing", badge: "New" },
+        { href: "/digital-marketing", text: "Digital Marketing" },
         { href: "/seo-services", text: "SEO Services" },
         { href: "/ppc-management", text: "PPC & Paid Ads" },
         { href: "/social-media-marketing", text: "Social Media Marketing" },

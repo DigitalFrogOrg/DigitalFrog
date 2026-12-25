@@ -189,6 +189,7 @@ export const data = {
   },
   work: ["kc-elite-marketing", "pauseitive", "orderpay"],
   related: [
+    { href: "/ai-marketing", text: "AI Marketing" },
     { href: "/seo-services", text: "SEO Services" },
     { href: "/ppc-management", text: "PPC Management" },
     { href: "/social-media-marketing", text: "Social Media Marketing" },

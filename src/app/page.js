@@ -80,10 +80,10 @@ const SERVICE_GROUPS = [
     heading: "Growth Marketing",
     text: "SEO, paid ads and lifecycle marketing that turn products into revenue.",
     links: [
+      ["/ai-marketing", "AI Marketing"],
       ["/digital-marketing", "Digital Marketing"],
       ["/seo-services", "SEO & AI Search"],
       ["/ppc-management", "PPC & Paid Ads"],
-      ["/app-store-optimization", "App Store Optimization"],
     ],
   },
   {
