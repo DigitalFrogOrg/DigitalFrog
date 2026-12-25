@@ -1,8 +1,9 @@
 "use client";
 import React, { useState, useEffect } from "react";
 
+const words = ["Automate.", "Scale.", "Connect.", "Grow."];
+
 const CustomizeHeading = () => {
-  const words = ["Automate.", "Scale.", "Connect.", "Grow."];
   const [currentWordIndex, setCurrentWordIndex] = useState(0);
   const [displayedText, setDisplayedText] = useState("");
   const [charIndex, setCharIndex] = useState(0);

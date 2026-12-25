@@ -3,7 +3,6 @@ import Footer from "./components/Footer";
 import HotspotSection from "./components/HotspotSection";
 import FaqsSection from "./components/FaqsSection";
 import BudgetSection from "./components/BudgetSection";
-// import MidMobileScroll from "./components/MidMobileScroll";
 // import Trustees from "./components/Trustees";
 import RecentNews from "./components/RecentNews";
 // Icons

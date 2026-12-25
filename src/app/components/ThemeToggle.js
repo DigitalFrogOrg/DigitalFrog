@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { FiMoon, FiSun } from "react-icons/fi";
 
 // Light is the brand default; a visitor's choice is remembered in localStorage.
@@ -12,15 +12,14 @@ export function currentTheme() {
   return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
 }
 
+const subscribeTheme = (cb) => {
+  window.addEventListener(THEME_EVENT, cb);
+  return () => window.removeEventListener(THEME_EVENT, cb);
+};
+
+// Server render and first hydration use "light"; React then switches to the real theme.
 export function useTheme() {
-  const [theme, setTheme] = useState("light");
-  useEffect(() => {
-    setTheme(currentTheme());
-    const onChange = () => setTheme(currentTheme());
-    window.addEventListener(THEME_EVENT, onChange);
-    return () => window.removeEventListener(THEME_EVENT, onChange);
-  }, []);
-  return theme;
+  return useSyncExternalStore(subscribeTheme, currentTheme, () => "light");
 }
 
 export default function ThemeToggle({ className = "" }) {

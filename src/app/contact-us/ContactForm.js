@@ -52,6 +52,14 @@ function validate(v) {
 
 const ORDER = ["fullName", "email", "phoneNumber", "budget", "message"];
 
+function Err({ errors, name }) {
+  return errors[name] ? (
+    <p id={`cf-${name}-error`} className={c.error}>
+      <FiAlertCircle aria-hidden="true" /> {errors[name]}
+    </p>
+  ) : null;
+}
+
 export default function ContactForm() {
   const [values, setValues] = useState(EMPTY);
   const [errors, setErrors] = useState({});
@@ -130,13 +138,6 @@ export default function ContactForm() {
     className: `${c.input} ${errors[name] ? c.invalid : ""}`,
   });
 
-  const Err = ({ name }) =>
-    errors[name] ? (
-      <p id={`cf-${name}-error`} className={c.error}>
-        <FiAlertCircle aria-hidden="true" /> {errors[name]}
-      </p>
-    ) : null;
-
   if (status === "success") {
     return (
       <div className={c.formCard}>
@@ -194,21 +195,21 @@ export default function ContactForm() {
               Full name <span className={c.req} aria-hidden="true">*</span>
             </label>
             <input type="text" autoComplete="name" required {...fieldProps("fullName")} />
-            <Err name="fullName" />
+            <Err errors={errors} name="fullName" />
           </div>
           <div className="col-md-6">
             <label htmlFor="cf-email" className={c.label}>
               Work email <span className={c.req} aria-hidden="true">*</span>
             </label>
             <input type="email" autoComplete="email" inputMode="email" required {...fieldProps("email")} />
-            <Err name="email" />
+            <Err errors={errors} name="email" />
           </div>
           <div className="col-md-6">
             <label htmlFor="cf-phoneNumber" className={c.label}>
               Phone <span className={c.opt}>(optional)</span>
             </label>
             <input type="tel" autoComplete="tel" {...fieldProps("phoneNumber")} />
-            <Err name="phoneNumber" />
+            <Err errors={errors} name="phoneNumber" />
           </div>
           <div className="col-md-6">
             <label htmlFor="cf-company" className={c.label}>
@@ -237,7 +238,7 @@ export default function ContactForm() {
                 <option key={b}>{b}</option>
               ))}
             </select>
-            <Err name="budget" />
+            <Err errors={errors} name="budget" />
           </div>
           <div className="col-12">
             <fieldset className={c.fieldset}>
@@ -262,7 +263,7 @@ export default function ContactForm() {
               placeholder="What are you building, who is it for, and where are you today?"
               {...fieldProps("message")}
             />
-            <Err name="message" />
+            <Err errors={errors} name="message" />
           </div>
           <div className="col-12">
             <span className={c.label} id="cf-file-label">

@@ -10,8 +10,9 @@ export async function generateStaticParams() {
   }));
 }
 
-export function generateMetadata({ params }) {
-  const post = getPost(params.id);
+export async function generateMetadata({ params }) {
+  const { id } = await params;
+  const post = getPost(id);
   if (!post) return {};
   const description = post.description.length > 158 ? post.description.slice(0, 155).replace(/\s+\S*$/, "") + "..." : post.description;
   const meta = pageMeta(`/blog/${post.id}`, {
@@ -24,8 +25,9 @@ export function generateMetadata({ params }) {
   return meta;
 }
 
-export default function Page({ params }) {
-  const post = getPost(params.id);
+export default async function Page({ params }) {
+  const { id } = await params;
+  const post = getPost(id);
   if (!post) notFound();
   return <BlogDetail post={post} />;
 }

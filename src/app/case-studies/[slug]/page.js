@@ -13,8 +13,9 @@ export function generateStaticParams() {
   return caseStudies.map((c) => ({ slug: c.slug }));
 }
 
-export function generateMetadata({ params }) {
-  const c = getCaseStudy(params.slug);
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const c = getCaseStudy(slug);
   if (!c) return {};
   const desc = c.summary.length > 158 ? c.summary.slice(0, 155).trimEnd() + "..." : c.summary;
   return pageMeta(`/case-studies/${c.slug}`, {
@@ -32,8 +33,9 @@ const paragraphs = (text) => {
   return out;
 };
 
-export default function CaseStudyPage({ params }) {
-  const c = getCaseStudy(params.slug);
+export default async function CaseStudyPage({ params }) {
+  const { slug } = await params;
+  const c = getCaseStudy(slug);
   if (!c) notFound();
   const idx = caseStudies.findIndex((x) => x.slug === c.slug);
   const next = caseStudies[(idx + 1) % caseStudies.length];

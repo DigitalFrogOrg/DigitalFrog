@@ -33,7 +33,7 @@ function Footer() {
                       ? "/images/black-Logo.png"
                       : "/images/white-Logo.png"
                   }
-                  alt="Logo"
+                  alt="Digital Frog"
                   className="logoFoot"
                 />
               </Link>

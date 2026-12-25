@@ -123,6 +123,20 @@ function Header() {
     }
   };
 
+  // Mobile accordion tabs are <a> elements styled by legacy CSS; make them behave like buttons
+  const tabProps = (tab) => ({
+    role: "button",
+    tabIndex: 0,
+    "aria-expanded": isPopupVisible2 && activeTab === tab ? "true" : "false",
+    onClick: () => toggleNavbarMobile(tab),
+    onKeyDown: (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggleNavbarMobile(tab);
+      }
+    },
+  });
+
   const toggleDropdown = () => {
     setDropdownOpen(!dropdownOpen); // Toggle the dropdown for mobile
   };
@@ -139,7 +153,7 @@ function Header() {
             <img
               className="logo"
               src={theme === "light" ? "/images/black-Logo.png" : "/images/white-Logo.png"}
-              alt="Logo"
+              alt="Digital Frog"
             />
           </Link>
           <button
@@ -172,6 +186,10 @@ function Header() {
                             <div className="col-md-4 mid-mega-option">
                               <a
                                 onMouseEnter={() => setActiveTab("development")}
+                                onFocus={() => setActiveTab("development")}
+                                tabIndex={0}
+                                role="tab"
+                                aria-selected={activeTab === "development"}
                                 className={
                                   activeTab === "development" ? "active" : ""
                                 }
@@ -180,6 +198,10 @@ function Header() {
                               </a>
                               <a
                                 onMouseEnter={() => setActiveTab("design")}
+                                onFocus={() => setActiveTab("design")}
+                                tabIndex={0}
+                                role="tab"
+                                aria-selected={activeTab === "design"}
                                 className={
                                   activeTab === "design" ? "active" : ""
                                 }
@@ -188,6 +210,10 @@ function Header() {
                               </a>
                               <a
                                 onMouseEnter={() => setActiveTab("marketing")}
+                                onFocus={() => setActiveTab("marketing")}
+                                tabIndex={0}
+                                role="tab"
+                                aria-selected={activeTab === "marketing"}
                                 className={
                                   activeTab === "marketing" ? "active" : ""
                                 }
@@ -196,6 +222,10 @@ function Header() {
                               </a>
                               <a
                                 onMouseEnter={() => setActiveTab("maintenance")}
+                                onFocus={() => setActiveTab("maintenance")}
+                                tabIndex={0}
+                                role="tab"
+                                aria-selected={activeTab === "maintenance"}
                                 className={
                                   activeTab === "maintenance" ? "active" : ""
                                 }
@@ -299,7 +329,7 @@ function Header() {
 
       {/* Button to toggle the full-screen menu */}
       <div className={`bars-btn-container ${(showButton && !showScroll) ? "show" : ""}`}>
-        <button className="bars-btn" onClick={toggleNavbar}>
+        <button className="bars-btn" type="button" onClick={toggleNavbar} aria-label={isOpen ? "Close menu" : "Open menu"} aria-expanded={isOpen ? "true" : "false"}>
           {isOpen ? <FaTimes /> : <FaBars />}
         </button>
       </div>
@@ -310,8 +340,8 @@ function Header() {
           <div className="col-md-8 h-100 right-main-menu">
             <Link href="/">
               <img
-                src={theme === "light" ? "./images/black-Logo.png" : "./images/white-Logo.png"}
-                alt="Logo"
+                src={theme === "light" ? "/images/black-Logo.png" : "/images/white-Logo.png"}
+                alt="Digital Frog"
                 className="container-fluid"
               />
             </Link>
@@ -319,14 +349,13 @@ function Header() {
               <li><Link href="/">Home</Link></li>
               <li><Link href="/about-us">About Us</Link></li>
              <li>
-            <Link href="#" onClick={toggleDropdown}>What We Do</Link>
+            <Link href="#" role="button" aria-expanded={dropdownOpen ? "true" : "false"} onClick={(e) => { e.preventDefault(); toggleDropdown(); }}>What We Do</Link>
             {dropdownOpen && (
                 <div className="col-md-12 mid-mega-option">
                   <ul>
                   <li>
                                 <a
-                                // onClick={toggleNavbarMobile}
-                                onClick={() => toggleNavbarMobile("development")}
+                                                                {...tabProps("development")}
 
                                   className={activeTab === "development" ? "active" : ""}
                                 >
@@ -364,8 +393,12 @@ function Header() {
                                 <li>
                                 <a
                                   // onMouseEnter={() => setActiveTab("design")}
+                                onFocus={() => setActiveTab("design")}
+                                tabIndex={0}
+                                role="tab"
+                                aria-selected={activeTab === "design"}
                                   className={activeTab === "design" ? "active" : ""}
-                                onClick={() => toggleNavbarMobile("design")}
+                                {...tabProps("design")}
 
                                 >
                                   Design
@@ -400,7 +433,7 @@ function Header() {
                                 <li>
                                 <a
                                   className={activeTab === "marketing" ? "active" : ""}
-                                  onClick={() => toggleNavbarMobile("marketing")}
+                                  {...tabProps("marketing")}
 
                                 >
                                   Marketing
@@ -435,8 +468,12 @@ function Header() {
                                 <li>
                                 <a
                                   // onMouseEnter={() => setActiveTab("maintenance")}
+                                onFocus={() => setActiveTab("maintenance")}
+                                tabIndex={0}
+                                role="tab"
+                                aria-selected={activeTab === "maintenance"}
                                   className={activeTab === "maintenance" ? "active" : ""}
-                                  onClick={() => toggleNavbarMobile("maintenance")}
+                                  {...tabProps("maintenance")}
 
                                 >
                                   Maintenance & Consulting
@@ -496,7 +533,7 @@ function Header() {
       <div className={`mobile-sidebar ${dropdownOpen ? "open" : ""}`}>
         <div className="div-header">
           <Link className="navbar-brand" href="/">
-            <img src="./images/white-Logo.png" alt="MainLogo" />
+            <img src="/images/white-Logo.png" alt="Digital Frog" />
           </Link>
           <button className="close-btn" onClick={toggleNavbar}>
             <RxCross1 />

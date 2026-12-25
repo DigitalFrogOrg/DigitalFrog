@@ -133,7 +133,7 @@ export const pages = {
       "AI marketing services: get cited in ChatGPT and AI Overviews, scale content and ad creative, and qualify leads with AI agents, with human review built in.",
   },
   "/digital-marketing": {
-    title: "Digital Marketing Agency for SaaS, Apps & Tech Companies",
+    title: "Digital Marketing Agency for SaaS, Apps & Tech",
     description:
       "Full-funnel digital marketing for SaaS, apps and tech companies: SEO, AI search, paid ads, social, content and email, backed by tracking and in-house devs.",
   },
@@ -168,7 +168,7 @@ export const pages = {
       "App store optimization services for iOS and Android: keyword research, metadata, screenshots, ratings, store tests and Apple Search Ads. Free ASO audit.",
   },
   "/conversion-rate-optimization": {
-    title: "Conversion Rate Optimization (CRO) Services & A/B Testing",
+    title: "CRO Services: Conversion Optimization & A/B Testing",
     description:
       "Conversion rate optimization services: CRO audits, heatmaps, user research, A/B testing and landing pages, built and shipped by our own developers.",
   },
@@ -210,7 +210,7 @@ export const pages = {
       "SaaS product design for B2B teams: dashboards, data visualization, admin panels, onboarding, roles and upgrade flows designed for activation and growth.",
   },
   "/design-systems": {
-    title: "Design System Services: Tokens, Figma & Coded Components",
+    title: "Design System Services: Tokens, Figma & Code",
     description:
       "Design system services from audit to adoption: design tokens, Figma variables, light and dark themes, and React, SwiftUI and Compose component libraries.",
   },

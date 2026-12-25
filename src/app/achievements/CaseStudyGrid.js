@@ -9,17 +9,8 @@ import w from "@/styles/work.module.css";
 
 const ALL = "All";
 
-export default function CaseStudyGrid({ studies }) {
-  const services = useMemo(() => [ALL, ...new Set(studies.flatMap((c) => c.services))], [studies]);
-  const industries = useMemo(() => [ALL, ...new Set(studies.map((c) => c.industry).filter(Boolean))], [studies]);
-  const [service, setService] = useState(ALL);
-  const [industry, setIndustry] = useState(ALL);
-
-  const shown = studies.filter(
-    (c) => (service === ALL || c.services.includes(service)) && (industry === ALL || c.industry === industry)
-  );
-
-  const Chips = ({ label, options, value, onChange }) => (
+function Chips({ label, options, value, onChange }) {
+  return (
     <div className={w.filterRow} role="group" aria-label={`Filter by ${label.toLowerCase()}`}>
       <span className={w.filterLabel}>{label}</span>
       <div className={w.chips}>
@@ -36,6 +27,17 @@ export default function CaseStudyGrid({ studies }) {
         ))}
       </div>
     </div>
+  );
+}
+
+export default function CaseStudyGrid({ studies }) {
+  const services = useMemo(() => [ALL, ...new Set(studies.flatMap((c) => c.services))], [studies]);
+  const industries = useMemo(() => [ALL, ...new Set(studies.map((c) => c.industry).filter(Boolean))], [studies]);
+  const [service, setService] = useState(ALL);
+  const [industry, setIndustry] = useState(ALL);
+
+  const shown = studies.filter(
+    (c) => (service === ALL || c.services.includes(service)) && (industry === ALL || c.industry === industry)
   );
 
   return (

@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import Link from "next/link";
 
 // Cookie banner that drives Google Consent Mode v2 (defaults are set in the root layout).
@@ -10,14 +10,27 @@ const states = {
   denied: { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "denied" },
 };
 
-export default function CookieConsent() {
-  const [open, setOpen] = useState(false);
+const CHANGE = "cookieconsentchange";
+const subscribe = (cb) => {
+  window.addEventListener(CHANGE, cb);
+  window.addEventListener("storage", cb);
+  return () => {
+    window.removeEventListener(CHANGE, cb);
+    window.removeEventListener("storage", cb);
+  };
+};
+const readChoice = () => {
+  try {
+    return localStorage.getItem(KEY) || "";
+  } catch (e) {
+    return "unavailable";
+  }
+};
 
-  useEffect(() => {
-    try {
-      if (!localStorage.getItem(KEY)) setOpen(true);
-    } catch (e) {}
-  }, []);
+export default function CookieConsent() {
+  // "ssr" on the server and during hydration, so the banner never renders into static HTML
+  const choice = useSyncExternalStore(subscribe, readChoice, () => "ssr");
+  const open = choice === "";
 
   const choose = (choice) => {
     try {
@@ -27,7 +40,7 @@ export default function CookieConsent() {
     if (typeof window.gtag === "function") window.gtag("consent", "update", states[choice]);
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ event: "cookie_consent_" + choice });
-    setOpen(false);
+    window.dispatchEvent(new Event(CHANGE));
   };
 
   if (!open) return null;
