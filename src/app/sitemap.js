@@ -1,6 +1,7 @@
 import { SITE_URL } from "@/config/site";
 import { pages } from "@/config/seo";
 import { data as posts } from "./blog/[id]/data";
+import { caseStudies } from "./achievements/caseStudies";
 
 export const dynamic = "force-static";
 
@@ -18,5 +19,11 @@ export default function sitemap() {
     changeFrequency: "yearly",
     priority: 0.6,
   }));
-  return [...staticRoutes, ...blogRoutes];
+  const caseRoutes = caseStudies.map((c) => ({
+    url: `${SITE_URL}/case-studies/${c.slug}`,
+    lastModified: now,
+    changeFrequency: "yearly",
+    priority: 0.7,
+  }));
+  return [...staticRoutes, ...caseRoutes, ...blogRoutes];
 }

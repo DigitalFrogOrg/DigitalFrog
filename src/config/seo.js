@@ -163,7 +163,7 @@ export function pageMeta(path, overrides = {}) {
       siteName: site.name,
       type: overrides.ogType || "website",
       locale: "en_US",
-      images: [{ url: overrides.image || site.ogImage, width: 1200, height: 630, alt: site.name }],
+      images: [overrides.image ? { url: overrides.image, alt: title } : { url: site.ogImage, width: 1200, height: 630, alt: site.name }],
     },
     twitter: {
       card: "summary_large_image",
