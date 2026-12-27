@@ -16,6 +16,7 @@ const SERVICES = [
   "Web app",
   "MVP development",
   "Custom software",
+  "Project rescue (finish & launch)",
   "UI/UX design",
   "Consulting",
   "Support & maintenance",

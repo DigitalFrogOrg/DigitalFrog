@@ -8,6 +8,7 @@ const PopupMenu = ({ togglePopup }: { togglePopup: () => void }) => {
     development: {
       heading: "Development",
       links: [
+        { href: "/project-rescue", text: "Software Project Rescue" },
         { href: "/ai-ml-development", text: "AI & ML Development" },
         { href: "/ai-app-development", text: "AI App Development" },
         { href: "/custom-software-development", text: "Custom Software & SaaS" },

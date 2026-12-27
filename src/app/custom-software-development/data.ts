@@ -205,6 +205,7 @@ export const data = {
   },
   work: ["orderpay", "philcoin", "classcalc"],
   related: [
+    { href: "/project-rescue", text: "Project Rescue" },
     { href: "/web-app-development", text: "Web App Development" },
     { href: "/mvp-development", text: "MVP Development" },
     { href: "/ai-automation", text: "AI Automation" },

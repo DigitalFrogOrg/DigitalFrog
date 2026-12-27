@@ -209,6 +209,7 @@ export const data = {
   },
   work: ["pauseitive", "ontapp", "classcalc"],
   related: [
+    { href: "/project-rescue", text: "Project Rescue" },
     { href: "/no-code-development", text: "No-Code Development" },
     { href: "/ai-app-development", text: "AI App Development" },
     { href: "/cross-platform-app-development", text: "Cross-Platform App Development" },

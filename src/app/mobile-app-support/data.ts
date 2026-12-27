@@ -187,6 +187,7 @@ export const data = {
   },
   work: ["orderpay", "ontapp", "classcalc"],
   related: [
+    { href: "/project-rescue", text: "Project Rescue" },
     { href: "/mobile-app-testing", text: "Mobile App Testing" },
     { href: "/devops-mlops", text: "DevOps & MLOps" },
     { href: "/native-app-development", text: "Native App Development" },

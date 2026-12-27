@@ -56,6 +56,7 @@ const SERVICE_GROUPS = [
       ["/web-app-development", "Web App Development"],
       ["/mvp-development", "MVP Development"],
       ["/no-code-development", "No-Code / Low-Code"],
+      ["/project-rescue", "Project Rescue"],
     ],
   },
   {
@@ -245,6 +246,26 @@ export default function Home() {
               </div>
             ))}
           </div>
+
+          {/* Project Rescue callout */}
+          <aside className={hm.rescue} aria-labelledby="rescue-heading">
+            <span className={hm.rescueIcon}>
+              <Fi.FiLifeBuoy aria-hidden="true" />
+            </span>
+            <div className={hm.rescueText}>
+              <span className={hm.rescueTag}>New · Project Rescue</span>
+              <h3 id="rescue-heading">Stuck project? We take it live.</h3>
+              <p>
+                Developer gone, deadlines missed or an AI-built prototype that won&apos;t scale? We audit it, fix it and launch it on a
+                fixed quote.
+              </p>
+            </div>
+            <div className={hm.rescueCtas}>
+              <Link href="/project-rescue" className={hm.rescuePrimary}>
+                Rescue my project <FiArrowRight />
+              </Link>
+            </div>
+          </aside>
         </div>
       </section>
 

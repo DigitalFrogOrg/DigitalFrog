@@ -37,6 +37,7 @@ function Header() {
     development: {
       heading: "Development",
       links: [
+        { href: "/project-rescue", text: "Project Rescue", badge: "New" },
         { href: "/ai-ml-development", text: "AI & ML Development", badge: "Top" },
         { href: "/ai-app-development", text: "AI App Development" },
         { href: "/custom-software-development", text: "Custom Software & SaaS" },

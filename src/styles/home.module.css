@@ -110,3 +110,90 @@
     gap: 10px;
   }
 }
+
+/* ---------- Project Rescue callout (dark band in both themes) ---------- */
+.rescue {
+  margin-top: 32px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 28px 32px;
+  border-radius: 20px;
+  background: linear-gradient(120deg, #0b1622 0%, #12324a 100%);
+  color: #fff;
+  box-shadow: 0 12px 32px rgba(11, 22, 34, 0.18);
+}
+.rescueIcon {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  color: #fff;
+  background: #2b90c3;
+}
+.rescueText {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.rescueTag {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #7cc7ec;
+  margin-bottom: 6px;
+}
+.rescueText h3 {
+  color: #fff;
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+.rescueText p {
+  color: rgba(255, 255, 255, 0.82);
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.rescueCtas {
+  flex: 0 0 auto;
+}
+.rescuePrimary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: #2b90c3;
+  color: #fff !important;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+.rescuePrimary:hover,
+.rescuePrimary:focus-visible {
+  background: #1f7aa8;
+}
+@media (max-width: 767.98px) {
+  .rescue {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px 20px;
+    gap: 16px;
+  }
+  .rescueText h3 {
+    font-size: 21px;
+  }
+  .rescueCtas,
+  .rescuePrimary {
+    width: 100%;
+    justify-content: center;
+  }
+}

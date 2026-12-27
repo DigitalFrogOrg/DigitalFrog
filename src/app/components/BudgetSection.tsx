@@ -24,6 +24,7 @@ const SERVICE_GROUPS = [
       "Web App Development",
       "Custom Software / SaaS",
       "MVP Development",
+      "Project Rescue (finish & launch)",
     ],
   },
   {

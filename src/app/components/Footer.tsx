@@ -112,6 +112,9 @@ function Footer() {
                     <Link href="/devops-mlops">DevOps &amp; MLOps</Link>
                   </li>
                   <li>
+                    <Link href="/project-rescue">Project Rescue</Link>
+                  </li>
+                  <li>
                     <Link href="/ui-ux-design">UI/UX Design</Link>
                   </li>
                   <li>

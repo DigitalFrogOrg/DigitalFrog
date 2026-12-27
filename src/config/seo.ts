@@ -202,6 +202,11 @@ export const pages = {
     description:
       "Brand strategy, logo design, visual identity and guidelines for startups and scaleups, designed for screens first and delivered with code-ready design tokens.",
   },
+  "/project-rescue": {
+    title: "Software Project Rescue: Finish Stalled Apps",
+    description:
+      "Stuck app or software project? We take over unfinished, abandoned or AI-built projects, fix and test them, then launch on a fixed quote after a Rescue Audit.",
+  },
   "/ux-audit": {
     title: "UX Audit Services: Website & App UX Review",
     description:

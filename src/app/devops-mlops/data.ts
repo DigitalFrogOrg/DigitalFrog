@@ -182,6 +182,7 @@ export const data = {
   },
   work: ["orderpay", "ontapp", "pauseitive"],
   related: [
+    { href: "/project-rescue", text: "Project Rescue" },
     { href: "/ai-ml-development", text: "AI & ML Development" },
     { href: "/ai-automation", text: "AI & Automation" },
     { href: "/web-app-development", text: "Web App Development" },

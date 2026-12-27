@@ -204,6 +204,7 @@ export const data = {
   },
   work: ["kc-elite-marketing", "pauseitive", "ontapp"],
   related: [
+    { href: "/project-rescue", text: "Project Rescue" },
     { href: "/mvp-development", text: "MVP Development" },
     { href: "/ai-automation", text: "AI Automation" },
     { href: "/custom-software-development", text: "Custom Software Development" },
